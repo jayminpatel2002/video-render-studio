@@ -1,0 +1,50 @@
+name: Render AiMS 1080x1920 Promo Reel (Manual Only)
+
+# STRICTLY MANUAL TRIGGER: Never auto-triggers on push/PR so GitHub Actions minutes stay safe!
+on:
+  workflow_dispatch:
+    inputs:
+      pixabay_override_query:
+        description: "Optional note (leave blank for default smart sync)"
+        required: false
+        default: ""
+
+concurrency:
+  group: aims-reel-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & Playwright Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --upgrade pip playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Build 1080x1920 Voice-Synced Reel (Pixabay + Exact AiMS HTML, No Subtitles)
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          python3 build_aims_reel.py
+
+      - name: Upload Final 1080x1920 Reel Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AiMS-Final-Reel-1080x1920
+          path: AiMS_Final_Reel_1080x1920.mp4
+          retention-days: 14
