@@ -1,0 +1,51 @@
+name: Brag Slim Cloud Render (Manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-brag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg & Render Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          pip install --upgrade pip
+          pip install playwright pillow numpy scipy
+          playwright install chromium --with-deps
+
+      - name: Install Project Dependencies
+        run: |
+          if [ -f "brag-render/requirements.txt" ]; then
+            pip install -r brag-render/requirements.txt
+          fi
+          if [ -f "brag-render/package.json" ]; then
+            cd brag-render && npm install
+          fi
+
+      - name: Run Brag Render Script
+        run: |
+          chmod +x brag-render/render.sh
+          cd brag-render
+          ./render.sh
+
+      - name: Upload Final Brag Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: brag-final-video
+          path: brag-render/**/*.mp4
+          if-no-files-found: error
