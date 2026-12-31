@@ -1,69 +1,51 @@
 import functools
 import http.server
-import re
+import json
+import os
 import subprocess
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-FPS = 60
-BEAT = 60.0 / 128.0
-TOTAL_DUR = 54 * BEAT
-TOTAL_FRAMES = int(round(TOTAL_DUR * FPS))
+FPS = int(os.environ.get("FPS", "60"))
 BRAG_DIR = Path(__file__).resolve().parent
-REPO_ROOT = BRAG_DIR.parent
 
-def detect_scene_indices():
-    py_file = REPO_ROOT / "build_aims_reel.py"
-    target_beats = [
-        "beat_03_aims_sms_popup",
-        "beat_04_aims_home_balance",
-        "beat_05_aims_borrow_lend",
-        "beat_06_aims_analytics_ai",
-        "beat_07_aims_outro",
-    ]
-    found = []
-    if py_file.exists():
-        text = py_file.read_text(encoding="utf-8", errors="ignore")
-        for b in target_beats:
-            pos = text.find(b)
-            if pos != -1:
-                m = re.search(r'["\']scene(?:_idx|_index)?["\']\s*:\s*(\d+)', text[pos:pos + 350])
-                if m:
-                    found.append(int(m.group(1)))
-    if len(found) == 5:
-        print(f"Detected exact AiMS scenes: {found}")
-        return found
-    html_file = REPO_ROOT / "aims_exact_app_reel.html"
-    if html_file.exists():
-        htext = html_file.read_text(encoding="utf-8", errors="ignore")
-        nums = sorted({int(x) for m in re.findall(r'(?:sceneIdx|scene|idx)\s*===\s*(\d+)|case\s+(\d+)\s*:', htext) for x in m if x})
-        if len(nums) >= 4:
-            return nums[:5] + [nums[-1]] * max(0, 5 - len(nums))
-    return [0, 1, 2, 3, 4]
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+
 def start_server():
-    handler = functools.partial(QuietHandler, directory=str(REPO_ROOT))
+    handler = functools.partial(QuietHandler, directory=str(BRAG_DIR))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
     return httpd, httpd.server_address[1]
+
+
 def main():
-    scene_ids = detect_scene_indices()
+    tl_path = BRAG_DIR / "timeline.json"
+    if not tl_path.exists():
+        raise FileNotFoundError("timeline.json missing! Run mix_audio.py first.")
+    timeline = json.loads(tl_path.read_text(encoding="utf-8"))
+    total_dur = float(timeline["duration"])
+    total_frames = int(round(total_dur * FPS))
+
+    audio_path = BRAG_DIR / "mixed_audio.wav"
+    if not audio_path.exists():
+        raise FileNotFoundError("mixed_audio.wav missing! Run mix_audio.py first.")
+
     httpd, port = start_server()
-    url = f"http://127.0.0.1:{port}/brag-render/stage.html?scenes={','.join(map(str, scene_ids))}"
-    print(f"Rendering {TOTAL_FRAMES} frames ({TOTAL_DUR:.2f}s @ {FPS}fps)")
+    url = f"http://127.0.0.1:{port}/stage.html"
+    print(f"Rendering {total_frames} frames ({total_dur:.2f}s @ {FPS}fps) -> brag-render/output.mp4")
 
     ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(FPS), "-i", "-",
-        "-i", str(BRAG_DIR / "soundtrack.wav"),
+        "-i", str(audio_path),
         "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "16",
         "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "256k",
         "-shortest", "-movflags", "+faststart",
@@ -76,21 +58,27 @@ def main():
         page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
         page.goto(url, wait_until="networkidle")
         page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
-        page.wait_for_timeout(400)
+        page.evaluate("(tl) => window.setTimeline(tl)", timeline)
+        page.wait_for_timeout(300)
 
-        for i in range(TOTAL_FRAMES):
-            page.evaluate(f"window.renderBragFrame({(i / FPS):.6f})")
-            proc.stdin.write(page.screenshot(type="jpeg", quality=96))
-            if (i + 1) % 180 == 0 or i + 1 == TOTAL_FRAMES:
-                print(f"Progress: {i + 1}/{TOTAL_FRAMES} ({(i + 1) * 100 // TOTAL_FRAMES}%)")
+        for i in range(total_frames):
+            t = i / FPS
+            page.evaluate(f"window.renderBragFrame({t:.6f})")
+            jpg = page.screenshot(type="jpeg", quality=96)
+            proc.stdin.write(jpg)
+            if (i + 1) % (FPS * 3) == 0 or i + 1 == total_frames:
+                pct = (i + 1) * 100 // total_frames
+                print(f"Render progress: {i + 1}/{total_frames} frames ({pct}%)")
+
         browser.close()
 
     proc.stdin.close()
     ret = proc.wait()
     httpd.shutdown()
     if ret != 0:
-        raise RuntimeError(f"FFmpeg failed with code {ret}")
-    print("Done! Saved to brag-render/output.mp4")
+        raise RuntimeError(f"FFmpeg exited with code {ret}")
+    print("SUCCESS: Final video saved to brag-render/output.mp4")
+
 
 if __name__ == "__main__":
     main()
