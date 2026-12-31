@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>AiMS — /brag Launch Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #05070E; color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #05070E; }
+  .aura {
+    position: absolute; border-radius: 50%; filter: blur(150px);
+    opacity: 0.45; pointer-events: none; will-change: transform, background;
+  }
+  #aura1 { width: 920px; height: 920px; top: -180px; left: -140px; background: #10B981; }
+  #aura2 { width: 860px; height: 860px; bottom: -200px; right: -140px; background: #3B82F6; }
+  .grid {
+    position: absolute; inset: -120px; pointer-events: none; opacity: 0.16;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at 50% 48%, #000 18%, transparent 76%);
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 18%, transparent 76%);
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(2,4,10,0.85) 100%);
+  }
+  #progressTrack { position: absolute; top: 0; left: 0; width: 1080px; height: 6px; background: rgba(255,255,255,0.08); z-index: 60; }
+  #progressFill { height: 100%; width: 0%; background: linear-gradient(90deg, #10B981, #38BDF8, #818CF8); box-shadow: 0 0 24px rgba(56,189,248,0.85); }
+  #flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 55; }
+  .layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  #s0 { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 110px 72px; }
+  .notif-stack { width: 100%; display: flex; flex-direction: column; gap: 24px; margin-bottom: 84px; }
+  .notif {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 34px; border-radius: 30px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    backdrop-filter: blur(18px); opacity: 0;
+  }
+  .notif-left { display: flex; align-items: center; gap: 24px; }
+  .notif-dot {
+    width: 64px; height: 64px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 24px;
+    background: rgba(244,63,94,0.16); color: #FB7185; border: 1px solid rgba(244,63,94,0.35);
+  }
+  .notif-title { font-size: 32px; font-weight: 700; color: #F8FAFC; }
+  .notif-sub { font-size: 22px; color: #94A3B8; margin-top: 4px; }
+  .notif-amt { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: #FB7185; }
+  .hook-copy { text-align: center; }
+  .hook-kicker { font-size: 46px; font-weight: 700; letter-spacing: -0.02em; color: #CBD5E1; }
+  .hook-num {
+    font-family: 'Space Grotesk', sans-serif; font-size: 146px; font-weight: 700;
+    letter-spacing: -0.04em; line-height: 1.05; margin: 14px 0;
+    background: linear-gradient(135deg, #FFFFFF 15%, #FB7185 65%, #F97316 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hook-end { font-size: 62px; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; }
+  #s1 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ring { position: absolute; width: 320px; height: 320px; border-radius: 50%; border: 3px solid rgba(16,185,129,0.75); opacity: 0; }
+  .icon-box {
+    position: relative; width: 276px; height: 276px; border-radius: 66px; overflow: hidden;
+    background: linear-gradient(145deg, #0F172A, #020617);
+    border: 2px solid rgba(255,255,255,0.22);
+    box-shadow: 0 36px 100px rgba(16,185,129,0.45), 0 0 0 1px rgba(16,185,129,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sheen {
+    position: absolute; inset: -40%; width: 60%; height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+    transform: rotate(25deg) translateX(-220%);
+  }
+  .brand-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: 168px; font-weight: 700;
+    letter-spacing: -0.05em; line-height: 1; margin-top: 52px;
+    background: linear-gradient(180deg, #FFFFFF 20%, #A7F3D0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand-pill {
+    margin-top: 28px; padding: 14px 32px; border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; letter-spacing: 0.14em;
+    color: #34D399; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45);
+  }
+  .brand-sub { margin-top: 34px; font-size: 44px; font-weight: 600; color: #CBD5E1; letter-spacing: -0.02em; }
+  #appStage { z-index: 20; }
+  .top-header { position: absolute; top: 82px; left: 72px; right: 72px; text-align: center; }
+  .step-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 28px; border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.12em;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #34D399;
+  }
+  .step-dot { width: 10px; height: 10px; border-radius: 50%; background: #34D399; box-shadow: 0 0 12px #34D399; }
+  .scene-h1 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 74px; font-weight: 700;
+    letter-spacing: -0.04em; line-height: 1.06; margin-top: 20px; color: #FFFFFF;
+  }
+  .scene-sub { font-size: 30px; font-weight: 500; color: #94A3B8; margin-top: 12px; }
+  .phone-wrap { position: absolute; top: 374px; left: 200px; width: 680px; height: 1208px; perspective: 1900px; }
+  .phone-shell {
+    position: relative; width: 680px; height: 1208px; border-radius: 56px; overflow: hidden;
+    background: #020617; border: 3px solid rgba(255,255,255,0.22);
+    box-shadow: 0 46px 120px rgba(0,0,0,0.85), 0 0 70px rgba(16,185,129,0.26);
+    transform-style: preserve-3d;
+  }
+  #appFrame {
+    width: 1080px; height: 1920px; border: 0; display: block;
+    transform: scale(0.62963); transform-origin: top left; pointer-events: none;
+  }
+  .phone-glare {
+    position: absolute; inset: 0; border-radius: 56px; pointer-events: none;
+    background: linear-gradient(130deg, rgba(255,255,255,0.16) 0%, transparent 32%, transparent 72%, rgba(255,255,255,0.06) 100%);
+  }
+  .bottom-dock {
+    position: absolute; bottom: 86px; left: 86px; right: 86px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 26px 36px; border-radius: 30px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    backdrop-filter: blur(18px);
+  }
+  .dock-tag { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #38BDF8; letter-spacing: 0.08em; }
+  .dock-text { font-size: 31px; font-weight: 700; color: #F8FAFC; margin-top: 4px; }
+  .eq { display: flex; align-items: flex-end; gap: 8px; height: 42px; }
+  .eq-bar { width: 8px; border-radius: 99px; background: linear-gradient(180deg, #34D399, #38BDF8); height: 16px; }
+  #s6 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 90px; }
+  .outro-h1 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 106px; font-weight: 700;
+    letter-spacing: -0.045em; line-height: 1.03; margin-top: 48px; color: #FFFFFF;
+  }
+  .outro-accent {
+    background: linear-gradient(135deg, #34D399, #38BDF8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .chips { display: flex; gap: 18px; margin-top: 44px; flex-wrap: wrap; justify-content: center; }
+  .chip {
+    padding: 16px 28px; border-radius: 999px; font-size: 26px; font-weight: 700;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #E2E8F0;
+  }
+  .play-btn {
+    margin-top: 64px; display: inline-flex; align-items: center; gap: 26px;
+    padding: 28px 54px; border-radius: 28px;
+    background: #FFFFFF; color: #05070E;
+    box-shadow: 0 28px 80px rgba(16,185,129,0.45);
+  }
+  .play-kicker { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-align: left; color: #475569; }
+  .play-main { font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 700; line-height: 1.05; text-align: left; }
+  .outro-foot {
+    margin-top: 38px; font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #94A3B8; letter-spacing: 0.06em;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="aura1" class="aura"></div>
+  <div id="aura2" class="aura"></div>
+  <div class="grid"></div>
+  <div class="vignette"></div>
+  <div id="progressTrack"><div id="progressFill"></div></div>
+  <div id="flash"></div>
+
+  <div id="s0" class="layer">
+    <div class="notif-stack">
+      <div class="notif" id="n0">
+        <div class="notif-left"><div class="notif-dot">UPI</div><div><div class="notif-title">Chai &amp; Snacks</div><div class="notif-sub">Just now · Auto-debit</div></div></div>
+        <div class="notif-amt">-₹240</div>
+      </div>
+      <div class="notif" id="n1">
+        <div class="notif-left"><div class="notif-dot">SMS</div><div><div class="notif-title">SuperMart Grocery</div><div class="notif-sub">2m ago · Bank Alert</div></div></div>
+        <div class="notif-amt">-₹1,850</div>
+      </div>
+      <div class="notif" id="n2">
+        <div class="notif-left"><div class="notif-dot">PAY</div><div><div class="notif-title">Fuel Station</div><div class="notif-sub">18m ago · UPI Transfer</div></div></div>
+        <div class="notif-amt">-₹650</div>
+      </div>
+      <div class="notif" id="n3">
+        <div class="notif-left"><div class="notif-dot">IOU</div><div><div class="notif-title">Dinner Split (Friends)</div><div class="notif-sub">Yesterday · Who owes who?</div></div></div>
+        <div class="notif-amt">-₹1,200</div>
+      </div>
+    </div>
+    <div class="hook-copy">
+      <div class="hook-kicker" id="hk1">End of the month...</div>
+      <div class="hook-num" id="hkNum">₹0</div>
+      <div class="hook-end" id="hk2">Where did it all go?</div>
+    </div>
+  </div>
+
+  <div id="s1" class="layer">
+    <div class="ring" id="ring1"></div>
+    <div class="ring" id="ring2"></div>
+    <div class="icon-box" id="heroIcon">
+      <img src="app_icon.png" alt="AiMS" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-family:Space Grotesk,sans-serif;font-size:108px;font-weight:700;color:#34D399\'>Ai</span>';" />
+      <div class="sheen" id="heroSheen"></div>
+    </div>
+    <div class="brand-title" id="bTitle">AiMS</div>
+    <div class="brand-pill" id="bPill">AI-BASED MONEY MANAGEMENT</div>
+    <div class="brand-sub" id="bSub">Every rupee. Automatically mastered.</div>
+  </div>
+  <div id="appStage" class="layer">
+    <div class="top-header" id="appHeader">
+      <div class="step-pill" id="stepPill"><span class="step-dot" id="stepDot"></span><span id="stepTag">01 · AUTO CAPTURE</span></div>
+      <div class="scene-h1" id="sceneH1">SMS → Tracked.</div>
+      <div class="scene-sub" id="sceneSub">Instant UPI &amp; bank alert detection</div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone-shell" id="phoneShell">
+        <iframe id="appFrame" src="../aims_exact_app_reel.html"></iframe>
+        <div class="phone-glare"></div>
+      </div>
+    </div>
+    <div class="bottom-dock" id="bottomDock">
+      <div>
+        <div class="dock-tag" id="dockTag">LIVE IN-APP ENGINE</div>
+        <div class="dock-text" id="dockText">Zero manual typing required</div>
+      </div>
+      <div class="eq">
+        <div class="eq-bar" id="eq0"></div>
+        <div class="eq-bar" id="eq1"></div>
+        <div class="eq-bar" id="eq2"></div>
+        <div class="eq-bar" id="eq3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="s6" class="layer">
+    <div class="icon-box" id="outroIcon" style="width:228px;height:228px;border-radius:56px;">
+      <img src="app_icon.png" alt="AiMS" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-family:Space Grotesk,sans-serif;font-size:90px;font-weight:700;color:#34D399\'>Ai</span>';" />
+      <div class="sheen" id="outroSheen"></div>
+    </div>
+    <div class="outro-h1" id="oTitle">Own Every Rupee.<br><span class="outro-accent">Meet AiMS.</span></div>
+    <div class="chips" id="oChips">
+      <div class="chip">Auto SMS &amp; UPI</div>
+      <div class="chip">Borrow &amp; Lend</div>
+      <div class="chip">AI Insights</div>
+    </div>
+    <div class="play-btn" id="oBtn">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+        <path d="M3.6 2.4C3.2 2.8 3 3.4 3 4.2V19.8C3 20.6 3.2 21.2 3.6 21.6L3.7 21.7L12.5 12.9V12.7V12.5L3.7 3.7L3.6 2.4Z" fill="#00D2FF"/>
+        <path d="M15.4 15.8L12.5 12.9V12.7V12.5L15.4 9.6L15.5 9.7L19 11.7C20 12.2 20 13.2 19 13.7L15.5 15.7L15.4 15.8Z" fill="#FFD500"/>
+        <path d="M15.5 15.7L12.5 12.7L3.6 21.6C3.9 22 4.5 22 5.2 21.6L15.5 15.7Z" fill="#FF3A44"/>
+        <path d="M15.5 9.7L5.2 3.8C4.5 3.4 3.9 3.4 3.6 3.8L12.5 12.7L15.5 9.7Z" fill="#00F076"/>
+      </svg>
+      <div>
+        <div class="play-kicker">GET IT ON</div>
+        <div class="play-main">Google Play</div>
+      </div>
+    </div>
+    <div class="outro-foot" id="oFoot">Free Download · Built for Real Money Clarity</div>
+  </div>
+</div>
+<script>
+const BEAT = 60 / 128;
+const TOTAL_DUR = 54 * BEAT;
+const params = new URLSearchParams(location.search);
+const sceneIds = (params.get('scenes') || '0,1,2,3,4').split(',').map(x => parseInt(x, 10));
+
+const APP_SCENES = [
+  {
+    start: 14 * BEAT, end: 22 * BEAT, idx: sceneIds[0],
+    tag: '01 · AUTO CAPTURE', h1: 'SMS → Tracked.', sub: 'Instant UPI & bank alert popup',
+    dockTag: 'ZERO MANUAL TYPING', dockText: 'Logs every UPI spend in 1 tap',
+    c1: '#10B981', c2: '#0EA5E9', accent: '#34D399', rotA: 9, rotB: -5
+  },
+  {
+    start: 22 * BEAT, end: 30 * BEAT, idx: sceneIds[1],
+    tag: '02 · LIVE DASHBOARD', h1: 'Total Clarity.', sub: 'Income, spend & balance in real time',
+    dockTag: 'REAL-TIME BALANCE', dockText: 'Know your exact number anytime',
+    c1: '#06B6D4', c2: '#6366F1', accent: '#38BDF8', rotA: -9, rotB: 5
+  },
+  {
+    start: 30 * BEAT, end: 38 * BEAT, idx: sceneIds[2],
+    tag: '03 · BORROW & LEND', h1: 'Never Forget ₹1.', sub: 'Clean friend-by-friend split ledger',
+    dockTag: 'SMART UDHAAR LEDGER', dockText: 'Track who owes what effortlessly',
+    c1: '#8B5CF6', c2: '#EC4899', accent: '#C084FC', rotA: 8, rotB: -6
+  },
+  {
+    start: 38 * BEAT, end: 46 * BEAT, idx: sceneIds[3],
+    tag: '04 · AI ANALYTICS', h1: 'Smarter Spend.', sub: 'AI breakdown of where money leaks',
+    dockTag: 'AI SPENDING ENGINE', dockText: 'Actionable monthly insights',
+    c1: '#3B82F6', c2: '#10B981', accent: '#60A5FA', rotA: -8, rotB: 6
+  }
+];
+
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const easeOutExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const easeOutBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const easeInOut = x => x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const el = id => document.getElementById(id);
+const appFrame = el('appFrame');
+
+function setColors(c1, c2) {
+  el('aura1').style.background = c1;
+  el('aura2').style.background = c2;
+}
+
+function callInnerScene(sceneIdx, prog) {
+  try {
+    const win = appFrame.contentWindow;
+    if (win && typeof win.renderScene === 'function') {
+      win.renderScene(sceneIdx, clamp(prog, 0, 1));
+    }
+  } catch (e) {}
+}
+window.renderBragFrame = function(t) {
+  const beatF = t / BEAT;
+  const pulse = Math.exp(-((beatF % 1) * 6.5));
+  el('progressFill').style.width = `${clamp(t / TOTAL_DUR) * 100}%`;
+  el('aura1').style.transform = `translate(${Math.sin(t * 0.7) * 55}px, ${Math.cos(t * 0.5) * 45}px) scale(${1 + pulse * 0.08})`;
+  el('aura2').style.transform = `translate(${Math.cos(t * 0.6) * 55}px, ${Math.sin(t * 0.8) * 45}px) scale(${1 + pulse * 0.07})`;
+
+  const cuts = [8, 14, 22, 30, 38, 46];
+  let flashAmt = 0;
+  for (const c of cuts) {
+    const dt = Math.abs(t - c * BEAT);
+    if (dt < 0.11) flashAmt = Math.max(flashAmt, (1 - dt / 0.11) * 0.34);
+  }
+  el('flash').style.opacity = flashAmt.toFixed(3);
+  el('s0').style.opacity = 0; el('s1').style.opacity = 0;
+  el('appStage').style.opacity = 0; el('s6').style.opacity = 0;
+
+  if (t < 8 * BEAT) {
+    const p = t / (8 * BEAT);
+    setColors('#F43F5E', '#F97316');
+    el('s0').style.opacity = p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1;
+    el('s0').style.transform = `scale(${p > 0.85 ? 1 + ((p - 0.85) / 0.15) * 0.14 : 1})`;
+    for (let i = 0; i < 4; i++) {
+      const np = clamp((t - i * 0.42) / 0.36);
+      const e = easeOutBack(np);
+      const card = el('n' + i);
+      card.style.opacity = clamp(np * 1.4);
+      card.style.transform = `translateY(${(1 - e) * 65}px) scale(${0.92 + 0.08 * e})`;
+    }
+    const val = Math.round(42500 * easeOutExpo(clamp((t - 1.1) / 1.8)));
+    el('hkNum').textContent = '₹' + val.toLocaleString('en-IN');
+    el('hk1').style.opacity = clamp((t - 0.7) / 0.4);
+    el('hk2').style.opacity = clamp((t - 2.15) / 0.45);
+    el('hk2').style.transform = `translateY(${(1 - easeOutExpo(clamp((t - 2.15) / 0.45))) * 36}px)`;
+    return;
+  }
+
+  if (t < 14 * BEAT) {
+    const lt = t - 8 * BEAT;
+    const p = lt / (6 * BEAT);
+    setColors('#10B981', '#0EA5E9');
+    el('s1').style.opacity = p > 0.86 ? 1 - (p - 0.86) / 0.14 : 1;
+    const r1 = clamp(lt / 0.95);
+    el('ring1').style.opacity = (1 - r1) * 0.85;
+    el('ring1').style.transform = `scale(${0.7 + r1 * 3.8})`;
+    const r2 = clamp((lt - 0.18) / 1.1);
+    el('ring2').style.opacity = (1 - r2) * 0.65;
+    el('ring2').style.transform = `scale(${0.7 + r2 * 4.2})`;
+    const ip = easeOutBack(clamp(lt / 0.52));
+    el('heroIcon').style.transform = `scale(${0.35 + 0.65 * ip + pulse * 0.03})`;
+    el('heroSheen').style.transform = `rotate(25deg) translateX(${-220 + clamp((lt - 0.35) / 0.95) * 480}%)`;
+    const tp = easeOutExpo(clamp((lt - 0.18) / 0.55));
+    el('bTitle').style.opacity = tp; el('bTitle').style.transform = `translateY(${(1 - tp) * 48}px)`;
+    const pp = easeOutExpo(clamp((lt - 0.42) / 0.5));
+    el('bPill').style.opacity = pp; el('bPill').style.transform = `scale(${0.86 + 0.14 * pp})`;
+    const sp = easeOutExpo(clamp((lt - 0.68) / 0.55));
+    el('bSub').style.opacity = sp; el('bSub').style.transform = `translateY(${(1 - sp) * 28}px)`;
+    return;
+  }
+  if (t < 46 * BEAT) {
+    el('appStage').style.opacity = 1;
+    let cur = APP_SCENES[0];
+    for (const sc of APP_SCENES) {
+      if (t >= sc.start && t < sc.end) { cur = sc; break; }
+    }
+    const lt = t - cur.start;
+    const p = clamp(lt / (cur.end - cur.start));
+    setColors(cur.c1, cur.c2);
+    el('stepTag').textContent = cur.tag;
+    el('stepPill').style.color = cur.accent;
+    el('stepDot').style.background = cur.accent;
+    el('stepDot').style.boxShadow = `0 0 14px ${cur.accent}`;
+    el('sceneH1').textContent = cur.h1;
+    el('sceneSub').textContent = cur.sub;
+    el('dockTag').textContent = cur.dockTag;
+    el('dockTag').style.color = cur.accent;
+    el('dockText').textContent = cur.dockText;
+
+    const hp = easeOutExpo(clamp(lt / 0.45));
+    el('appHeader').style.opacity = hp;
+    el('appHeader').style.transform = `translateY(${(1 - hp) * 34}px)`;
+
+    const ent = easeOutExpo(clamp(lt / 0.55));
+    const exit = p > 0.90 ? (p - 0.90) / 0.10 : 0;
+    const scVal = 0.84 + 0.14 * ent + p * 0.05 + pulse * 0.012 - exit * 0.06;
+    const rotY = cur.rotA + (cur.rotB - cur.rotA) * easeInOut(p);
+    el('phoneShell').style.transform = `translateY(${(1 - ent) * 80}px) scale(${scVal}) rotateY(${rotY}deg) rotateX(${4 - 6 * p}deg)`;
+    el('phoneShell').style.boxShadow = `0 46px 120px rgba(0,0,0,0.85), 0 0 ${60 + pulse * 35}px ${cur.c1}55`;
+
+    const dp = easeOutExpo(clamp((lt - 0.15) / 0.5));
+    el('bottomDock').style.opacity = dp;
+    el('bottomDock').style.transform = `translateY(${(1 - dp) * 44}px)`;
+    for (let i = 0; i < 4; i++) {
+      el('eq' + i).style.height = `${Math.min(42, 12 + Math.abs(Math.sin(t * 7.5 + i * 1.4)) * 22 + pulse * 14)}px`;
+    }
+    callInnerScene(cur.idx, p);
+    return;
+  }
+
+  {
+    const lt = t - 46 * BEAT;
+    const p = clamp(lt / (8 * BEAT));
+    setColors('#10B981', '#3B82F6');
+    el('s6').style.opacity = p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1;
+    const ip = easeOutBack(clamp(lt / 0.55));
+    el('outroIcon').style.transform = `translateY(${Math.sin(lt * 3.0) * 10}px) scale(${0.45 + 0.55 * ip})`;
+    el('outroSheen').style.transform = `rotate(25deg) translateX(${-220 + clamp((lt - 0.4) / 1.1) * 480}%)`;
+    const tp = easeOutExpo(clamp((lt - 0.16) / 0.55));
+    el('oTitle').style.opacity = tp; el('oTitle').style.transform = `translateY(${(1 - tp) * 44}px)`;
+    const cp = easeOutExpo(clamp((lt - 0.38) / 0.5));
+    el('oChips').style.opacity = cp; el('oChips').style.transform = `translateY(${(1 - cp) * 32}px)`;
+    const bp = easeOutBack(clamp((lt - 0.60) / 0.55));
+    el('oBtn').style.opacity = clamp((lt - 0.60) / 0.35);
+    el('oBtn').style.transform = `scale(${0.75 + 0.25 * bp + pulse * 0.025})`;
+    el('oFoot').style.opacity = easeOutExpo(clamp((lt - 0.85) / 0.5));
+  }
+};
+</script>
+</body>
+</html>
