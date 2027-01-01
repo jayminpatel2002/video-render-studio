@@ -12,13 +12,21 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
         with:
-          node-version: 20
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+          python-version: '3.11'
+
+      - name: Install FFmpeg & Playwright (Same as Brag Stack)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+          pip install --upgrade pip
+          pip install playwright
+          playwright install chromium --with-deps
 
       - name: Generate Gemini TTS Audio (Rotational Keys)
         env:
@@ -30,17 +38,12 @@ jobs:
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
-      - name: Install Playwright & Chromium
-        run: |
-          npm init -y
-          npm install playwright
-          npx playwright install chromium
-
       - name: Render Synced 1080x1920 Video (No Subtitles)
-        run: node scripts/render_video.mjs
+        run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact
         uses: actions/upload-artifact@v4
         with:
           name: AiMS_NewYear_2027_Reel
           path: build/AiMS_NewYear_2027_Reel.mp4
+          if-no-files-found: error

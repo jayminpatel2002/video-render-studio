@@ -35,10 +35,10 @@ def call_tts(api_key):
     for p in res["candidates"][0]["content"]["parts"]:
         if "inlineData" in p:
             return base64.b64decode(p["inlineData"]["data"])
-    raise RuntimeError("No audio returned")
+    raise RuntimeError("No audio returned in response")
 
 for idx, key in enumerate(KEYS, 1):
-    print(f"Trying API Key #{idx}/{len(KEYS)} (Voice: {VOICE})...")
+    print(f"Trying API Key #{idx}/{len(KEYS)} (Model: {MODEL}, Voice: {VOICE})...")
     try:
         pcm = call_tts(key)
         with wave.open(str(OUT_WAV), "wb") as wf:
@@ -51,9 +51,10 @@ for idx, key in enumerate(KEYS, 1):
         print(f"SUCCESS on Key #{idx}! Audio duration: {dur}s")
         sys.exit(0)
     except urllib.error.HTTPError as e:
-        print(f"Key #{idx} failed ({e.code}) -> rotating to next key...")
+        body = e.read().decode("utf-8", errors="ignore")
+        print(f"Key #{idx} HTTP {e.code}: {body[:300]}")
     except Exception as e:
-        print(f"Key #{idx} error ({e}) -> rotating to next key...")
+        print(f"Key #{idx} Error: {e}")
 
 print("FAILED: All GEMINI_API_KEYS exhausted or invalid.")
 sys.exit(1)
