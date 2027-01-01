@@ -22,7 +22,11 @@ jobs:
 
       - name: Generate Gemini TTS Audio (Rotational Keys)
         env:
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEYS: |
+            ${{ secrets.GEMINI_API_KEYS1 }}
+            ${{ secrets.GEMINI_API_KEYS2 }}
+            ${{ secrets.GEMINI_API_KEYS3 }}
+            ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
