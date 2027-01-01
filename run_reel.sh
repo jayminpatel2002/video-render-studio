@@ -4,10 +4,10 @@ set -e
 VOICE="${1:-Fenrir}"
 OUT_DIR="/sdcard/Download"
 
-echo "1/4 Pushing v6 ultimate reel to GitHub..."
+echo "1/4 Pushing v8 TV-Story reel to GitHub..."
 git add scripts/ scenes/ .github/workflows/render-newyear-2027.yml run_reel.sh
 if ! git diff --cached --quiet; then
-  git commit -m "v6: 60fps cinema + cute lip-synced mascot + exact full AiMS screens + zero subtitles"
+  git commit -m "v8: Fresh TV-Ad story opener + full-width 860px exact AiMS screens + cute lip-synced character"
   git push
 else
   echo "Triggering workflow directly..."
