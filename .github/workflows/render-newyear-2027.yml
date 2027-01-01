@@ -1,6 +1,13 @@
 name: Render AiMS New Year 2027 Reel
 
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/script_2027.txt'
+      - 'scenes/newyear_2027_reel.html'
+      - 'scripts/mix_audio.py'
+      - 'scripts/render_video.py'
   workflow_dispatch:
     inputs:
       voice:
