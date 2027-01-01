@@ -7,10 +7,10 @@ OUT_DIR="/sdcard/Download"
 echo "1/4 Pushing updates to GitHub..."
 git add scripts/ scenes/ .github/workflows/render-newyear-2027.yml run_reel.sh
 if ! git diff --cached --quiet; then
-  git commit -m "Auto update & render AiMS 2027 reel"
+  git commit -m "v4: 60fps cute 2D mascot + exact AiMS screens + zero subtitles"
   git push
 else
-  echo "No file changes, triggering workflow directly..."
+  echo "Triggering workflow directly..."
   gh workflow run render-newyear-2027.yml -f voice="$VOICE"
 fi
 

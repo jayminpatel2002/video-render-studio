@@ -45,7 +45,7 @@ jobs:
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
-      - name: Fetch Pixabay Motion Clips (Fireworks & Finance)
+      - name: Fetch Pixabay Motion Clips
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python3 scripts/fetch_pixabay.py
@@ -53,7 +53,7 @@ jobs:
       - name: Mix Studio SFX + Subtle BGM + Voiceover
         run: python3 scripts/mix_audio.py
 
-      - name: Render Animated 1080x1920 Reel (No Subtitles)
+      - name: Render 60fps Mascot + Exact AiMS Reel (Zero Subtitles)
         run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact
