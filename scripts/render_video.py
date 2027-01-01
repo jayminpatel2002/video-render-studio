@@ -1,15 +1,23 @@
-import json, wave, subprocess
+import wave, subprocess
 import numpy as np
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-meta = json.loads(Path("build/meta.json").read_text(encoding="utf-8"))
-# 24s minimum for rich visual TV-ad storytelling even with minimal voiceover
-duration = max(24.0, float(meta.get("duration", 24.0)) + 2.0)
+VOICE_WAV = Path("build/voiceover.wav")
+FINAL_WAV = Path("build/final_audio.wav")
+AUDIO_PATH = FINAL_WAV if FINAL_WAV.exists() else VOICE_WAV
+
+def get_wav_duration(wav_path: Path) -> float:
+    with wave.open(str(wav_path), "rb") as wf:
+        return wf.getnframes() / float(wf.getframerate())
+
+voice_dur = get_wav_duration(VOICE_WAV) if VOICE_WAV.exists() else 22.0
+# Video matches exact voiceover duration + 0.65s clean outro chime tail (NEVER silent!)
+duration = round(voice_dur + 0.65, 2)
 fps = 60
 total_frames = int(duration * fps)
 
-def compute_speech_envelope(wav_path, n_frames, total_dur):
+def compute_speech_envelope(wav_path: Path, n_frames: int, total_dur: float):
     try:
         with wave.open(str(wav_path), "rb") as wf:
             sr = wf.getframerate()
@@ -23,8 +31,14 @@ def compute_speech_envelope(wav_path, n_frames, total_dur):
         target_samples = int(total_dur * sr)
         if len(pcm) < target_samples:
             pcm = np.pad(pcm, (0, target_samples - len(pcm)))
+        else:
+            pcm = pcm[:target_samples]
         chunk = max(1, len(pcm) // n_frames)
-        rms = [float(np.sqrt(np.mean(pcm[i*chunk:(i+1)*chunk]**2))) if len(pcm[i*chunk:(i+1)*chunk]) else 0.0 for i in range(n_frames)]
+        rms = [
+            float(np.sqrt(np.mean(pcm[i * chunk:(i + 1) * chunk] ** 2)))
+            if len(pcm[i * chunk:(i + 1) * chunk]) else 0.0
+            for i in range(n_frames)
+        ]
         arr = np.array(rms, dtype=np.float32)
         p95 = float(np.percentile(arr, 95)) + 1e-5
         arr = np.clip(arr / p95, 0.0, 1.0)
@@ -34,20 +48,19 @@ def compute_speech_envelope(wav_path, n_frames, total_dur):
         print("[LipSync] Fallback:", e)
         return [0.2] * n_frames
 
-amp_env = compute_speech_envelope("build/voiceover.wav", total_frames, duration)
+amp_env = compute_speech_envelope(VOICE_WAV, total_frames, duration)
 
 html_url = Path("scenes/newyear_2027_reel.html").resolve().as_uri()
-audio_path = "build/final_audio.wav" if Path("build/final_audio.wav").exists() else "build/voiceover.wav"
 out_mp4 = "build/AiMS_NewYear_2027_Reel.mp4"
 
-print(f"[Render v8 TV-Story] {total_frames} frames ({duration:.2f}s @ {fps}fps)")
+print(f"[Render v9 Creative TV-Ad] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
 
 ffmpeg = subprocess.Popen([
     "ffmpeg", "-y",
     "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
-    "-i", audio_path,
+    "-i", str(AUDIO_PATH),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-crf", "17",
-    "-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.2f}",
+    "-c:a", "aac", "-b:a", "256k", "-shortest",
     out_mp4
 ], stdin=subprocess.PIPE)
 

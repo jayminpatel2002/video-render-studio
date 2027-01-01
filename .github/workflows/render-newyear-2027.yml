@@ -45,10 +45,10 @@ jobs:
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
-      - name: Mix TV-Ad Groove + Crisp SFX + Voiceover
+      - name: Master Studio Voice + TV-Ad Music + SFX (Exact Duration Lock)
         run: python3 scripts/mix_audio.py
 
-      - name: Render 60fps Full-Width TV-Story Reel
+      - name: Render 60fps Creative Story TV-Ad Reel
         run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact

@@ -6,47 +6,59 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1080px; height: 1920px; overflow: hidden;
-    background: #FFF9F0; color: #0F172A;
+    background: #FFF9F2; color: #0F172A;
     font-family: "Liberation Sans", "DejaVu Sans", Inter, Roboto, sans-serif;
   }
   .stage {
     position: relative; width: 1080px; height: 1920px; overflow: hidden;
-    background: linear-gradient(170deg, #FFF7ED 0%, #EFF6FF 55%, #ECFDF5 100%);
+    background: #FFF7ED;
   }
-  #fxCanvas { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 3; }
+  .bg-layer { position: absolute; inset: 0; transition: none; pointer-events: none; }
+  .bg-chaos { background: radial-gradient(circle at 50% 35%, #FFE4E6 0%, #FFF1F2 48%, #FEF3C7 100%); opacity: 1; z-index: 1; }
+  .bg-clean { background: linear-gradient(165deg, #EEF2FF 0%, #F8FAFC 52%, #ECFDF5 100%); opacity: 0; z-index: 2; }
+  .bg-peace { background: radial-gradient(circle at 50% 30%, #D1FAE5 0%, #ECFDF5 50%, #EFF6FF 100%); opacity: 0; z-index: 3; }
+  #fxCanvas { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 4; }
 
-  /* SCENE 0: ILLUSTRATED NEW YEAR MORNING STORY SCENE */
-  .story-scene {
-    position: absolute; inset: 0; z-index: 20;
-    display: flex; flex-direction: column; align-items: center;
-    padding-top: 160px; opacity: 1;
+  /* ==============================================================
+     ACT 1 (0.00 - 0.24): PURE CREATIVE ILLUSTRATED PROBLEM SCENE
+     ============================================================== */
+  .act1 { position: absolute; inset: 0; z-index: 20; opacity: 1; pointer-events: none; }
+  .chaos-cal {
+    position: absolute; top: 130px; left: 50%; transform: translateX(-50%);
+    width: 340px; background: #FFFFFF; border-radius: 32px; border: 4px solid #FECDD3;
+    box-shadow: 0 24px 55px rgba(225,29,72,0.16); text-align: center; overflow: hidden;
   }
-  .cal-card {
-    width: 440px; background: #FFFFFF; border-radius: 42px;
-    border: 4px solid #E2E8F0; box-shadow: 0 30px 70px rgba(15,23,42,0.16);
-    overflow: hidden; text-align: center;
-  }
-  .cal-top {
-    background: linear-gradient(135deg, #4F46E5, #6366F1);
-    color: #FFFFFF; font-size: 32px; font-weight: 900; letter-spacing: 5px;
-    padding: 22px;
-  }
-  .cal-body { padding: 34px 24px 40px; }
-  .cal-day { font-size: 164px; font-weight: 900; color: #0F172A; line-height: 0.92; }
-  .cal-yr { font-size: 46px; font-weight: 900; color: #10B981; margin-top: 10px; letter-spacing: 4px; }
-  .story-tag {
-    margin-top: 44px; font-size: 56px; font-weight: 900; color: #0F172A;
-    text-align: center; line-height: 1.15;
-  }
+  .chaos-cal-top { background: #E11D48; color: #FFF; font-size: 26px; font-weight: 900; letter-spacing: 4px; padding: 14px; }
+  .chaos-cal-num { font-size: 96px; font-weight: 900; color: #0F172A; padding: 16px 0 22px; }
 
-  /* FULL-WIDTH ZERO-COMPROMISE ANDROID PHONE (CENTERED, 860px WIDE!) */
+  .thought {
+    position: absolute; background: #FFFFFF; border: 3px solid #FDA4AF;
+    border-radius: 32px; padding: 20px 30px; font-size: 32px; font-weight: 900; color: #9F1239;
+    box-shadow: 0 20px 44px rgba(159,18,57,0.15);
+  }
+  .th1 { top: 430px; left: 56px; }
+  .th2 { top: 585px; right: 48px; border-color: #FCD34D; color: #B45309; }
+  .th3 { top: 760px; left: 96px; border-color: #C7D2FE; color: #4338CA; }
+
+  .bill {
+    position: absolute; width: 150px; height: 170px; background: #FFFFFF;
+    border: 3px solid #CBD5E1; border-radius: 18px; padding: 18px;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.12);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .bill-ln { height: 10px; border-radius: 99px; background: #E2E8F0; }
+  .bill-amt { font-size: 26px; font-weight: 900; color: #E11D48; margin-top: auto; }
+
+  /* ==============================================================
+     ACT 2 & 3 (0.24 - 0.66): FULL-WIDTH ORIGINAL AiMS APP SCREENS
+     ============================================================== */
   .phone-stage {
-    position: absolute; top: 118px; left: 50%; transform: translateX(-50%);
-    width: 860px; height: 1710px; z-index: 15; opacity: 0;
+    position: absolute; top: 104px; left: 50%; transform: translateX(-50%);
+    width: 850px; height: 1700px; z-index: 18; opacity: 0;
   }
   .phone {
-    position: relative; width: 860px; height: 1710px;
-    background: #0F172A; border-radius: 86px; border: 8px solid #334155;
+    position: relative; width: 850px; height: 1700px;
+    background: #0F172A; border-radius: 84px; border: 8px solid #334155;
     box-shadow: 0 42px 100px rgba(15,23,42,0.28), 0 0 0 2px rgba(255,255,255,0.12) inset;
     padding: 18px; overflow: hidden;
   }
@@ -56,7 +68,7 @@
     border: 2px solid #1E293B; z-index: 70;
   }
   .screen {
-    position: relative; width: 100%; height: 100%; border-radius: 68px;
+    position: relative; width: 100%; height: 100%; border-radius: 66px;
     background: #F8FAFC; overflow: hidden; display: flex; flex-direction: column;
   }
   .sbar {
@@ -66,7 +78,7 @@
   .sbar.light { color: #FFFFFF; }
   .pscreen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; }
 
-  /* EXACT AppBottomNavigationBar.kt (FULL SIZE) */
+  /* EXACT AppBottomNavigationBar.kt */
   .bnav {
     margin: auto 18px 18px; height: 96px; border-radius: 34px;
     background: rgba(255,255,255,0.98); border: 2px solid #E2E8F0;
@@ -82,7 +94,6 @@
   .bnav-ic { font-size: 28px; line-height: 1; }
   .bnav-dot { position: absolute; top: 14px; right: 38px; width: 12px; height: 12px; border-radius: 50%; background: #F43F5E; }
 
-  /* TOUCH CURSOR */
   .cursor {
     position: absolute; width: 60px; height: 60px; border-radius: 50%;
     background: rgba(255,255,255,0.95); border: 5.5px solid #4F46E5;
@@ -91,7 +102,7 @@
   }
   .c-ring { position: absolute; inset: -16px; border-radius: 50%; border: 4.5px solid #4F46E5; opacity: 0; transform: scale(0.5); }
 
-  /* ---- PS1: ANDROID HOME + EXACT AUTO SMS POPUP ---- */
+  /* PS1: ANDROID HOME + EXACT AUTO SMS POPUP */
   .wall {
     flex: 1; background: linear-gradient(165deg, #1E1B4B 0%, #0F172A 55%, #064E3B 100%);
     padding: 36px 30px 36px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
@@ -101,8 +112,8 @@
   .w-clock .d { font-size: 30px; color: #CBD5E1; margin-top: 6px; }
   .w-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 22px; }
   .w-ic { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .w-ic .sq { width: 102px; height: 102px; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; color: #FFF; }
-  .w-ic span { font-size: 23px; color: #E2E8F0; font-weight: 700; }
+  .w-ic .sq { width: 100px; height: 100px; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 900; color: #FFF; }
+  .w-ic span { font-size: 22px; color: #E2E8F0; font-weight: 700; }
   .sms-ban {
     position: absolute; top: 22px; left: 22px; right: 22px;
     background: rgba(15,23,42,0.97); border: 2px solid rgba(255,255,255,0.22);
@@ -123,7 +134,7 @@
   .p-save { flex: 1.5; background: #F43F5E; color: #FFF; text-align: center; font-size: 30px; font-weight: 900; padding: 22px; border-radius: 24px; }
   .p-save.saved { background: #10B981; }
 
-  /* ---- PS2: EXACT HOME SCREEN ---- */
+  /* PS2: EXACT HOME SCREEN */
   .h-body { flex: 1; padding: 16px 28px 0; display: flex; flex-direction: column; gap: 18px; }
   .h-top { display: flex; justify-content: space-between; align-items: center; }
   .h-top b { font-size: 34px; color: #0F172A; }
@@ -146,73 +157,73 @@
   .qe-in { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 16px 20px; font-size: 27px; font-weight: 700; color: #0F172A; }
   .qe-chips { display: flex; gap: 12px; }
   .qe-chip { flex: 1; background: #F1F5F9; border-radius: 16px; padding: 13px 0; text-align: center; font-size: 22px; font-weight: 800; color: #475569; }
-  .qe-chip.hit { background: #F43F5E; color: #FFF; transform: scale(1.06); }
   .qe-modes { display: flex; gap: 14px; }
   .qe-mode { flex: 1; text-align: center; font-size: 24px; font-weight: 800; padding: 15px 0; border-radius: 18px; background: #F1F5F9; color: #64748B; }
   .qe-mode.on { background: #EEF2FF; border: 2px solid #4F46E5; color: #4F46E5; }
   .qe-save { background: #F43F5E; color: #FFF; text-align: center; font-size: 29px; font-weight: 900; padding: 20px 0; border-radius: 22px; }
-  .qe-save.ok { background: #10B981; }
 
-  /* ---- PS3: EXACT BORROW & LEND ---- */
+  /* PS3: EXACT BORROW & LEND */
   .bl-body { flex: 1; padding: 16px 28px 0; display: flex; flex-direction: column; gap: 18px; }
   .bl-tabs { display: flex; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 34px; padding: 6px; gap: 6px; }
   .bl-tab { flex: 1; text-align: center; font-size: 25px; font-weight: 800; padding: 16px 0; border-radius: 28px; color: #64748B; }
-  .bl-tab.bor { background: #10B981; color: #FFF; }
   .bl-tab.len { background: #F43F5E; color: #FFF; }
   .bl-ov { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 32px; padding: 24px; }
-  .bl-filters { display: flex; gap: 12px; }
-  .bl-f { flex: 1; text-align: center; font-size: 21px; font-weight: 800; padding: 13px 0; border-radius: 16px; background: #FFF; border: 2px solid #E2E8F0; color: #64748B; }
-  .bl-f.on { background: #EEF2FF; border-color: #4F46E5; color: #4F46E5; }
   .p-row { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 26px; padding: 20px 24px; display: flex; align-items: center; gap: 18px; }
   .p-av { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; flex-shrink: 0; }
   .badge { display: inline-block; font-size: 19px; font-weight: 800; padding: 5px 14px; border-radius: 12px; margin-top: 5px; }
   .b-g { background: #ECFDF5; color: #047857; }
+  .b-a { background: #FFFBEB; color: #B45309; }
   .rem-pill { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; border-radius: 22px; padding: 17px 22px; font-size: 23px; font-weight: 800; display: flex; justify-content: space-between; }
 
-  /* ---- PS4: EXACT ANALYTICS ---- */
-  .an-body { flex: 1; padding: 16px 28px 0; display: flex; flex-direction: column; gap: 15px; }
-  .an-rng { display: flex; background: #FFF; border: 2px solid #E2E8F0; border-radius: 24px; padding: 6px; gap: 5px; }
-  .an-r { flex: 1; text-align: center; font-size: 21px; font-weight: 800; padding: 12px 0; border-radius: 18px; color: #64748B; }
-  .an-r.on { background: #4F46E5; color: #FFF; }
-  .an-hero { background: #171A2F; color: #FFF; border-radius: 30px; padding: 22px 26px; }
-  .an-card { background: #FFF; border: 2px solid #E2E8F0; border-radius: 28px; padding: 20px 24px; }
-  .wk-bars { display: flex; align-items: flex-end; gap: 12px; height: 124px; margin-top: 12px; }
-  .wk-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-  .wk-bar { width: 100%; border-radius: 12px; background: linear-gradient(180deg, #6366F1, #818CF8); }
-  .wk-bar.pk { background: linear-gradient(180deg, #F43F5E, #FB7185); }
-  .wk-col span { font-size: 17px; font-weight: 800; color: #475569; }
-  .donut-row { display: flex; align-items: center; gap: 24px; margin-top: 10px; }
-  .donut {
-    width: 126px; height: 126px; border-radius: 50%; flex-shrink: 0;
-    background: conic-gradient(#6832EE 0deg 145deg, #F0183D 145deg 245deg, #08B84F 245deg 315deg, #FF9800 315deg 360deg);
-    display: flex; align-items: center; justify-content: center;
+  /* ==============================================================
+     ACT 4 (0.66 - 0.83): PURE CREATIVE SAVINGS & PEACE SCENE
+     ============================================================== */
+  .act4 { position: absolute; inset: 0; z-index: 22; opacity: 0; pointer-events: none; }
+  .peace-title {
+    position: absolute; top: 140px; left: 0; right: 0; text-align: center;
+    font-size: 64px; font-weight: 900; color: #065F46; line-height: 1.12;
   }
-  .donut-in { width: 76px; height: 76px; border-radius: 50%; background: #FFF; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; color: #0F172A; }
+  .growth-card {
+    position: absolute; top: 340px; left: 50%; transform: translateX(-50%);
+    width: 880px; height: 520px; background: #FFFFFF; border-radius: 44px;
+    border: 3px solid #A7F3D0; box-shadow: 0 30px 70px rgba(16,185,129,0.18);
+    padding: 36px 40px; display: flex; flex-direction: column;
+  }
+  .g-pills {
+    position: absolute; top: 906px; left: 70px; right: 70px;
+    display: flex; justify-content: space-between; gap: 18px;
+  }
+  .g-pill {
+    flex: 1; background: #FFFFFF; border: 3px solid #A7F3D0; border-radius: 28px;
+    padding: 20px 14px; text-align: center; font-size: 26px; font-weight: 900; color: #065F46;
+    box-shadow: 0 16px 36px rgba(16,185,129,0.12);
+  }
 
-  /* SCENE 5: TV-AD GRAND BRAND FINALE */
-  .end-layer {
-    position: absolute; inset: 0; z-index: 26;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    padding-top: 290px; opacity: 0; pointer-events: none;
+  /* ==============================================================
+     ACT 5 (0.83 - 1.00): GRAND TV-AD BRAND FINALE
+     ============================================================== */
+  .act5 {
+    position: absolute; inset: 0; z-index: 26; opacity: 0; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; padding-top: 260px;
   }
   .end-ic {
-    width: 256px; height: 256px; border-radius: 64px; overflow: hidden;
-    box-shadow: 0 32px 80px rgba(30,27,75,0.34), 0 0 0 5px #FFFFFF;
+    width: 264px; height: 264px; border-radius: 66px; overflow: hidden;
+    box-shadow: 0 34px 84px rgba(30,27,75,0.34), 0 0 0 6px #FFFFFF;
     margin-bottom: 36px;
   }
-  .end-name { font-size: 124px; font-weight: 900; color: #0F172A; letter-spacing: 2px; line-height: 1; }
-  .end-tag { font-size: 38px; font-weight: 800; color: #4F46E5; margin-top: 16px; }
+  .end-name { font-size: 128px; font-weight: 900; color: #0F172A; letter-spacing: 2px; line-height: 1; }
+  .end-tag { font-size: 40px; font-weight: 800; color: #4F46E5; margin-top: 14px; }
   .end-cta {
     margin-top: 46px; background: linear-gradient(135deg, #10B981, #059669);
     color: #FFFFFF; font-size: 38px; font-weight: 900;
-    padding: 26px 60px; border-radius: 999px;
-    box-shadow: 0 20px 46px rgba(16,185,129,0.35);
+    padding: 26px 62px; border-radius: 999px;
+    box-shadow: 0 22px 48px rgba(16,185,129,0.38);
   }
 
-  /* CUTE CARTOON CHARACTER (CENTER IN STORY & FINALE, PEEKS FROM BOTTOM-LEFT DURING FULL-WIDTH PHONE) */
+  /* EXPRESSIVE CUTE CARTOON CHARACTER (Stressed in Act 1 -> Happy/Celebrating in Act 4 & 5) */
   .mascot-wrap {
-    position: absolute; bottom: 56px; left: 340px; z-index: 45;
-    width: 400px; height: 590px; pointer-events: none;
+    position: absolute; bottom: 70px; left: 330px; z-index: 45;
+    width: 420px; height: 610px; pointer-events: none;
     transform-origin: bottom center;
     filter: drop-shadow(0 24px 36px rgba(15,23,42,0.22));
   }
@@ -220,26 +231,38 @@
 </head>
 <body>
 <div class="stage">
+  <div class="bg-layer bg-chaos" id="bgChaos"></div>
+  <div class="bg-layer bg-clean" id="bgClean"></div>
+  <div class="bg-layer bg-peace" id="bgPeace"></div>
   <canvas id="fxCanvas" width="1080" height="1920"></canvas>
 
-  <!-- SCENE 0: NEW YEAR MORNING STORY SCENE -->
-  <div class="story-scene" id="s0Layer">
-    <div class="cal-card" id="calCard">
-      <div class="cal-top">JANUARY</div>
-      <div class="cal-body">
-        <div class="cal-day">01</div>
-        <div class="cal-yr">2027</div>
-      </div>
+  <!-- ACT 1: PURE CREATIVE PROBLEM GRAPHICS (NO APP SCREEN!) -->
+  <div class="act1" id="act1">
+    <div class="chaos-cal" id="cCal">
+      <div class="chaos-cal-top" id="cCalTop">DECEMBER</div>
+      <div class="chaos-cal-num" id="cCalNum">2026</div>
     </div>
-    <div class="story-tag" id="storyTag">Hisaab ka tension...<br/>ab khatam!</div>
+
+    <div class="bill" id="bill1" style="top:340px;left:42px;transform:rotate(-16deg);">
+      <div class="bill-ln" style="width:70%;"></div><div class="bill-ln" style="width:90%;"></div>
+      <div class="bill-amt">-₹450</div>
+    </div>
+    <div class="bill" id="bill2" style="top:310px;right:46px;transform:rotate(14deg);">
+      <div class="bill-ln" style="width:80%;"></div><div class="bill-ln" style="width:60%;"></div>
+      <div class="bill-amt">-₹1,200</div>
+    </div>
+
+    <div class="thought th1" id="th1">😵 ₹450 kaha gaye?</div>
+    <div class="thought th2" id="th2">🤔 Udhaar kisko diya?</div>
+    <div class="thought th3" id="th3">📉 Month-end = ₹0?</div>
   </div>
 
-  <!-- FULL-WIDTH ZERO-COMPROMISE ANDROID PHONE (860px WIDE) -->
+  <!-- ACT 2 & 3: FULL-WIDTH EXACT ORIGINAL AiMS SCREENS -->
   <div class="phone-stage" id="phoneStage">
-    <div class="phone" id="phoneEl">
+    <div class="phone">
       <div class="screen">
 
-        <!-- PS1: ANDROID HOME + EXACT AUTO SMS POPUP -->
+        <!-- PS1: EXACT AUTO SMS POPUP -->
         <div class="pscreen" id="ps1">
           <div class="wall">
             <div class="sbar light"><span>09:00</span><span>5G+ 92%</span></div>
@@ -278,7 +301,7 @@
           </div>
         </div>
 
-        <!-- PS2: EXACT AIMS HOME SCREEN -->
+        <!-- PS2: EXACT ORIGINAL HOME SCREEN -->
         <div class="pscreen" id="ps2">
           <div class="sbar"><span>09:01</span><span>5G+ 92%</span></div>
           <div class="h-body">
@@ -290,14 +313,14 @@
               <div class="hero-row">
                 <div>
                   <div class="lbl">TOTAL BALANCE · ● Live</div>
-                  <div class="val" id="hBal">₹24,850.00</div>
+                  <div class="val">₹24,850.00</div>
                 </div>
                 <div class="hero-pills">
                   <div class="hp" style="color:#34D399;">↗ +₹1,500</div>
                   <div class="hp" style="color:#FB7185;">↘ -₹450</div>
                 </div>
               </div>
-              <div class="sp"><span id="hCash">💵 Cash: ₹4,350.00</span><span>📱 UPI/Bank: ₹20,500.00</span></div>
+              <div class="sp"><span>💵 Cash: ₹4,350.00</span><span>📱 UPI/Bank: ₹20,500.00</span></div>
             </div>
             <div class="seg-track">
               <div class="seg-btn exp">↘ Expense (Debited)</div>
@@ -306,18 +329,15 @@
             <div class="qe-card">
               <div style="display:flex;justify-content:space-between;font-size:25px;font-weight:900;"><span>● Record Expense</span><span style="color:#F43F5E;">Debited</span></div>
               <div class="qe-in">Morning Chai &amp; Snacks</div>
-              <div class="qe-in" style="font-size:38px;font-weight:900;"><span style="color:#F43F5E;">₹</span> <span id="qeAmt">0.00</span></div>
+              <div class="qe-in" style="font-size:38px;font-weight:900;"><span style="color:#F43F5E;">₹</span> 200.00</div>
               <div class="qe-chips">
-                <div class="qe-chip">+₹100</div>
-                <div class="qe-chip" id="q200">+₹200</div>
-                <div class="qe-chip">+₹500</div>
-                <div class="qe-chip">+₹1000</div>
+                <div class="qe-chip">+₹100</div><div class="qe-chip" style="background:#F43F5E;color:#FFF;">+₹200</div>
+                <div class="qe-chip">+₹500</div><div class="qe-chip">+₹1000</div>
               </div>
               <div class="qe-modes">
-                <div class="qe-mode on">💵 Cash</div>
-                <div class="qe-mode">📱 UPI</div>
+                <div class="qe-mode on">💵 Cash</div><div class="qe-mode">📱 UPI</div>
               </div>
-              <div class="qe-save" id="qSave">Save Expense</div>
+              <div class="qe-save">Save Expense</div>
             </div>
           </div>
           <div class="bnav">
@@ -329,37 +349,34 @@
           </div>
         </div>
 
-        <!-- PS3: EXACT BORROW & LEND SCREEN -->
+        <!-- PS3: EXACT ORIGINAL BORROW & LEND SCREEN -->
         <div class="pscreen" id="ps3">
           <div class="sbar"><span>09:02</span><span>5G+ 92%</span></div>
           <div class="bl-body">
             <div><b style="font-size:36px;color:#0F172A;">Borrow &amp; Lend</b><div style="font-size:22px;color:#64748B;">Track debts, borrowings &amp; settlements</div></div>
             <div class="bl-tabs">
-              <div class="bl-tab bor" id="tBor">🤝 I Borrowed</div>
-              <div class="bl-tab" id="tLen">💸 I Lent</div>
+              <div class="bl-tab">🤝 I Borrowed</div>
+              <div class="bl-tab len">💸 I Lent</div>
             </div>
             <div class="bl-ov">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <div>
-                  <div style="font-size:22px;color:#64748B;" id="blLbl">Pending to Return</div>
-                  <div style="font-size:50px;font-weight:900;color:#059669;margin-top:4px;" id="blAmt">₹800.00</div>
+                  <div style="font-size:22px;color:#64748B;">Pending to Collect</div>
+                  <div style="font-size:50px;font-weight:900;color:#E11D48;margin-top:4px;">₹2,100.00</div>
                 </div>
-                <div style="background:#ECFDF5;color:#047857;padding:11px 20px;border-radius:16px;font-size:22px;font-weight:900;">2 Active</div>
+                <div style="background:#FFF1F2;color:#E11D48;padding:11px 20px;border-radius:16px;font-size:22px;font-weight:900;">2 Active</div>
               </div>
-              <div style="height:11px;background:#E2E8F0;border-radius:99px;margin-top:16px;overflow:hidden;"><div id="blBar" style="height:100%;width:65%;background:#10B981;border-radius:99px;"></div></div>
-            </div>
-            <div class="bl-filters">
-              <div class="bl-f on">All (3)</div><div class="bl-f">Pending (2)</div><div class="bl-f">Settled (1)</div>
+              <div style="height:11px;background:#E2E8F0;border-radius:99px;margin-top:16px;overflow:hidden;"><div style="height:100%;width:54%;background:#F43F5E;border-radius:99px;"></div></div>
             </div>
             <div class="p-row">
-              <div class="p-av" style="background:#ECFDF5;color:#047857;" id="pa1">O</div>
-              <div style="flex:1;"><b style="font-size:28px;" id="pn1">Om Patel</b><br/><span class="badge b-g" id="pb1">● On Track · 4d</span></div>
-              <b style="font-size:30px;color:#059669;" id="pv1">₹800</b>
+              <div class="p-av" style="background:#ECFDF5;color:#047857;">D</div>
+              <div style="flex:1;"><b style="font-size:28px;">Dviti Patel</b><br/><span class="badge b-g">● Low Risk · 5d</span></div>
+              <b style="font-size:30px;color:#059669;">₹1,500</b>
             </div>
             <div class="p-row">
-              <div class="p-av" style="background:#EEF2FF;color:#4F46E5;" id="pa2">R</div>
-              <div style="flex:1;"><b style="font-size:28px;" id="pn2">Raj Patel</b><br/><span class="badge b-g" id="pb2">● Fast Payer · Settled</span></div>
-              <b style="font-size:27px;color:#64748B;" id="pv2">Settled</b>
+              <div class="p-av" style="background:#FFFBEB;color:#B45309;">S</div>
+              <div style="flex:1;"><b style="font-size:28px;">Soham Patel</b><br/><span class="badge b-a">● Medium Risk · 14d</span></div>
+              <b style="font-size:30px;color:#D97706;">₹600</b>
             </div>
             <div class="rem-pill"><span>🔔 Remind every 7 days</span><span>Active ✓</span></div>
           </div>
@@ -372,71 +389,43 @@
           </div>
         </div>
 
-        <!-- PS4: EXACT ANALYTICS -->
-        <div class="pscreen" id="ps4">
-          <div class="sbar"><span>09:03</span><span>5G+ 92%</span></div>
-          <div class="an-body">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b style="font-size:36px;color:#0F172A;">Analytics</b>
-              <span style="background:#EEF2FF;color:#4F46E5;font-size:21px;font-weight:900;padding:9px 20px;border-radius:16px;">42 TXNS</span>
-            </div>
-            <div class="an-rng">
-              <div class="an-r">1D</div><div class="an-r">7D</div><div class="an-r on">30D</div><div class="an-r">3M</div><div class="an-r">1Y</div><div class="an-r">ALL</div>
-            </div>
-            <div class="an-hero">
-              <div style="font-size:21px;color:#BBBFD0;">Total Spent • 30 Days</div>
-              <div style="font-size:48px;font-weight:900;margin-top:4px;">₹14,250</div>
-              <div style="display:flex;gap:14px;margin-top:14px;font-size:21px;font-weight:800;">
-                <span style="color:#6CF0A8;">Income ₹25,700</span><span style="color:#FFF;">·</span><span style="color:#6CF0A8;">Saved 44.5%</span>
-              </div>
-            </div>
-            <div class="an-card">
-              <div style="display:flex;justify-content:space-between;font-size:24px;font-weight:900;margin-bottom:8px;"><span>Cashflow Trend</span><span style="color:#4F46E5;">Line · Live</span></div>
-              <svg viewBox="0 0 640 124" width="100%" height="122" fill="none">
-                <path id="anLine" d="M14,104 C100,88 150,36 236,50 C322,64 384,18 476,32 C548,42 590,16 626,24" stroke="#6832EE" stroke-width="7" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760"/>
-                <circle id="anDot" cx="626" cy="24" r="10" fill="#10B981" stroke="#FFF" stroke-width="3.5" opacity="0"/>
-              </svg>
-            </div>
-            <div class="an-card">
-              <div style="font-size:24px;font-weight:900;">Category Breakdown</div>
-              <div class="donut-row">
-                <div class="donut"><div class="donut-in">4 Cats</div></div>
-                <div style="flex:1;display:flex;flex-direction:column;gap:8px;font-size:22px;font-weight:800;color:#334155;">
-                  <div style="display:flex;justify-content:space-between;"><span>🟣 Food</span><span>40%</span></div>
-                  <div style="display:flex;justify-content:space-between;"><span>🔴 Shopping</span><span>28%</span></div>
-                  <div style="display:flex;justify-content:space-between;"><span>🟢 Travel</span><span>19%</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="an-card">
-              <div style="font-size:23px;font-weight:900;">Day-of-Week Rhythm</div>
-              <div class="wk-bars">
-                <div class="wk-col"><div class="wk-bar" id="wb0" style="height:0%;"></div><span>Mon</span></div>
-                <div class="wk-col"><div class="wk-bar" id="wb1" style="height:0%;"></div><span>Tue</span></div>
-                <div class="wk-col"><div class="wk-bar" id="wb2" style="height:0%;"></div><span>Wed</span></div>
-                <div class="wk-col"><div class="wk-bar" id="wb3" style="height:0%;"></div><span>Thu</span></div>
-                <div class="wk-col"><div class="wk-bar" id="wb4" style="height:0%;"></div><span>Fri</span></div>
-                <div class="wk-col"><div class="wk-bar pk" id="wb5" style="height:0%;"></div><span>Sat</span></div>
-                <div class="wk-col"><div class="wk-bar" id="wb6" style="height:0%;"></div><span>Sun</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="bnav">
-            <div class="bnav-it"><span class="bnav-ic">🏠</span>Home</div>
-            <div class="bnav-it"><span class="bnav-ic">📥</span>Inbox</div>
-            <div class="bnav-it"><span class="bnav-ic">🕒</span>History</div>
-            <div class="bnav-it"><span class="bnav-ic">✨</span>AI Insights</div>
-            <div class="bnav-it on"><span class="bnav-ic">📊</span>Analytics</div>
-          </div>
-        </div>
-
         <div class="cursor" id="cur"><div class="c-ring" id="cRing"></div></div>
       </div>
     </div>
   </div>
 
-  <!-- SCENE 5: TV-AD GRAND BRAND FINALE (ORIGINAL XML ICON) -->
-  <div class="end-layer" id="endLayer">
+  <!-- ACT 4: PURE CREATIVE SAVINGS & PEACE-OF-MIND GRAPHICS (NO PHONE!) -->
+  <div class="act4" id="act4">
+    <div class="peace-title" id="pTitle">Kharch Control.<br/>Bachat Zyaada! 📈</div>
+    <div class="growth-card" id="gCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:24px;font-weight:800;color:#64748B;">2027 SAVINGS GROWTH</div>
+          <div style="font-size:58px;font-weight:900;color:#059669;margin-top:4px;" id="gVal">+44.5%</div>
+        </div>
+        <div style="background:#ECFDF5;border:2px solid #34D399;color:#047857;font-size:26px;font-weight:900;padding:12px 24px;border-radius:99px;">● On Track</div>
+      </div>
+      <svg viewBox="0 0 780 280" width="100%" height="280" style="margin-top:24px;" fill="none">
+        <defs>
+          <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="gFill" d="M20,250 C140,230 220,170 340,160 C460,150 560,70 740,28 L740,270 L20,270 Z" fill="url(#gArea)" opacity="0"/>
+        <path id="gLine" d="M20,250 C140,230 220,170 340,160 C460,150 560,70 740,28" stroke="#10B981" stroke-width="11" stroke-linecap="round" stroke-dasharray="860" stroke-dashoffset="860"/>
+        <circle id="gDot" cx="740" cy="28" r="16" fill="#059669" stroke="#FFFFFF" stroke-width="6" opacity="0"/>
+      </svg>
+    </div>
+    <div class="g-pills">
+      <div class="g-pill" id="gp1">📩 Auto SMS</div>
+      <div class="g-pill" id="gp2">🤝 Udhaar Clear</div>
+      <div class="g-pill" id="gp3">⚡ 100% Offline</div>
+    </div>
+  </div>
+
+  <!-- ACT 5: GRAND TV-AD BRAND FINALE (EXACT ORIGINAL XML ICON) -->
+  <div class="act5" id="act5">
     <div class="end-ic" id="endIc">
       <svg viewBox="0 0 108 108" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -453,16 +442,16 @@
       </svg>
     </div>
     <div class="end-name" id="endName">AiMS</div>
-    <div class="end-tag" id="endTag">2027 ki Smart Shuruaat</div>
+    <div class="end-tag" id="endTag">Naya Saal · Naya Bharosa</div>
     <div class="end-cta" id="endCta">FREE on Play Store</div>
   </div>
 
-  <!-- ULTRA-CUTE CARTOON CHARACTER (WARM ORANGE/AMBER HOODIE, BIG GLOSSY EYES, LIP-SYNC) -->
+  <!-- EXPRESSIVE CUTE CARTOON CHARACTER (Stressed in Act 1, Peeking in Act 2-3, Happy in Act 4-5) -->
   <div class="mascot-wrap" id="mascotWrap">
-    <svg viewBox="0 0 360 540" width="400" height="590" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 360 540" width="420" height="610" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="cHood" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+          <stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#3730A3"/>
         </linearGradient>
         <linearGradient id="cSkin" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#FFE4C8"/><stop offset="100%" stop-color="#F8C69B"/>
@@ -481,12 +470,12 @@
         <rect x="180" y="497" width="52" height="7" rx="3.5" fill="#FFFFFF"/>
 
         <g id="mLeftArm" transform="rotate(14 116 300)">
-          <path d="M116,300 C84,326 78,368 94,402" fill="none" stroke="#EA580C" stroke-width="34" stroke-linecap="round"/>
+          <path d="M116,300 C84,326 78,368 94,402" fill="none" stroke="#4338CA" stroke-width="34" stroke-linecap="round"/>
           <circle cx="95" cy="406" r="19" fill="url(#cSkin)"/>
         </g>
 
         <path d="M106,294 C106,266 238,266 238,294 L248,414 C248,434 232,446 212,446 L132,446 C112,446 96,434 96,414 Z" fill="url(#cHood)"/>
-        <path d="M138,274 Q172,300 206,274" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <path d="M138,274 Q172,300 206,274" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>
         <rect x="150" y="346" width="44" height="44" rx="12" fill="#0F172A"/>
         <path d="M161,376 L161,362 L172,372 L183,362 L183,376" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M172,369 L172,356" fill="none" stroke="#10B981" stroke-width="2.8" stroke-linecap="round"/>
@@ -500,8 +489,11 @@
           <path d="M150,50 C162,24 196,26 198,52" fill="#1C1917"/>
           <ellipse cx="120" cy="198" rx="16" ry="9" fill="#FB7185" opacity="0.38"/>
           <ellipse cx="224" cy="198" rx="16" ry="9" fill="#FB7185" opacity="0.38"/>
-          <path d="M122,138 Q142,128 160,138" fill="none" stroke="#1C1917" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M184,138 Q202,128 222,138" fill="none" stroke="#1C1917" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Sweat drop for Act 1 stressed expression -->
+          <path id="mSweat" d="M234,116 C234,116 244,132 234,142 C224,132 234,116 234,116 Z" fill="#38BDF8" opacity="0"/>
+          <!-- Dynamic Brows -->
+          <path id="mBrowL" d="M122,138 Q142,128 160,138" fill="none" stroke="#1C1917" stroke-width="5.5" stroke-linecap="round"/>
+          <path id="mBrowR" d="M184,138 Q202,128 222,138" fill="none" stroke="#1C1917" stroke-width="5.5" stroke-linecap="round"/>
           <g id="mEyes">
             <ellipse cx="142" cy="168" rx="17" ry="20" fill="#FFFFFF"/>
             <ellipse cx="202" cy="168" rx="17" ry="20" fill="#FFFFFF"/>
@@ -515,7 +507,7 @@
         </g>
 
         <g id="mRightArm" transform="rotate(-18 228 300)">
-          <path d="M228,300 C270,310 302,296 322,272" fill="none" stroke="#F59E0B" stroke-width="34" stroke-linecap="round"/>
+          <path d="M228,300 C270,310 302,296 322,272" fill="none" stroke="#4F46E5" stroke-width="34" stroke-linecap="round"/>
           <circle cx="326" cy="268" r="19" fill="url(#cSkin)"/>
           <path d="M336,262 L354,250" stroke="#FFE4C8" stroke-width="11" stroke-linecap="round"/>
         </g>
@@ -544,56 +536,74 @@ function drawFx(tSec, festive) {
   for (const pt of pts) {
     const y = (pt.y - tSec * pt.vy * (festive ? 1.8 : 0.6) + 19200) % 1920;
     const x = (pt.x + Math.sin(tSec * 1.7 + pt.ph) * 26 + 1080) % 1080;
-    ctx.globalAlpha = (festive ? 0.55 : 0.16) * (0.5 + 0.5 * Math.sin(tSec * 3.0 + pt.ph));
+    ctx.globalAlpha = (festive ? 0.52 : 0.14) * (0.5 + 0.5 * Math.sin(tSec * 3.0 + pt.ph));
     ctx.fillStyle = pt.col;
     ctx.beginPath(); ctx.arc(x, y, pt.r, 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1;
 }
 
+// 5 Story Acts mapped cleanly to the spoken lines
 const WINS = [
-  [0.00, 0.18], // 0: Morning Calendar Story Scene
-  [0.18, 0.36], // 1: Full-Width Auto SMS Popup
-  [0.36, 0.54], // 2: Full-Width Home Screen
-  [0.54, 0.72], // 3: Full-Width Borrow & Lend
-  [0.72, 0.85], // 4: Full-Width Analytics
-  [0.85, 1.01]  // 5: Grand Brand Finale
+  [0.00, 0.24], // Act 1: Pure Creative Problem Scene (No App)
+  [0.24, 0.45], // Act 2: Exact Auto SMS Popup (Full-Width Phone)
+  [0.45, 0.66], // Act 3: Exact Home + Borrow & Lend (Full-Width Phone)
+  [0.66, 0.83], // Act 4: Pure Creative Savings & Peace Scene (No Phone)
+  [0.83, 1.01]  // Act 5: Grand Brand Finale (Original XML Icon)
 ];
 
-function animateMascot(sIdx, tSec, amp, p) {
+function animateMascot(act, lp, tSec, amp, p) {
   const wrap = el('mascotWrap');
-  // Center full-size in Scene 0 & 5; shrinks & peeks cleanly from bottom-left during full-width phone scenes!
-  let xPos = 340, sc = 1.0, bPos = 56;
-  if (sIdx === 0) {
-    const t = clamp((p - 0.15) / 0.03);
-    xPos = lerp(340, -78, t); sc = lerp(1.0, 0.58, t); bPos = lerp(56, -24, t);
-  } else if (sIdx === 5) {
-    const t = clamp((p - 0.85) / 0.04);
-    xPos = lerp(-78, 340, t); sc = lerp(0.58, 1.0, t); bPos = lerp(-24, 56, t);
+  let xPos = 330, sc = 1.0, bPos = 68;
+
+  if (act === 0) {
+    const t = clamp((p - 0.21) / 0.03);
+    xPos = lerp(330, -90, t); sc = lerp(1.0, 0.56, t); bPos = lerp(68, -26, t);
+  } else if (act === 1 || act === 2) {
+    xPos = -90; sc = 0.56; bPos = -26;
+  } else if (act === 3) {
+    const t = clamp((p - 0.66) / 0.04);
+    xPos = lerp(-90, 330, t); sc = lerp(0.56, 0.94, t); bPos = lerp(-26, 48, t);
   } else {
-    xPos = -78; sc = 0.58; bPos = -24;
+    xPos = 330; sc = 0.98; bPos = 54;
   }
   wrap.style.left = xPos.toFixed(1) + 'px';
   wrap.style.bottom = bPos.toFixed(1) + 'px';
   wrap.style.transform = `scale(${sc.toFixed(3)})`;
 
-  const bob = Math.sin(tSec * 4.5) * 7 + (sIdx === 5 ? Math.abs(Math.sin(tSec * 8)) * -18 : 0);
+  const isStressed = (act === 0 && lp < 0.72);
+  el('mSweat').setAttribute('opacity', isStressed ? '0.9' : '0');
+
+  if (isStressed) {
+    el('mBrowL').setAttribute('d', 'M122,142 Q142,136 160,126');
+    el('mBrowR').setAttribute('d', 'M184,126 Q202,136 222,142');
+  } else {
+    el('mBrowL').setAttribute('d', 'M122,138 Q142,126 160,138');
+    el('mBrowR').setAttribute('d', 'M184,138 Q202,126 222,138');
+  }
+
+  const bob = isStressed
+    ? Math.sin(tSec * 9.0) * 4
+    : Math.sin(tSec * 4.5) * 7 + (act >= 3 ? Math.abs(Math.sin(tSec * 7.5)) * -15 : 0);
   const breath = 1 + 0.015 * Math.sin(tSec * 3.0);
   el('mBody').setAttribute('transform', `translate(0, ${bob.toFixed(2)}) scale(1, ${breath.toFixed(4)})`);
 
-  const tilt = Math.sin(tSec * 2.5) * 4.5 + (amp * 4.0) * Math.sin(tSec * 9.0);
+  const tilt = isStressed ? Math.sin(tSec * 6.5) * 6.5 : Math.sin(tSec * 2.5) * 4.5 + (amp * 4.0) * Math.sin(tSec * 9.0);
   el('mHead').setAttribute('transform', `rotate(${tilt.toFixed(2)} 172 254)`);
 
   const blink = tSec % 3.1;
   const ey = (blink > 2.94 && blink < 3.08) ? 0.12 : 1.0;
   el('mEyes').setAttribute('transform', `translate(0, ${(168 * (1 - ey)).toFixed(1)}) scale(1, ${ey.toFixed(2)})`);
 
-  const lookX = (sIdx === 0 || sIdx === 5) ? 0 : 6;
+  const lookX = (act === 1 || act === 2) ? 6 : 0;
   el('mPupilL').setAttribute('cx', String(144 + lookX));
   el('mPupilR').setAttribute('cx', String(204 + lookX));
 
   const open = clamp(amp * 22, 0, 22);
-  if (open < 2.5) {
+  if (isStressed && open < 4) {
+    el('mMouth').setAttribute('d', 'M152,222 Q172,210 192,222');
+    el('mMouth').setAttribute('fill', 'none');
+  } else if (open < 2.5) {
     el('mMouth').setAttribute('d', 'M150,212 Q172,228 194,212');
     el('mMouth').setAttribute('fill', 'none');
   } else {
@@ -603,8 +613,8 @@ function animateMascot(sIdx, tSec, amp, p) {
 
   let rArm = -18 + Math.sin(tSec * 5.2) * 10;
   let lArm = 14 + Math.sin(tSec * 3.5) * 6;
-  if (sIdx === 0) { rArm = -58 + Math.sin(tSec * 12) * 18; lArm = 22 + Math.sin(tSec * 4) * 8; }
-  else if (sIdx === 5) { rArm = -62 + Math.sin(tSec * 10) * 12; lArm = 52 + Math.sin(tSec * 10) * 10; }
+  if (isStressed) { rArm = -96 + Math.sin(tSec * 8) * 6; lArm = 96 + Math.sin(tSec * 8) * 6; }
+  else if (act === 3 || act === 4) { rArm = -62 + Math.sin(tSec * 10) * 12; lArm = 54 + Math.sin(tSec * 10) * 10; }
   el('mRightArm').setAttribute('transform', `rotate(${rArm.toFixed(2)} 228 300)`);
   el('mLeftArm').setAttribute('transform', `rotate(${lArm.toFixed(2)} 116 300)`);
 }
@@ -621,59 +631,52 @@ function setCursor(show, x, y, press) {
 }
 
 window.setFrame = function(p, tSec, amp) {
-  let sIdx = WINS.findIndex(([a, b]) => p >= a && p < b);
-  if (sIdx === -1) sIdx = WINS.length - 1;
-  const [sa, sb] = WINS[sIdx];
+  let act = WINS.findIndex(([a, b]) => p >= a && p < b);
+  if (act === -1) act = WINS.length - 1;
+  const [sa, sb] = WINS[act];
   const lp = clamp((p - sa) / Math.max(0.01, sb - sa));
 
-  drawFx(tSec, sIdx === 0 || sIdx === 5);
-  animateMascot(sIdx, tSec, amp, p);
+  el('bgChaos').style.opacity = act === 0 ? 1 : 0;
+  el('bgClean').style.opacity = (act === 1 || act === 2) ? 1 : 0;
+  el('bgPeace').style.opacity = (act === 3 || act === 4) ? 1 : 0;
 
-  const s0 = el('s0Layer'), rig = el('phoneStage'), endL = el('endLayer');
+  drawFx(tSec, act >= 3);
+  animateMascot(act, lp, tSec, amp, p);
 
-  if (sIdx === 0) {
-    s0.style.opacity = p > 0.16 ? lerp(1, 0, (p - 0.16) / 0.02) : 1;
-    rig.style.opacity = p > 0.16 ? lerp(0, 1, (p - 0.16) / 0.02) : 0;
-    endL.style.opacity = 0;
-    el('calCard').style.transform = `scale(${lerp(0.55, 1, easeBack(lp / 0.28))})`;
-    el('storyTag').style.opacity = easeOut((lp - 0.24) / 0.24);
-    setCursor(false, 50, 50, 0);
-    return;
-  }
-
-  if (sIdx === 5) {
-    s0.style.opacity = 0;
-    rig.style.opacity = p < 0.87 ? lerp(1, 0, (p - 0.85) / 0.02) : 0;
-    endL.style.opacity = p < 0.87 ? lerp(0, 1, (p - 0.85) / 0.02) : 1;
-    el('endIc').style.transform = `scale(${lerp(0.45, 1, easeBack(lp / 0.30))})`;
-    el('endName').style.opacity = easeOut((lp - 0.16) / 0.22);
-    el('endTag').style.opacity = easeOut((lp - 0.28) / 0.22);
-    const pulse = 1 + 0.03 * Math.sin(tSec * 6.5);
-    el('endCta').style.opacity = easeOut((lp - 0.40) / 0.22);
-    el('endCta').style.transform = `scale(${pulse.toFixed(3)})`;
-    setCursor(false, 50, 50, 0);
-    return;
-  }
-
-  s0.style.opacity = 0;
-  endL.style.opacity = 0;
-  rig.style.opacity = 1;
-
-  for (let k = 1; k <= 4; k++) {
-    const ps = el('ps' + k);
-    if (k === sIdx) {
-      const en = easeOut(lp / 0.14);
-      ps.style.opacity = en;
-      ps.style.transform = `translateY(${lerp(28, 0, en).toFixed(1)}px)`;
-    } else ps.style.opacity = 0;
-  }
+  el('act1').style.opacity = act === 0 ? (p > 0.22 ? lerp(1, 0, (p - 0.22) / 0.02) : 1) : 0;
+  el('phoneStage').style.opacity = (act === 1 || act === 2) ? 1 : 0;
+  el('act4').style.opacity = act === 3 ? (p > 0.81 ? lerp(1, 0, (p - 0.81) / 0.02) : 1) : 0;
+  el('act5').style.opacity = act === 4 ? 1 : 0;
 
   setCursor(false, 50, 50, 0);
 
-  if (sIdx === 1) {
-    el('smsBan').style.transform = `translateY(${lerp(-180, 0, easeBack((lp - 0.05) / 0.16))}px)`;
-    el('ovDim').style.opacity = easeOut((lp - 0.20) / 0.14);
-    el('popCard').style.transform = `scale(${lerp(0.86, 1, easeBack((lp - 0.20) / 0.16))})`;
+  // ACT 1: PROBLEM GRAPHICS + 2026 -> 2027 FLIP
+  if (act === 0) {
+    const flipped = lp >= 0.72;
+    el('cCalTop').textContent = flipped ? '1 JANUARY' : 'DECEMBER';
+    el('cCalTop').style.background = flipped ? '#10B981' : '#E11D48';
+    el('cCalNum').textContent = flipped ? '2027' : '2026';
+    el('cCal').style.transform = `translateX(-50%) scale(${lerp(0.75, 1, easeBack(lp / 0.22))}) rotate(${flipped ? 0 : Math.sin(tSec * 6) * 2.5}deg)`;
+
+    el('bill1').style.transform = `translateY(${Math.sin(tSec * 3.5) * 18}px) rotate(${-16 + Math.sin(tSec * 2) * 5}deg)`;
+    el('bill2').style.transform = `translateY(${Math.cos(tSec * 3.2) * 18}px) rotate(${14 + Math.cos(tSec * 2) * 5}deg)`;
+    el('bill1').style.opacity = flipped ? 0 : 1;
+    el('bill2').style.opacity = flipped ? 0 : 1;
+
+    ['th1','th2','th3'].forEach((id, idx) => {
+      const k = easeBack((lp - (0.08 + idx * 0.16)) / 0.16);
+      el(id).style.opacity = flipped ? 0 : clamp((lp - (0.06 + idx * 0.16)) / 0.08);
+      el(id).style.transform = `scale(${clamp(k, 0, 1.05)})`;
+    });
+    return;
+  }
+
+  // ACT 2: EXACT AUTO SMS POPUP
+  if (act === 1) {
+    el('ps1').style.opacity = 1; el('ps2').style.opacity = 0; el('ps3').style.opacity = 0;
+    el('smsBan').style.transform = `translateY(${lerp(-180, 0, easeBack((lp - 0.04) / 0.16))}px)`;
+    el('ovDim').style.opacity = easeOut((lp - 0.18) / 0.14);
+    el('popCard').style.transform = `scale(${lerp(0.86, 1, easeBack((lp - 0.18) / 0.16))})`;
     if (lp > 0.34) {
       if (lp < 0.50) setCursor(true, lerp(28, 50, (lp - 0.34) / 0.16), lerp(82, 58, (lp - 0.34) / 0.16), 0);
       else if (lp < 0.60) setCursor(true, 50, 58, (lp - 0.50) / 0.10);
@@ -683,55 +686,46 @@ window.setFrame = function(p, tSec, amp) {
     el('pFood').classList.toggle('sel', lp >= 0.52);
     el('pSave').classList.toggle('saved', lp >= 0.78);
     el('pSave').textContent = lp >= 0.78 ? '✓ Saved!' : 'Save Entry';
+    return;
   }
 
-  if (sIdx === 2) {
-    if (lp > 0.20) {
-      if (lp < 0.36) setCursor(true, lerp(76, 40, (lp - 0.20) / 0.16), lerp(82, 60, (lp - 0.20) / 0.16), 0);
-      else if (lp < 0.46) setCursor(true, 40, 60, (lp - 0.36) / 0.10);
-      else if (lp < 0.64) setCursor(true, lerp(40, 50, (lp - 0.46) / 0.18), lerp(60, 77, (lp - 0.46) / 0.18), 0);
-      else setCursor(true, 50, 77, clamp((lp - 0.64) / 0.12));
+  // ACT 3: EXACT HOME -> BORROW & LEND
+  if (act === 2) {
+    el('ps1').style.opacity = 0;
+    const showBL = lp >= 0.52;
+    el('ps2').style.opacity = showBL ? 0 : 1;
+    el('ps3').style.opacity = showBL ? 1 : 0;
+    if (lp > 0.34 && lp < 0.56) {
+      if (lp < 0.46) setCursor(true, lerp(50, 82, (lp - 0.34) / 0.12), lerp(40, 8, (lp - 0.34) / 0.12), 0);
+      else setCursor(true, 82, 8, clamp((lp - 0.46) / 0.10));
     }
-    el('q200').classList.toggle('hit', lp >= 0.38);
-    el('qeAmt').textContent = lp >= 0.38 ? '200.00' : '0.00';
-    el('qSave').classList.toggle('ok', lp >= 0.66);
-    el('qSave').textContent = lp >= 0.66 ? '✓ Expense Saved!' : 'Save Expense';
-    el('hBal').textContent = lp >= 0.66 ? '₹24,650.00' : '₹24,850.00';
-    el('hCash').textContent = lp >= 0.66 ? '💵 Cash: ₹4,150.00' : '💵 Cash: ₹4,350.00';
+    return;
   }
 
-  if (sIdx === 3) {
-    if (lp > 0.26 && lp < 0.58) {
-      if (lp < 0.42) setCursor(true, lerp(30, 74, (lp - 0.26) / 0.16), lerp(55, 19, (lp - 0.26) / 0.16), 0);
-      else setCursor(true, 74, 19, clamp((lp - 0.42) / 0.14));
-    }
-    const isLent = lp >= 0.44;
-    el('tBor').className = 'bl-tab' + (!isLent ? ' bor' : '');
-    el('tLen').className = 'bl-tab' + (isLent ? ' len' : '');
-    el('blLbl').textContent = isLent ? 'Pending to Collect' : 'Pending to Return';
-    el('blAmt').textContent = isLent ? '₹2,100.00' : '₹800.00';
-    el('blAmt').style.color = isLent ? '#E11D48' : '#059669';
-    el('blBar').style.background = isLent ? '#F43F5E' : '#10B981';
-    el('blBar').style.width = isLent ? '42%' : '65%';
-    el('pa1').textContent = isLent ? 'D' : 'O';
-    el('pn1').textContent = isLent ? 'Dviti Patel' : 'Om Patel';
-    el('pb1').textContent = isLent ? '● Low Risk · 5d' : '● On Track · 4d';
-    el('pv1').textContent = isLent ? '₹1,500' : '₹800';
-    el('pa2').textContent = isLent ? 'S' : 'R';
-    el('pn2').textContent = isLent ? 'Soham Patel' : 'Raj Patel';
-    el('pb2').textContent = isLent ? '● Medium Risk · 14d' : '● Fast Payer · Settled';
-    el('pv2').textContent = isLent ? '₹600' : 'Settled';
-  }
-
-  if (sIdx === 4) {
-    const lK = easeOut(lp / 0.48);
-    el('anLine').setAttribute('stroke-dashoffset', (760 * (1 - lK)).toFixed(2));
-    el('anDot').setAttribute('opacity', lK > 0.9 ? '1' : '0');
-    [42, 58, 36, 68, 76, 98, 62].forEach((h, idx) => {
-      const bk = easeBack((lp - (0.14 + idx * 0.05)) / 0.22);
-      el('wb' + idx).style.height = (h * clamp(bk)).toFixed(1) + '%';
+  // ACT 4: PURE CREATIVE SAVINGS & PEACE-OF-MIND GRAPHICS
+  if (act === 3) {
+    el('pTitle').style.transform = `translateY(${lerp(36, 0, easeOut(lp / 0.20))}px)`;
+    el('gCard').style.transform = `translateX(-50%) scale(${lerp(0.86, 1, easeBack(lp / 0.24))})`;
+    const lK = easeOut((lp - 0.12) / 0.52);
+    el('gLine').setAttribute('stroke-dashoffset', (860 * (1 - lK)).toFixed(1));
+    el('gFill').setAttribute('opacity', (lK * 0.95).toFixed(2));
+    el('gDot').setAttribute('opacity', lK > 0.9 ? '1' : '0');
+    el('gVal').textContent = '+' + (44.5 * lK).toFixed(1) + '%';
+    ['gp1','gp2','gp3'].forEach((id, idx) => {
+      const k = easeBack((lp - (0.28 + idx * 0.12)) / 0.20);
+      el(id).style.opacity = clamp((lp - (0.26 + idx * 0.12)) / 0.10);
+      el(id).style.transform = `translateY(${lerp(36, 0, k)}px)`;
     });
+    return;
   }
+
+  // ACT 5: BRAND FINALE
+  el('endIc').style.transform = `scale(${lerp(0.45, 1, easeBack(lp / 0.28))})`;
+  el('endName').style.opacity = easeOut((lp - 0.14) / 0.22);
+  el('endTag').style.opacity = easeOut((lp - 0.26) / 0.22);
+  const pulse = 1 + 0.035 * Math.sin(tSec * 6.5);
+  el('endCta').style.opacity = easeOut((lp - 0.36) / 0.22);
+  el('endCta').style.transform = `scale(${pulse.toFixed(3)})`;
 };
 window.setFrame(0, 0, 0);
 </script>
