@@ -20,12 +20,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg & Playwright (Same as Brag Stack)
+      - name: Install FFmpeg, Fonts & Playwright
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
           pip install --upgrade pip
-          pip install playwright
+          pip install playwright numpy
           playwright install chromium --with-deps
 
       - name: Generate Gemini TTS Audio (Rotational Keys)
@@ -38,7 +38,15 @@ jobs:
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
-      - name: Render Synced 1080x1920 Video (No Subtitles)
+      - name: Fetch Pixabay Motion Clips (Fireworks & Finance)
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python3 scripts/fetch_pixabay.py
+
+      - name: Mix Studio SFX + Subtle BGM + Voiceover
+        run: python3 scripts/mix_audio.py
+
+      - name: Render Animated 1080x1920 Reel (No Subtitles)
         run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact
