@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #070A12; color: #F8FAFC;
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  .stage {
+    position: relative; width: 1080px; height: 1920px;
+    background-color: #070A12;
+    background-image:
+      radial-gradient(circle at 50% 42%, rgba(99,102,241,0.24) 0%, rgba(16,185,129,0.06) 40%, transparent 70%),
+      radial-gradient(rgba(129,140,248,0.14) 2px, transparent 2px);
+    background-size: 100% 100%, 42px 42px;
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transform: scale(0.96);
+  }
+  .scene.active { opacity: 1; transform: scale(1); }
+
+  /* PART 1: 2D NEW YEAR 2027 GRAPHICS */
+  .ny-badge {
+    background: rgba(16,185,129,0.16); border: 2px solid rgba(16,185,129,0.55);
+    color: #6EE7B7; font-size: 32px; font-weight: 800; letter-spacing: 4px;
+    padding: 16px 38px; border-radius: 999px; margin-bottom: 42px;
+  }
+  .ny-year {
+    font-size: 210px; font-weight: 900; letter-spacing: -6px; line-height: 1;
+    background: linear-gradient(135deg, #FFFFFF 0%, #A5B4FC 55%, #10B981 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 18px 40px rgba(99,102,241,0.45));
+  }
+  .ny-title { font-size: 68px; font-weight: 900; margin-top: 20px; color: #FFFFFF; }
+  .ny-card {
+    margin-top: 70px; width: 860px;
+    background: rgba(17,22,38,0.92); border: 2px solid rgba(129,140,248,0.35);
+    border-radius: 40px; padding: 48px; display: flex; flex-direction: column; gap: 28px;
+  }
+  .ny-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.04); border-radius: 24px; padding: 26px 32px;
+    font-size: 34px; font-weight: 700;
+  }
+  .ny-row .neg { color: #FB7185; font-weight: 900; }
+  .ny-row .pos { color: #10B981; font-weight: 900; }
+
+  /* PART 2: EXACT MOBILE FRAME (PROPER 9:16 SIZING) */
+  .top-head {
+    position: absolute; top: 110px; left: 0; right: 0; text-align: center;
+    font-size: 72px; font-weight: 900; color: #FFF; letter-spacing: -1.5px;
+  }
+  .top-head span { color: #818CF8; }
+  .top-head .g { color: #10B981; }
+  .phone {
+    position: relative; width: 720px; height: 1480px; margin-top: 150px;
+    background: #0B0E17; border-radius: 76px; border: 6px solid #2A324B;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.85), 0 0 80px rgba(99,102,241,0.25);
+    padding: 20px; overflow: hidden;
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%; border-radius: 58px;
+    background: #0D111E; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .sbar {
+    height: 62px; padding: 18px 36px 0; display: flex; justify-content: space-between;
+    font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.85);
+  }
+  .home-wall {
+    flex: 1; background: linear-gradient(165deg, #17153B, #0F172A 55%, #090D16);
+    padding: 40px 30px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+  }
+  .clock { text-align: center; margin-top: 40px; }
+  .clock .t { font-size: 110px; font-weight: 800; }
+  .clock .d { font-size: 28px; color: #94A3B8; margin-top: 6px; }
+  .popup-wrap {
+    position: absolute; inset: 0; background: rgba(2,6,23,0.7);
+    display: flex; align-items: center; justify-content: center; padding: 34px;
+  }
+  .popup-card {
+    width: 100%; background: #FFFFFF; color: #0F172A; border-radius: 42px; padding: 34px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.75);
+  }
+  .p-tag { display: inline-block; background: #FFF1F2; color: #E11D48; font-size: 24px; font-weight: 800; padding: 8px 18px; border-radius: 16px; }
+  .p-amt { margin-top: 20px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 24px; padding: 20px 26px; font-size: 52px; font-weight: 900; }
+  .p-amt span { color: #F43F5E; }
+  .p-name { margin-top: 18px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 22px; padding: 18px 24px; font-size: 32px; font-weight: 800; }
+  .p-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+  .p-cat { background: #F1F5F9; border: 2px solid #E2E8F0; border-radius: 20px; padding: 16px 6px; text-align: center; font-size: 22px; font-weight: 800; color: #334155; }
+  .p-cat.sel { background: #FFF1F2; border-color: #F43F5E; color: #E11D48; }
+  .p-save { margin-top: 24px; background: #10B981; color: #FFF; text-align: center; font-size: 30px; font-weight: 900; padding: 22px; border-radius: 24px; }
+
+  /* DASHBOARD + LEDGERS */
+  .dash { flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 22px; }
+  .hero {
+    background: linear-gradient(135deg, #0F172A, #1E1B4B, #312E81);
+    border: 2px solid rgba(129,140,248,0.4); border-radius: 36px; padding: 30px;
+  }
+  .hero .l { font-size: 22px; font-weight: 800; color: #C7D2FE; letter-spacing: 2px; }
+  .hero .v { font-size: 60px; font-weight: 900; margin-top: 8px; }
+  .hero .sp { display: flex; justify-content: space-between; margin-top: 22px; padding-top: 18px; border-top: 2px solid rgba(255,255,255,0.14); font-size: 26px; font-weight: 800; }
+  .ledger-row {
+    background: #141A2E; border: 2px solid rgba(255,255,255,0.08); border-radius: 28px;
+    padding: 24px 28px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .ledger-row b { display: block; font-size: 30px; }
+  .ledger-row small { font-size: 22px; color: #94A3B8; }
+  .ledger-row .a-g { font-size: 34px; font-weight: 900; color: #10B981; }
+  .ledger-row .a-r { font-size: 34px; font-weight: 900; color: #F43F5E; }
+  .ai-pill {
+    margin-top: auto; background: linear-gradient(135deg, #1E1B4B, #111827);
+    border: 2px solid rgba(16,185,129,0.5); border-radius: 30px; padding: 26px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* OUTRO ORIGINAL ICON */
+  .outro-icon { width: 260px; height: 260px; border-radius: 64px; overflow: hidden; box-shadow: 0 24px 70px rgba(99,102,241,0.55); margin-bottom: 42px; }
+  .outro-name { font-size: 112px; font-weight: 900; letter-spacing: 2px; }
+  .outro-sub { font-size: 36px; font-weight: 700; color: #A5B4FC; margin-top: 12px; }
+  .outro-cta {
+    margin-top: 64px; background: #10B981; color: #FFFFFF;
+    font-size: 38px; font-weight: 900; padding: 26px 56px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- SCENE 0: 2D NEW YEAR 2027 (0% - 25%) -->
+  <div class="scene" id="s0">
+    <div class="ny-badge">1 JANUARY 2027</div>
+    <div class="ny-year">2027</div>
+    <div class="ny-title">Happy New Year!</div>
+  </div>
+
+  <!-- SCENE 1: 2D MONEY MANAGEMENT THOUGHT (25% - 50%) -->
+  <div class="scene" id="s1">
+    <div class="ny-title" style="font-size:74px;">Is Saal Smart Bano</div>
+    <div class="ny-card">
+      <div class="ny-row"><span>☕ Daily Cash</span><span class="neg">Track Zero? ❌</span></div>
+      <div class="ny-row"><span>📱 UPI Payments</span><span class="neg">No Record? ❌</span></div>
+      <div class="ny-row"><span>🤝 Friends Udhaar</span><span class="neg">Bhool Gaye? ❌</span></div>
+      <div class="ny-row" style="border:2px solid #10B981;"><span>🧠 2027 Goal</span><span class="pos">Smart Control ✓</span></div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: EXACT HOME SCREEN SMS POPUP (50% - 68%) -->
+  <div class="scene" id="s2">
+    <div class="top-head">Auto SMS <span>Popup</span></div>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>09:00</span><span>5G+ 92%</span></div>
+      <div class="home-wall">
+        <div class="clock"><div class="t">09:00</div><div class="d">Fri, 1 Jan 2027</div></div>
+        <div class="popup-wrap">
+          <div class="popup-card">
+            <div class="p-tag">↘ DEBITED · UPI</div>
+            <div class="p-amt"><span>₹</span> 450.00</div>
+            <div class="p-name">Jaymin Patel</div>
+            <div class="p-cats">
+              <div class="p-cat">🛍 Shop</div>
+              <div class="p-cat">🤝 Lend</div>
+              <div class="p-cat sel">🍽 Food</div>
+              <div class="p-cat">••• More</div>
+            </div>
+            <div class="p-save">✓ Save Entry</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- SCENE 3: LIVE CASH/UPI + UDHAAR + AI SCORE (68% - 86%) -->
+  <div class="scene" id="s3">
+    <div class="top-head">All-In-One <span class="g">AiMS</span></div>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>09:01</span><span>5G+ 92%</span></div>
+      <div class="dash">
+        <div style="font-size:34px;font-weight:900;">Hello, Jaymin Patel 👋</div>
+        <div class="hero">
+          <div class="l">TOTAL BALANCE · ● LIVE</div>
+          <div class="v">₹24,850.00</div>
+          <div class="sp"><span>💵 Cash: ₹4,350</span><span>📱 UPI: ₹20,500</span></div>
+        </div>
+        <div class="ledger-row">
+          <div><b>Dviti Patel</b><small>To Collect · Low Risk</small></div>
+          <div class="a-g">+₹1,500</div>
+        </div>
+        <div class="ledger-row">
+          <div><b>Om Patel</b><small>To Return · On Track</small></div>
+          <div class="a-r">-₹800</div>
+        </div>
+        <div class="ledger-row">
+          <div><b>Soham Patel &amp; Raj Patel</b><small>Borrow &amp; Lend · Auto Remind</small></div>
+          <div class="a-g">Synced ✓</div>
+        </div>
+        <div class="ai-pill">
+          <div><b style="font-size:32px;display:block;">AI Health Score</b><small style="font-size:22px;color:#94A3B8;">Works 100% Offline</small></div>
+          <div style="font-size:58px;font-weight:900;color:#10B981;">88</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- SCENE 4: ORIGINAL XML ICON + PLAY STORE CTA (86% - 100%) -->
+  <div class="scene" id="s4">
+    <div class="outro-icon">
+      <svg viewBox="0 0 108 108" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0F172A"/>
+            <stop offset="60%" stop-color="#1E1B4B"/>
+            <stop offset="100%" stop-color="#172554"/>
+          </linearGradient>
+        </defs>
+        <rect width="108" height="108" fill="url(#bg)"/>
+        <circle cx="54" cy="54" r="28" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1.5"/>
+        <path d="M34,67 L34,44 L54,61 L74,44 L74,67" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M54,54 L54,32" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+        <path d="M46.5,39.5 L54,32 L61.5,39.5" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="54" cy="24.5" r="2.5" fill="#6366F1"/>
+      </svg>
+    </div>
+    <div class="outro-name">AiMS</div>
+    <div class="outro-sub">AI Based Money Management System</div>
+    <div class="outro-cta">FREE on Play Store · Link in Bio</div>
+  </div>
+</div>
+
+<script>
+window.setProgress = function(p) {
+  let idx = 0;
+  if (p < 0.24) idx = 0;
+  else if (p < 0.50) idx = 1;
+  else if (p < 0.68) idx = 2;
+  else if (p < 0.86) idx = 3;
+  else idx = 4;
+  for (let i = 0; i < 5; i++) {
+    document.getElementById('s' + i).classList.toggle('active', i === idx);
+  }
+};
+window.setProgress(0);
+</script>
+</body>
+</html>
