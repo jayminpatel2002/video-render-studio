@@ -8,7 +8,7 @@ OUT_SFX_BGM = Path("build/sfx_bgm.wav")
 FINAL_WAV = Path("build/final_audio.wav")
 
 meta = json.loads(Path("build/meta.json").read_text(encoding="utf-8"))
-dur = max(5.0, float(meta.get("duration", 30.0)))
+dur = max(5.0, float(meta.get("duration", 32.0)))
 n_samples = int(dur * SR)
 mix = np.zeros(n_samples, dtype=np.float64)
 
@@ -19,33 +19,30 @@ def add_wave(buf, start_sec, arr, gain=1.0):
     n = min(len(arr), len(buf) - i0)
     buf[i0:i0+n] += arr[:n] * gain
 
-def make_whoosh(length=0.26):
+def make_whoosh(length=0.25):
     t = np.linspace(0, length, int(SR * length), endpoint=False)
-    rng = np.random.default_rng(101)
+    rng = np.random.default_rng(109)
     noise = rng.normal(0, 1, len(t))
     env = np.sin(np.pi * t / length) ** 1.4
     smooth = np.convolve(noise, np.ones(14) / 14.0, mode="same")
-    sweep = np.sin(2 * np.pi * (200 + 620 * (t / length)) * t) * 0.32
+    sweep = np.sin(2 * np.pi * (200 + 620 * (t / length)) * t) * 0.30
     return (smooth * 0.85 + sweep) * env
 
-def make_impact(length=0.45):
+def make_impact(length=0.42):
     t = np.linspace(0, length, int(SR * length), endpoint=False)
-    freq = 120.0 * np.exp(-t * 9.0) + 38.0
-    env = np.exp(-t * 6.5)
-    return np.sin(2 * np.pi * freq * t) * env
+    freq = 118.0 * np.exp(-t * 9.0) + 38.0
+    return np.sin(2 * np.pi * freq * t) * np.exp(-t * 6.5)
 
-def make_ding(f1=987.77, f2=1479.98, length=0.30):
+def make_ding(f1=987.77, f2=1479.98, length=0.28):
     t = np.linspace(0, length, int(SR * length), endpoint=False)
-    env = np.exp(-t * 11.0)
-    return (0.65 * np.sin(2 * np.pi * f1 * t) + 0.35 * np.sin(2 * np.pi * f2 * t)) * env
+    return (0.65 * np.sin(2 * np.pi * f1 * t) + 0.35 * np.sin(2 * np.pi * f2 * t)) * np.exp(-t * 11.0)
 
 def make_tap(length=0.055):
     t = np.linspace(0, length, int(SR * length), endpoint=False)
-    env = np.exp(-t * 78.0)
     freq = 820.0 * np.exp(-t * 22.0) + 220.0
-    return np.sin(2 * np.pi * freq * t) * env
+    return np.sin(2 * np.pi * freq * t) * np.exp(-t * 78.0)
 
-def make_chord(length=0.75):
+def make_chord(length=0.72):
     t = np.linspace(0, length, int(SR * length), endpoint=False)
     env = np.minimum(1.0, t / 0.018) * np.exp(-t * 3.5)
     return (
@@ -55,7 +52,6 @@ def make_chord(length=0.75):
         0.22 * np.sin(2 * np.pi * 1046.5 * t)
     ) * env
 
-# Sleek Apple/CRED-style rhythmic electronic BGM bed
 chords = [
     [220.00, 261.63, 329.63],
     [196.00, 246.94, 293.66],
@@ -84,28 +80,18 @@ bgm[:fade_in] *= np.linspace(0, 1, fade_in)
 bgm[-fade_out:] *= np.linspace(1, 0, fade_out)
 mix += bgm * 0.10
 
-whoosh = make_whoosh()
-impact = make_impact()
-ding = make_ding()
-tap = make_tap()
-chord = make_chord()
-
-# 7 Cinema Scene Transitions: 0.14, 0.30, 0.46, 0.61, 0.76, 0.88
-add_wave(mix, 0.08, impact, gain=0.26)
+whoosh, impact, ding, tap, chord = make_whoosh(), make_impact(), make_ding(), make_tap(), make_chord()
+add_wave(mix, 0.08, impact, gain=0.24)
 for frac in (0.14, 0.30, 0.46, 0.61, 0.76, 0.88):
     add_wave(mix, max(0.0, dur * frac - 0.08), whoosh, gain=0.22)
-    add_wave(mix, dur * frac, impact, gain=0.14)
+    add_wave(mix, dur * frac, impact, gain=0.13)
 
-# Scene 1 (0.14 -> 0.30): SMS ding + Food tap + Save tap
 add_wave(mix, dur * 0.16, ding, gain=0.24)
 add_wave(mix, dur * 0.22, tap, gain=0.34)
 add_wave(mix, dur * 0.26, tap, gain=0.34)
-# Scene 2 (0.30 -> 0.46): +200 tap + Save Expense tap
 add_wave(mix, dur * 0.36, tap, gain=0.34)
 add_wave(mix, dur * 0.41, tap, gain=0.34)
-# Scene 3 (0.46 -> 0.61): Switch to I Lent tab
 add_wave(mix, dur * 0.53, tap, gain=0.34)
-# Scene 6 (0.88 -> 1.00): Install tap + Finale chord
 add_wave(mix, dur * 0.89, chord, gain=0.24)
 add_wave(mix, dur * 0.94, tap, gain=0.34)
 
@@ -130,4 +116,4 @@ cmd = [
     str(FINAL_WAV)
 ]
 subprocess.run(cmd, check=True)
-print("[AudioMix v5] Ready:", FINAL_WAV)
+print("[AudioMix v6] Ready:", FINAL_WAV)

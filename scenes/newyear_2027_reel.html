@@ -11,257 +11,218 @@
   }
   .stage {
     position: relative; width: 1080px; height: 1920px; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 24%, #181B38 0%, #070A14 55%, #020307 100%);
+    background: radial-gradient(ellipse at 50% 24%, #1A1E3F 0%, #070A14 55%, #020307 100%);
   }
-  .bg-img {
-    position: absolute; inset: 0; width: 1080px; height: 1920px;
-    object-fit: cover; opacity: 0; z-index: 1;
-  }
+  .bg-img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; z-index: 1; }
   .vol-light {
     position: absolute; top: -220px; left: 50%; transform: translateX(-50%);
-    width: 1100px; height: 900px; z-index: 2; pointer-events: none;
+    width: 1120px; height: 920px; z-index: 2; pointer-events: none;
     background: radial-gradient(ellipse at center, rgba(99,102,241,0.34) 0%, rgba(16,185,129,0.12) 38%, transparent 72%);
   }
-  #fxCanvas {
-    position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 3;
-  }
+  #fxCanvas { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 3; }
 
-  /* CINEMA KINETIC HEADER (2-3 WORDS ONLY - NO SUBTITLES) */
-  .kin-head {
-    position: absolute; top: 82px; left: 0; right: 0; z-index: 30;
-    text-align: center; pointer-events: none;
-  }
-  .kin-kicker {
-    display: inline-block; font-size: 24px; font-weight: 900; letter-spacing: 5px;
-    color: #34D399; text-transform: uppercase; margin-bottom: 10px;
-  }
-  .kin-title {
-    font-size: 76px; font-weight: 900; letter-spacing: -2px; color: #FFFFFF;
-    text-shadow: 0 12px 36px rgba(0,0,0,0.85); line-height: 1.04;
-  }
+  /* KINETIC 2-WORD HEADER (ZERO SUBTITLES) */
+  .kin-head { position: absolute; top: 76px; left: 0; right: 0; z-index: 30; text-align: center; pointer-events: none; }
+  .kin-kicker { display: inline-block; font-size: 24px; font-weight: 900; letter-spacing: 5px; color: #34D399; text-transform: uppercase; margin-bottom: 8px; }
+  .kin-title { font-size: 74px; font-weight: 900; letter-spacing: -2px; color: #FFFFFF; text-shadow: 0 12px 36px rgba(0,0,0,0.85); line-height: 1.04; }
 
-  /* SCENE 0: FULLSCREEN 2027 CINEMA INTRO */
+  /* SCENE 0: FULLSCREEN 2027 LAUNCH */
   .intro-layer {
     position: absolute; inset: 0; z-index: 25;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding-top: 280px; opacity: 0; pointer-events: none;
   }
   .i-badge {
-    background: rgba(16,185,129,0.18); border: 2px solid rgba(52,211,153,0.7);
+    background: rgba(16,185,129,0.2); border: 2px solid rgba(52,211,153,0.75);
     color: #A7F3D0; font-size: 32px; font-weight: 900; letter-spacing: 6px;
-    padding: 16px 44px; border-radius: 999px; margin-bottom: 34px;
+    padding: 15px 44px; border-radius: 999px; margin-bottom: 26px;
   }
   .i-year {
-    font-size: 280px; font-weight: 900; letter-spacing: -12px; line-height: 0.9;
+    font-size: 270px; font-weight: 900; letter-spacing: -12px; line-height: 0.9;
     background: linear-gradient(135deg, #FFFFFF 0%, #C7D2FE 45%, #34D399 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 24px 65px rgba(99,102,241,0.55));
   }
-  .i-sub {
-    margin-top: 28px; font-size: 56px; font-weight: 900; color: #FFFFFF;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.85);
-  }
+  .i-sub { margin-top: 24px; font-size: 56px; font-weight: 900; color: #FFFFFF; text-shadow: 0 10px 30px rgba(0,0,0,0.85); }
   .i-icon {
-    margin-top: 52px; width: 170px; height: 170px; border-radius: 44px; overflow: hidden;
+    margin-top: 44px; width: 164px; height: 164px; border-radius: 42px; overflow: hidden;
     box-shadow: 0 24px 60px rgba(99,102,241,0.55), 0 0 0 3px rgba(255,255,255,0.16);
   }
 
-  /* 3D CAMERA PHONE RIG (CENTERED, LARGE, FULL-DETAIL REAL ANDROID SCREEN) */
+  /* 3D CAMERA PHONE RIG (RIGHT-SHIFTED SLIGHTLY SO CUTE MASCOT EXPLAINS FROM LEFT WITHOUT BLOCKING) */
   .cam-rig {
-    position: absolute; top: 256px; left: 50%; transform: translateX(-50%);
-    width: 780px; height: 1580px; z-index: 15;
+    position: absolute; top: 242px; right: 38px;
+    width: 726px; height: 1560px; z-index: 15;
     perspective: 1800px;
   }
   .phone {
-    position: relative; width: 780px; height: 1580px;
+    position: relative; width: 726px; height: 1560px;
     background: linear-gradient(145deg, #1E293B, #090D16);
-    border-radius: 82px; border: 7px solid #334155;
+    border-radius: 78px; border: 7px solid #334155;
     box-shadow:
       0 50px 130px rgba(0,0,0,0.92),
-      0 0 100px rgba(99,102,241,0.26),
+      0 0 90px rgba(99,102,241,0.28),
       0 0 0 2px rgba(255,255,255,0.10) inset;
-    padding: 18px; overflow: hidden;
-    transform-style: preserve-3d;
+    padding: 16px; overflow: hidden; transform-style: preserve-3d;
   }
   .phone::before {
-    content: ""; position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
-    width: 24px; height: 24px; border-radius: 50%; background: #020617;
+    content: ""; position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 22px; border-radius: 50%; background: #020617;
     border: 2px solid #1E293B; z-index: 70;
   }
   .screen {
-    position: relative; width: 100%; height: 100%; border-radius: 64px;
+    position: relative; width: 100%; height: 100%; border-radius: 62px;
     background: #F8FAFC; overflow: hidden; display: flex; flex-direction: column;
   }
   .sbar {
-    height: 56px; padding: 15px 34px 0; display: flex; justify-content: space-between;
-    font-size: 22px; font-weight: 800; color: #0F172A; z-index: 50; flex-shrink: 0;
+    height: 54px; padding: 14px 32px 0; display: flex; justify-content: space-between;
+    font-size: 21px; font-weight: 800; color: #0F172A; z-index: 50; flex-shrink: 0;
   }
   .sbar.light { color: #FFFFFF; }
-
-  .pscreen {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    opacity: 0; pointer-events: none;
-  }
+  .pscreen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; }
 
   /* EXACT AppBottomNavigationBar.kt */
   .bnav {
-    margin: auto 18px 16px; height: 92px; border-radius: 32px;
+    margin: auto 16px 14px; height: 88px; border-radius: 30px;
     background: rgba(255,255,255,0.98); border: 2px solid #E2E8F0;
     box-shadow: 0 14px 34px rgba(79,70,229,0.16);
-    display: flex; align-items: center; justify-content: space-around; padding: 6px;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-around; padding: 6px; flex-shrink: 0;
   }
   .bnav-it {
-    flex: 1; height: 100%; border-radius: 24px; position: relative;
+    flex: 1; height: 100%; border-radius: 22px; position: relative;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 16px; font-weight: 700; color: #64748B; gap: 3px;
+    font-size: 15px; font-weight: 700; color: #64748B; gap: 3px;
   }
   .bnav-it.on { background: rgba(79,70,229,0.12); color: #4F46E5; font-weight: 900; }
-  .bnav-ic { font-size: 26px; line-height: 1; }
-  .bnav-dot {
-    position: absolute; top: 14px; right: 36px; width: 12px; height: 12px;
-    border-radius: 50%; background: #F43F5E;
-  }
+  .bnav-ic { font-size: 24px; line-height: 1; }
+  .bnav-dot { position: absolute; top: 13px; right: 32px; width: 11px; height: 11px; border-radius: 50%; background: #F43F5E; }
 
   /* TOUCH CURSOR */
   .cursor {
-    position: absolute; width: 58px; height: 58px; border-radius: 50%;
-    background: rgba(255,255,255,0.95); border: 5.5px solid #4F46E5;
+    position: absolute; width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(255,255,255,0.95); border: 5px solid #4F46E5;
     box-shadow: 0 12px 30px rgba(79,70,229,0.65);
     transform: translate(-50%, -50%) scale(1); z-index: 95; opacity: 0;
   }
-  .c-ring {
-    position: absolute; inset: -16px; border-radius: 50%;
-    border: 4.5px solid #4F46E5; opacity: 0; transform: scale(0.5);
-  }
+  .c-ring { position: absolute; inset: -15px; border-radius: 50%; border: 4.5px solid #4F46E5; opacity: 0; transform: scale(0.5); }
 
   /* ---- PS1: ANDROID HOME + EXACT AUTO SMS POPUP ---- */
   .wall {
     flex: 1; background: linear-gradient(165deg, #1E1B4B 0%, #0F172A 55%, #064E3B 100%);
-    padding: 36px 28px 34px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    padding: 34px 26px 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
   }
-  .w-clock { text-align: center; margin-top: 38px; color: #FFF; }
-  .w-clock .t { font-size: 124px; font-weight: 800; letter-spacing: -3px; }
-  .w-clock .d { font-size: 28px; color: #CBD5E1; margin-top: 4px; }
-  .w-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 20px; }
-  .w-ic { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .w-ic .sq { width: 96px; height: 96px; border-radius: 26px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; color: #FFF; }
-  .w-ic span { font-size: 22px; color: #E2E8F0; font-weight: 700; }
+  .w-clock { text-align: center; margin-top: 34px; color: #FFF; }
+  .w-clock .t { font-size: 116px; font-weight: 800; letter-spacing: -3px; }
+  .w-clock .d { font-size: 26px; color: #CBD5E1; margin-top: 4px; }
+  .w-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 18px; }
+  .w-ic { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .w-ic .sq { width: 90px; height: 90px; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 900; color: #FFF; }
+  .w-ic span { font-size: 20px; color: #E2E8F0; font-weight: 700; }
   .sms-ban {
-    position: absolute; top: 20px; left: 20px; right: 20px;
+    position: absolute; top: 18px; left: 18px; right: 18px;
     background: rgba(15,23,42,0.97); border: 2px solid rgba(255,255,255,0.22);
-    border-radius: 30px; padding: 22px 26px; z-index: 25; color: #FFF;
-    box-shadow: 0 24px 54px rgba(0,0,0,0.7);
+    border-radius: 28px; padding: 20px 24px; z-index: 25; color: #FFF;
   }
   .ov-dim {
     position: absolute; inset: 0; background: rgba(2,6,23,0.74);
-    display: flex; align-items: center; justify-content: center; padding: 26px; z-index: 35;
+    display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 35;
   }
-  .pop-card {
-    width: 100%; background: #FFFFFF; color: #0F172A; border-radius: 38px; padding: 30px;
-    box-shadow: 0 32px 80px rgba(0,0,0,0.7);
-  }
-  .p-badge { display: inline-block; background: #FFF1F2; color: #E11D48; font-size: 23px; font-weight: 800; padding: 9px 18px; border-radius: 16px; }
-  .p-box { margin-top: 16px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 22px; padding: 18px 22px; font-weight: 800; }
-  .p-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
-  .p-cat { background: #F1F5F9; border: 2px solid #E2E8F0; border-radius: 18px; padding: 14px 4px; text-align: center; font-size: 18px; font-weight: 800; color: #334155; }
+  .pop-card { width: 100%; background: #FFFFFF; color: #0F172A; border-radius: 36px; padding: 28px; box-shadow: 0 32px 80px rgba(0,0,0,0.7); }
+  .p-badge { display: inline-block; background: #FFF1F2; color: #E11D48; font-size: 22px; font-weight: 800; padding: 8px 16px; border-radius: 14px; }
+  .p-box { margin-top: 14px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 16px 20px; font-weight: 800; }
+  .p-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+  .p-cat { background: #F1F5F9; border: 2px solid #E2E8F0; border-radius: 16px; padding: 13px 2px; text-align: center; font-size: 17px; font-weight: 800; color: #334155; }
   .p-cat.sel { background: #FFF1F2; border-color: #F43F5E; color: #E11D48; transform: scale(1.06); }
-  .p-acts { display: flex; gap: 14px; margin-top: 20px; }
-  .p-ign { flex: 1; background: #F1F5F9; color: #475569; text-align: center; font-size: 25px; font-weight: 800; padding: 20px; border-radius: 22px; }
-  .p-save { flex: 1.5; background: #F43F5E; color: #FFF; text-align: center; font-size: 27px; font-weight: 900; padding: 20px; border-radius: 22px; }
+  .p-acts { display: flex; gap: 12px; margin-top: 18px; }
+  .p-ign { flex: 1; background: #F1F5F9; color: #475569; text-align: center; font-size: 24px; font-weight: 800; padding: 18px; border-radius: 20px; }
+  .p-save { flex: 1.5; background: #F43F5E; color: #FFF; text-align: center; font-size: 26px; font-weight: 900; padding: 18px; border-radius: 20px; }
   .p-save.saved { background: #10B981; }
 
-  /* ---- PS2: EXACT HOME SCREEN (FULL DETAILED) ---- */
-  .h-body { flex: 1; padding: 14px 24px 0; display: flex; flex-direction: column; gap: 16px; }
+  /* ---- PS2: EXACT HOME SCREEN ---- */
+  .h-body { flex: 1; padding: 12px 22px 0; display: flex; flex-direction: column; gap: 15px; }
   .h-top { display: flex; justify-content: space-between; align-items: center; }
-  .h-top b { font-size: 30px; color: #0F172A; }
-  .h-led { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; font-size: 22px; font-weight: 800; padding: 9px 20px; border-radius: 999px; }
+  .h-top b { font-size: 28px; color: #0F172A; }
+  .h-led { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; font-size: 20px; font-weight: 800; padding: 8px 18px; border-radius: 999px; }
   .hero-grad {
     background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
-    color: #FFF; border-radius: 32px; padding: 24px 26px;
+    color: #FFF; border-radius: 30px; padding: 22px 24px;
     box-shadow: 0 18px 40px rgba(30,27,75,0.28);
   }
   .hero-row { display: flex; justify-content: space-between; align-items: center; }
-  .hero-grad .lbl { font-size: 19px; font-weight: 800; color: #C7D2FE; letter-spacing: 1.5px; }
-  .hero-grad .val { font-size: 54px; font-weight: 900; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .hero-pills { display: flex; flex-direction: column; gap: 8px; text-align: right; }
-  .hp { background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 99px; font-size: 19px; font-weight: 800; }
-  .hero-grad .sp { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1.5px solid rgba(255,255,255,0.16); font-size: 22px; font-weight: 800; }
-  .seg-track { display: flex; background: #E2E8F0; border-radius: 22px; padding: 5px; gap: 5px; }
-  .seg-btn { flex: 1; text-align: center; font-size: 21px; font-weight: 800; padding: 14px 0; border-radius: 18px; color: #64748B; }
+  .hero-grad .lbl { font-size: 18px; font-weight: 800; color: #C7D2FE; letter-spacing: 1.5px; }
+  .hero-grad .val { font-size: 50px; font-weight: 900; margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .hero-pills { display: flex; flex-direction: column; gap: 7px; text-align: right; }
+  .hp { background: rgba(255,255,255,0.12); padding: 6px 13px; border-radius: 99px; font-size: 18px; font-weight: 800; }
+  .hero-grad .sp { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 13px; border-top: 1.5px solid rgba(255,255,255,0.16); font-size: 20px; font-weight: 800; }
+  .seg-track { display: flex; background: #E2E8F0; border-radius: 20px; padding: 5px; gap: 5px; }
+  .seg-btn { flex: 1; text-align: center; font-size: 20px; font-weight: 800; padding: 13px 0; border-radius: 16px; color: #64748B; }
   .seg-btn.exp { background: #F43F5E; color: #FFF; }
-  .qe-card {
-    background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 30px; padding: 22px;
-    display: flex; flex-direction: column; gap: 14px;
-  }
-  .qe-in { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px; padding: 14px 18px; font-size: 24px; font-weight: 700; color: #0F172A; }
-  .qe-chips { display: flex; gap: 10px; }
-  .qe-chip { flex: 1; background: #F1F5F9; border-radius: 14px; padding: 11px 0; text-align: center; font-size: 20px; font-weight: 800; color: #475569; }
+  .qe-card { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 13px; }
+  .qe-in { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px; padding: 13px 16px; font-size: 23px; font-weight: 700; color: #0F172A; }
+  .qe-chips { display: flex; gap: 9px; }
+  .qe-chip { flex: 1; background: #F1F5F9; border-radius: 14px; padding: 10px 0; text-align: center; font-size: 19px; font-weight: 800; color: #475569; }
   .qe-chip.hit { background: #F43F5E; color: #FFF; transform: scale(1.06); }
-  .qe-modes { display: flex; gap: 12px; }
-  .qe-mode { flex: 1; text-align: center; font-size: 22px; font-weight: 800; padding: 13px 0; border-radius: 16px; background: #F1F5F9; color: #64748B; }
+  .qe-modes { display: flex; gap: 10px; }
+  .qe-mode { flex: 1; text-align: center; font-size: 21px; font-weight: 800; padding: 12px 0; border-radius: 16px; background: #F1F5F9; color: #64748B; }
   .qe-mode.on { background: #EEF2FF; border: 2px solid #4F46E5; color: #4F46E5; }
-  .qe-save { background: #F43F5E; color: #FFF; text-align: center; font-size: 26px; font-weight: 900; padding: 18px 0; border-radius: 20px; }
+  .qe-save { background: #F43F5E; color: #FFF; text-align: center; font-size: 25px; font-weight: 900; padding: 17px 0; border-radius: 18px; }
   .qe-save.ok { background: #10B981; }
 
-  /* ---- PS3: EXACT BORROW & LEND SCREEN ---- */
-  .bl-body { flex: 1; padding: 14px 24px 0; display: flex; flex-direction: column; gap: 16px; }
-  .bl-tabs { display: flex; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 30px; padding: 6px; gap: 6px; }
-  .bl-tab { flex: 1; text-align: center; font-size: 23px; font-weight: 800; padding: 15px 0; border-radius: 24px; color: #64748B; }
+  /* ---- PS3: EXACT BORROW & LEND ---- */
+  .bl-body { flex: 1; padding: 12px 22px 0; display: flex; flex-direction: column; gap: 15px; }
+  .bl-tabs { display: flex; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 28px; padding: 5px; gap: 5px; }
+  .bl-tab { flex: 1; text-align: center; font-size: 22px; font-weight: 800; padding: 14px 0; border-radius: 22px; color: #64748B; }
   .bl-tab.bor { background: #10B981; color: #FFF; }
   .bl-tab.len { background: #F43F5E; color: #FFF; }
-  .bl-ov { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 28px; padding: 22px; }
-  .bl-filters { display: flex; gap: 10px; }
-  .bl-f { flex: 1; text-align: center; font-size: 19px; font-weight: 800; padding: 11px 0; border-radius: 14px; background: #FFF; border: 2px solid #E2E8F0; color: #64748B; }
+  .bl-ov { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 26px; padding: 20px; }
+  .bl-filters { display: flex; gap: 9px; }
+  .bl-f { flex: 1; text-align: center; font-size: 18px; font-weight: 800; padding: 10px 0; border-radius: 14px; background: #FFF; border: 2px solid #E2E8F0; color: #64748B; }
   .bl-f.on { background: #EEF2FF; border-color: #4F46E5; color: #4F46E5; }
-  .p-row { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 24px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; }
-  .p-av { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; flex-shrink: 0; }
-  .badge { display: inline-block; font-size: 18px; font-weight: 800; padding: 4px 12px; border-radius: 10px; margin-top: 4px; }
+  .p-row { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 22px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+  .p-av { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; flex-shrink: 0; }
+  .badge { display: inline-block; font-size: 17px; font-weight: 800; padding: 4px 11px; border-radius: 10px; margin-top: 4px; }
   .b-g { background: #ECFDF5; color: #047857; }
-  .b-a { background: #FFFBEB; color: #B45309; }
-  .rem-pill { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; border-radius: 20px; padding: 15px 20px; font-size: 21px; font-weight: 800; display: flex; justify-content: space-between; }
+  .rem-pill { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; border-radius: 18px; padding: 14px 18px; font-size: 20px; font-weight: 800; display: flex; justify-content: space-between; }
 
-  /* ---- PS4: EXACT ANALYTICS (LINE GRAPH + DONUT + WEEKDAY BARS) ---- */
-  .an-body { flex: 1; padding: 14px 24px 0; display: flex; flex-direction: column; gap: 14px; }
-  .an-rng { display: flex; background: #FFF; border: 2px solid #E2E8F0; border-radius: 22px; padding: 5px; gap: 4px; }
-  .an-r { flex: 1; text-align: center; font-size: 19px; font-weight: 800; padding: 11px 0; border-radius: 16px; color: #64748B; }
+  /* ---- PS4: EXACT ANALYTICS ---- */
+  .an-body { flex: 1; padding: 12px 22px 0; display: flex; flex-direction: column; gap: 13px; }
+  .an-rng { display: flex; background: #FFF; border: 2px solid #E2E8F0; border-radius: 20px; padding: 5px; gap: 4px; }
+  .an-r { flex: 1; text-align: center; font-size: 18px; font-weight: 800; padding: 10px 0; border-radius: 15px; color: #64748B; }
   .an-r.on { background: #4F46E5; color: #FFF; }
-  .an-hero { background: #171A2F; color: #FFF; border-radius: 28px; padding: 20px 24px; }
-  .an-card { background: #FFF; border: 2px solid #E2E8F0; border-radius: 26px; padding: 18px 22px; }
-  .wk-bars { display: flex; align-items: flex-end; gap: 10px; height: 115px; margin-top: 12px; }
+  .an-hero { background: #171A2F; color: #FFF; border-radius: 26px; padding: 18px 22px; }
+  .an-card { background: #FFF; border: 2px solid #E2E8F0; border-radius: 24px; padding: 16px 20px; }
+  .wk-bars { display: flex; align-items: flex-end; gap: 9px; height: 110px; margin-top: 10px; }
   .wk-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
   .wk-bar { width: 100%; border-radius: 10px; background: linear-gradient(180deg, #6366F1, #818CF8); }
   .wk-bar.pk { background: linear-gradient(180deg, #F43F5E, #FB7185); }
-  .wk-col span { font-size: 16px; font-weight: 800; color: #475569; }
-  .donut-row { display: flex; align-items: center; gap: 22px; margin-top: 10px; }
+  .wk-col span { font-size: 15px; font-weight: 800; color: #475569; }
+  .donut-row { display: flex; align-items: center; gap: 20px; margin-top: 8px; }
   .donut {
-    width: 118px; height: 118px; border-radius: 50%; flex-shrink: 0;
+    width: 112px; height: 112px; border-radius: 50%; flex-shrink: 0;
     background: conic-gradient(#6832EE 0deg 145deg, #F0183D 145deg 245deg, #08B84F 245deg 315deg, #FF9800 315deg 360deg);
     display: flex; align-items: center; justify-content: center;
   }
-  .donut-in { width: 72px; height: 72px; border-radius: 50%; background: #FFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #0F172A; }
+  .donut-in { width: 68px; height: 68px; border-radius: 50%; background: #FFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: #0F172A; }
 
-  /* ---- PS5: EXACT HOME SCREEN WIDGETS + 100% OFFLINE ---- */
-  .w-card-bal {
-    background: linear-gradient(135deg, #0F172A, #1E1B4B, #312E81); color: #FFF;
-    border-radius: 30px; padding: 24px; box-shadow: 0 18px 42px rgba(0,0,0,0.45);
-  }
-  .w-card-due {
-    background: #FFFFFF; color: #0F172A; border-radius: 30px; padding: 22px;
-    box-shadow: 0 18px 42px rgba(0,0,0,0.4);
-  }
-  .off-banner {
-    background: rgba(16,185,129,0.22); border: 2.5px solid #34D399; color: #A7F3D0;
-    border-radius: 24px; padding: 20px; text-align: center; font-size: 25px; font-weight: 900;
-  }
+  /* ---- PS5: EXACT WIDGETS + OFFLINE ---- */
+  .w-card-bal { background: linear-gradient(135deg, #0F172A, #1E1B4B, #312E81); color: #FFF; border-radius: 28px; padding: 22px; box-shadow: 0 18px 42px rgba(0,0,0,0.45); }
+  .w-card-due { background: #FFFFFF; color: #0F172A; border-radius: 28px; padding: 20px; box-shadow: 0 18px 42px rgba(0,0,0,0.4); }
+  .off-banner { background: rgba(16,185,129,0.22); border: 2.5px solid #34D399; color: #A7F3D0; border-radius: 22px; padding: 18px; text-align: center; font-size: 23px; font-weight: 900; }
 
-  /* ---- PS6: PLAY STORE FINALE WITH EXACT ORIGINAL XML ICON ---- */
-  .ps-body { flex: 1; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 22px; }
-  .ps-top { display: flex; gap: 22px; align-items: center; }
-  .ps-ic { width: 144px; height: 144px; border-radius: 36px; overflow: hidden; box-shadow: 0 18px 40px rgba(30,27,75,0.38); flex-shrink: 0; }
-  .ps-btn { background: #4F46E5; color: #FFF; text-align: center; font-size: 30px; font-weight: 900; padding: 24px; border-radius: 999px; }
+  /* ---- PS6: PLAY STORE FINALE ---- */
+  .ps-body { flex: 1; background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 20px; }
+  .ps-top { display: flex; gap: 20px; align-items: center; }
+  .ps-ic { width: 136px; height: 136px; border-radius: 34px; overflow: hidden; box-shadow: 0 18px 40px rgba(30,27,75,0.38); flex-shrink: 0; }
+  .ps-btn { background: #4F46E5; color: #FFF; text-align: center; font-size: 28px; font-weight: 900; padding: 22px; border-radius: 999px; }
   .ps-btn.done { background: #10B981; }
-  .ps-link { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; text-align: center; font-size: 26px; font-weight: 900; padding: 20px; border-radius: 24px; margin-top: auto; }
+  .ps-link { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; text-align: center; font-size: 24px; font-weight: 900; padding: 18px; border-radius: 22px; margin-top: auto; }
+
+  /* ---- CUTE CONSISTENT 2D CARTOON CHARACTER ON BOTTOM-LEFT ---- */
+  .mascot-wrap {
+    position: absolute; bottom: 72px; left: -16px; z-index: 45;
+    width: 370px; height: 560px; pointer-events: none;
+    filter: drop-shadow(0 26px 40px rgba(0,0,0,0.65));
+  }
 </style>
 </head>
 <body>
@@ -315,17 +276,17 @@
               <div class="w-ic"><div class="sq" style="background:#EA580C;">C</div><span>Chrome</span></div>
             </div>
             <div class="sms-ban" id="smsBan">
-              <div style="display:flex;justify-content:space-between;font-size:20px;color:#94A3B8;font-weight:800;"><span>💬 BANK SMS · now</span><span>UPI</span></div>
-              <div style="font-size:24px;margin-top:6px;line-height:1.3;">Rs.450.00 debited from A/c XX4210 via UPI to <b>Jaymin Patel</b>.</div>
+              <div style="display:flex;justify-content:space-between;font-size:19px;color:#94A3B8;font-weight:800;"><span>💬 BANK SMS · now</span><span>UPI</span></div>
+              <div style="font-size:23px;margin-top:6px;line-height:1.3;">Rs.450.00 debited from A/c XX4210 via UPI to <b>Jaymin Patel</b>.</div>
             </div>
             <div class="ov-dim" id="ovDim">
               <div class="pop-card" id="popCard">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span class="p-badge">↘ DEBITED · UPI</span>
-                  <span style="font-size:26px;color:#94A3B8;font-weight:900;">✕</span>
+                  <span style="font-size:24px;color:#94A3B8;font-weight:900;">✕</span>
                 </div>
-                <div class="p-box" style="font-size:48px;"><span style="color:#F43F5E;">₹</span> 450.00</div>
-                <div class="p-box" style="font-size:28px;">Jaymin Patel</div>
+                <div class="p-box" style="font-size:44px;"><span style="color:#F43F5E;">₹</span> 450.00</div>
+                <div class="p-box" style="font-size:26px;">Jaymin Patel</div>
                 <div class="p-cats">
                   <div class="p-cat">🛍<br>Shop</div>
                   <div class="p-cat">🤝<br>Lend</div>
@@ -368,9 +329,9 @@
               <div class="seg-btn">↗ Income (Credited)</div>
             </div>
             <div class="qe-card">
-              <div style="display:flex;justify-content:space-between;font-size:23px;font-weight:900;"><span>● Record Expense</span><span style="color:#F43F5E;">Debited</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:900;"><span>● Record Expense</span><span style="color:#F43F5E;">Debited</span></div>
               <div class="qe-in">Morning Chai &amp; Snacks</div>
-              <div class="qe-in" style="font-size:36px;font-weight:900;"><span style="color:#F43F5E;">₹</span> <span id="qeAmt">0.00</span></div>
+              <div class="qe-in" style="font-size:34px;font-weight:900;"><span style="color:#F43F5E;">₹</span> <span id="qeAmt">0.00</span></div>
               <div class="qe-chips">
                 <div class="qe-chip">+₹100</div>
                 <div class="qe-chip" id="q200">+₹200</div>
@@ -397,7 +358,7 @@
         <div class="pscreen" id="ps3">
           <div class="sbar"><span>09:02</span><span>5G+ 92%</span></div>
           <div class="bl-body">
-            <div><b style="font-size:34px;color:#0F172A;">Borrow &amp; Lend</b><div style="font-size:20px;color:#64748B;">Track debts, borrowings &amp; settlements</div></div>
+            <div><b style="font-size:32px;color:#0F172A;">Borrow &amp; Lend</b><div style="font-size:19px;color:#64748B;">Track debts, borrowings &amp; settlements</div></div>
             <div class="bl-tabs">
               <div class="bl-tab bor" id="tBor">🤝 I Borrowed</div>
               <div class="bl-tab" id="tLen">💸 I Lent</div>
@@ -405,25 +366,25 @@
             <div class="bl-ov">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <div>
-                  <div style="font-size:21px;color:#64748B;" id="blLbl">Pending to Return</div>
-                  <div style="font-size:48px;font-weight:900;color:#059669;margin-top:4px;" id="blAmt">₹800.00</div>
+                  <div style="font-size:20px;color:#64748B;" id="blLbl">Pending to Return</div>
+                  <div style="font-size:44px;font-weight:900;color:#059669;margin-top:4px;" id="blAmt">₹800.00</div>
                 </div>
-                <div style="background:#ECFDF5;color:#047857;padding:10px 18px;border-radius:16px;font-size:20px;font-weight:900;" id="blAct">2 Active</div>
+                <div style="background:#ECFDF5;color:#047857;padding:9px 16px;border-radius:14px;font-size:19px;font-weight:900;">2 Active</div>
               </div>
-              <div style="height:10px;background:#E2E8F0;border-radius:99px;margin-top:16px;overflow:hidden;"><div id="blBar" style="height:100%;width:65%;background:#10B981;border-radius:99px;"></div></div>
+              <div style="height:9px;background:#E2E8F0;border-radius:99px;margin-top:14px;overflow:hidden;"><div id="blBar" style="height:100%;width:65%;background:#10B981;border-radius:99px;"></div></div>
             </div>
             <div class="bl-filters">
               <div class="bl-f on">All (3)</div><div class="bl-f">Pending (2)</div><div class="bl-f">Settled (1)</div>
             </div>
             <div class="p-row">
               <div class="p-av" style="background:#ECFDF5;color:#047857;" id="pa1">O</div>
-              <div style="flex:1;"><b style="font-size:25px;" id="pn1">Om Patel</b><br/><span class="badge b-g" id="pb1">● On Track · 4d</span></div>
-              <b style="font-size:28px;color:#059669;" id="pv1">₹800</b>
+              <div style="flex:1;"><b style="font-size:24px;" id="pn1">Om Patel</b><br/><span class="badge b-g" id="pb1">● On Track · 4d</span></div>
+              <b style="font-size:26px;color:#059669;" id="pv1">₹800</b>
             </div>
             <div class="p-row">
               <div class="p-av" style="background:#EEF2FF;color:#4F46E5;" id="pa2">R</div>
-              <div style="flex:1;"><b style="font-size:25px;" id="pn2">Raj Patel</b><br/><span class="badge b-g" id="pb2">● Fast Payer · Settled</span></div>
-              <b style="font-size:25px;color:#64748B;" id="pv2">Settled</b>
+              <div style="flex:1;"><b style="font-size:24px;" id="pn2">Raj Patel</b><br/><span class="badge b-g" id="pb2">● Fast Payer · Settled</span></div>
+              <b style="font-size:24px;color:#64748B;" id="pv2">Settled</b>
             </div>
             <div class="rem-pill"><span>🔔 Remind every 7 days</span><span>Active ✓</span></div>
           </div>
@@ -436,38 +397,36 @@
           </div>
         </div>
 
-        <!-- PS4: EXACT ANALYTICS (LINE + DONUT + WEEKDAY BARS) -->
+        <!-- PS4: EXACT ANALYTICS -->
         <div class="pscreen" id="ps4">
           <div class="sbar"><span>09:03</span><span>5G+ 92%</span></div>
           <div class="an-body">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b style="font-size:34px;color:#0F172A;">Analytics</b>
-              <span style="background:#EEF2FF;color:#4F46E5;font-size:19px;font-weight:900;padding:8px 18px;border-radius:14px;">42 TXNS</span>
+              <b style="font-size:32px;color:#0F172A;">Analytics</b>
+              <span style="background:#EEF2FF;color:#4F46E5;font-size:18px;font-weight:900;padding:8px 16px;border-radius:14px;">42 TXNS</span>
             </div>
             <div class="an-rng">
               <div class="an-r">1D</div><div class="an-r">7D</div><div class="an-r on">30D</div><div class="an-r">3M</div><div class="an-r">1Y</div><div class="an-r">ALL</div>
             </div>
             <div class="an-hero">
-              <div style="font-size:19px;color:#BBBFD0;">Total Spent • 30 Days</div>
-              <div style="font-size:44px;font-weight:900;margin-top:4px;">₹14,250</div>
-              <div style="display:flex;gap:12px;margin-top:14px;font-size:19px;font-weight:800;">
-                <span style="color:#6CF0A8;">Income ₹25,700</span>
-                <span style="color:#FFF;">·</span>
-                <span style="color:#6CF0A8;">Saved 44.5%</span>
+              <div style="font-size:18px;color:#BBBFD0;">Total Spent • 30 Days</div>
+              <div style="font-size:42px;font-weight:900;margin-top:4px;">₹14,250</div>
+              <div style="display:flex;gap:12px;margin-top:12px;font-size:18px;font-weight:800;">
+                <span style="color:#6CF0A8;">Income ₹25,700</span><span style="color:#FFF;">·</span><span style="color:#6CF0A8;">Saved 44.5%</span>
               </div>
             </div>
             <div class="an-card">
-              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:900;margin-bottom:8px;"><span>Cashflow Trend</span><span style="color:#4F46E5;">Line · Live</span></div>
-              <svg viewBox="0 0 620 120" width="100%" height="118" fill="none">
-                <path id="anLine" d="M12,102 C98,86 144,36 226,50 C308,64 368,16 458,30 C526,40 568,14 606,22" stroke="#6832EE" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="720" stroke-dashoffset="720"/>
-                <circle id="anDot" cx="606" cy="22" r="9.5" fill="#10B981" stroke="#FFF" stroke-width="3.5" opacity="0"/>
+              <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin-bottom:6px;"><span>Cashflow Trend</span><span style="color:#4F46E5;">Line · Live</span></div>
+              <svg viewBox="0 0 600 116" width="100%" height="114" fill="none">
+                <path id="anLine" d="M12,98 C92,82 138,34 218,48 C298,62 356,16 444,30 C512,40 552,14 588,22" stroke="#6832EE" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700"/>
+                <circle id="anDot" cx="588" cy="22" r="9" fill="#10B981" stroke="#FFF" stroke-width="3.5" opacity="0"/>
               </svg>
             </div>
             <div class="an-card">
-              <div style="font-size:22px;font-weight:900;">Category Breakdown</div>
+              <div style="font-size:21px;font-weight:900;">Category Breakdown</div>
               <div class="donut-row">
                 <div class="donut"><div class="donut-in">4 Cats</div></div>
-                <div style="flex:1;display:flex;flex-direction:column;gap:8px;font-size:20px;font-weight:800;color:#334155;">
+                <div style="flex:1;display:flex;flex-direction:column;gap:7px;font-size:19px;font-weight:800;color:#334155;">
                   <div style="display:flex;justify-content:space-between;"><span>🟣 Food</span><span>40%</span></div>
                   <div style="display:flex;justify-content:space-between;"><span>🔴 Shopping</span><span>28%</span></div>
                   <div style="display:flex;justify-content:space-between;"><span>🟢 Travel</span><span>19%</span></div>
@@ -475,7 +434,7 @@
               </div>
             </div>
             <div class="an-card">
-              <div style="font-size:21px;font-weight:900;">Day-of-Week Rhythm</div>
+              <div style="font-size:20px;font-weight:900;">Day-of-Week Rhythm</div>
               <div class="wk-bars">
                 <div class="wk-col"><div class="wk-bar" id="wb0" style="height:0%;"></div><span>Mon</span></div>
                 <div class="wk-col"><div class="wk-bar" id="wb1" style="height:0%;"></div><span>Tue</span></div>
@@ -498,35 +457,35 @@
 
         <!-- PS5: EXACT HOME SCREEN WIDGETS + 100% OFFLINE -->
         <div class="pscreen" id="ps5">
-          <div class="wall" style="gap:24px;justify-content:flex-start;">
+          <div class="wall" style="gap:22px;justify-content:flex-start;">
             <div class="sbar light"><span>09:04</span><span>✈️ Offline Mode</span></div>
             <div class="w-card-bal" id="wg1">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <div>
-                  <div style="font-size:19px;color:#C7D2FE;font-weight:800;">TOTAL BALANCE ● Live</div>
-                  <div style="font-size:48px;font-weight:900;margin-top:6px;">₹24,850.00</div>
+                  <div style="font-size:18px;color:#C7D2FE;font-weight:800;">TOTAL BALANCE ● Live</div>
+                  <div style="font-size:46px;font-weight:900;margin-top:6px;">₹24,850.00</div>
                 </div>
-                <div style="text-align:right;font-size:20px;font-weight:800;">
+                <div style="text-align:right;font-size:19px;font-weight:800;">
                   <div style="color:#10B981;">↗ +₹1,500</div>
                   <div style="color:#F43F5E;margin-top:8px;">↘ -₹450</div>
                 </div>
               </div>
-              <div style="display:flex;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1.5px solid rgba(255,255,255,0.16);font-size:21px;font-weight:800;">
+              <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(255,255,255,0.16);font-size:20px;font-weight:800;">
                 <span>💵 Cash: ₹4,350.00</span><span>📱 UPI/Bank: ₹20,500.00</span>
               </div>
             </div>
             <div class="w-card-due" id="wg2">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-                <b style="font-size:25px;">🔔 Today's Dues &amp; Reminders</b>
-                <span style="background:#EEF2FF;color:#4F46E5;font-size:19px;font-weight:900;padding:6px 14px;border-radius:12px;">2 Due Today</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <b style="font-size:24px;">🔔 Today's Dues &amp; Reminders</b>
+                <span style="background:#EEF2FF;color:#4F46E5;font-size:18px;font-weight:900;padding:5px 13px;border-radius:11px;">2 Due Today</span>
               </div>
-              <div style="background:#ECFDF5;border-radius:20px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                <div><b style="font-size:23px;">Dviti Patel</b><div style="font-size:18px;color:#059669;font-weight:800;">To Collect · Due Today</div></div>
-                <b style="font-size:27px;color:#059669;">₹1,500</b>
+              <div style="background:#ECFDF5;border-radius:18px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div><b style="font-size:22px;">Dviti Patel</b><div style="font-size:17px;color:#059669;font-weight:800;">To Collect · Due Today</div></div>
+                <b style="font-size:25px;color:#059669;">₹1,500</b>
               </div>
-              <div style="background:#FFF1F2;border-radius:20px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
-                <div><b style="font-size:23px;">Om Patel</b><div style="font-size:18px;color:#E11D48;font-weight:800;">To Return · Due Today</div></div>
-                <b style="font-size:27px;color:#E11D48;">₹800</b>
+              <div style="background:#FFF1F2;border-radius:18px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;">
+                <div><b style="font-size:22px;">Om Patel</b><div style="font-size:17px;color:#E11D48;font-weight:800;">To Return · Due Today</div></div>
+                <b style="font-size:25px;color:#E11D48;">₹800</b>
               </div>
             </div>
             <div class="off-banner" id="wg3">⚡ 100% Works Offline + Cloud Sync</div>
@@ -554,21 +513,21 @@
                 </svg>
               </div>
               <div>
-                <b style="font-size:44px;color:#0F172A;display:block;">AiMS</b>
-                <span style="font-size:22px;font-weight:800;color:#4F46E5;display:block;margin-top:4px;">Smart Money Management</span>
-                <small style="font-size:19px;color:#64748B;display:block;margin-top:6px;">Google Play · 100% Free</small>
+                <b style="font-size:42px;color:#0F172A;display:block;">AiMS</b>
+                <span style="font-size:21px;font-weight:800;color:#4F46E5;display:block;margin-top:4px;">Smart Money Management</span>
+                <small style="font-size:18px;color:#64748B;display:block;margin-top:6px;">Google Play · 100% Free</small>
               </div>
             </div>
-            <div style="display:flex;justify-content:space-around;text-align:center;padding:20px 0;border-top:2px solid #E2E8F0;border-bottom:2px solid #E2E8F0;">
-              <div><b style="font-size:28px;display:block;">FREE</b><span style="font-size:18px;color:#64748B;">No Ads</span></div>
-              <div><b style="font-size:28px;display:block;">Offline</b><span style="font-size:18px;color:#64748B;">+ Cloud</span></div>
-              <div><b style="font-size:28px;display:block;">1-Tap</b><span style="font-size:18px;color:#64748B;">SMS Sync</span></div>
+            <div style="display:flex;justify-content:space-around;text-align:center;padding:18px 0;border-top:2px solid #E2E8F0;border-bottom:2px solid #E2E8F0;">
+              <div><b style="font-size:26px;display:block;">FREE</b><span style="font-size:17px;color:#64748B;">No Ads</span></div>
+              <div><b style="font-size:26px;display:block;">Offline</b><span style="font-size:17px;color:#64748B;">+ Cloud</span></div>
+              <div><b style="font-size:26px;display:block;">1-Tap</b><span style="font-size:17px;color:#64748B;">SMS Sync</span></div>
             </div>
             <div class="ps-btn" id="psInstall">Install</div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
-              <div style="background:#EEF2FF;border-radius:22px;padding:20px 8px;text-align:center;font-size:20px;font-weight:800;color:#312E81;">📩<br/>Auto SMS</div>
-              <div style="background:#ECFDF5;border-radius:22px;padding:20px 8px;text-align:center;font-size:20px;font-weight:800;color:#065F46;">🤝<br/>Ledgers</div>
-              <div style="background:#FFF1F2;border-radius:22px;padding:20px 8px;text-align:center;font-size:20px;font-weight:800;color:#9F1239;">📊<br/>Charts</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <div style="background:#EEF2FF;border-radius:20px;padding:18px 8px;text-align:center;font-size:19px;font-weight:800;color:#312E81;">📩<br/>Auto SMS</div>
+              <div style="background:#ECFDF5;border-radius:20px;padding:18px 8px;text-align:center;font-size:19px;font-weight:800;color:#065F46;">🤝<br/>Ledgers</div>
+              <div style="background:#FFF1F2;border-radius:20px;padding:18px 8px;text-align:center;font-size:19px;font-weight:800;color:#9F1239;">📊<br/>Charts</div>
             </div>
             <div class="ps-link">👇 Download Now · Link in Bio</div>
           </div>
@@ -577,6 +536,75 @@
         <div class="cursor" id="cur"><div class="c-ring" id="cRing"></div></div>
       </div>
     </div>
+  </div>
+
+  <!-- CUTE CONSISTENT ARTICULATED 2D CARTOON CHARACTER (LEFT SIDE, AUDIO LIP-SYNC) -->
+  <div class="mascot-wrap" id="mascotWrap">
+    <svg viewBox="0 0 360 540" width="370" height="560" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4338CA"/>
+        </linearGradient>
+        <linearGradient id="mSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F6C49A"/>
+        </linearGradient>
+        <linearGradient id="mHair" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="170" cy="512" rx="92" ry="16" fill="rgba(0,0,0,0.42)"/>
+      <g id="mBody">
+        <rect x="122" y="422" width="34" height="68" rx="16" fill="#1E293B"/>
+        <rect x="184" y="422" width="34" height="68" rx="16" fill="#1E293B"/>
+        <path d="M114,484 Q138,472 166,488 Q168,504 118,504 Q108,504 114,484 Z" fill="#10B981"/>
+        <path d="M178,484 Q202,472 232,488 Q234,504 182,504 Q172,504 178,484 Z" fill="#10B981"/>
+        <rect x="114" y="498" width="52" height="7" rx="3.5" fill="#FFFFFF"/>
+        <rect x="178" y="498" width="54" height="7" rx="3.5" fill="#FFFFFF"/>
+
+        <g id="mLeftArm" transform="rotate(14 116 296)">
+          <path d="M116,296 C84,322 76,368 92,402" fill="none" stroke="#4F46E5" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="93" cy="406" r="19" fill="url(#mSkin)"/>
+        </g>
+
+        <path d="M104,290 C104,262 236,262 236,290 L248,414 C248,434 232,446 212,446 L128,446 C108,446 92,434 92,414 Z" fill="url(#mHoodie)"/>
+        <path d="M132,272 Q170,302 208,272" fill="none" stroke="#818CF8" stroke-width="10" stroke-linecap="round"/>
+        <line x1="154" y1="292" x2="152" y2="330" stroke="#E0E7FF" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="186" y1="292" x2="188" y2="330" stroke="#E0E7FF" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Mini Original AiMS Crest on Hoodie -->
+        <rect x="148" y="344" width="44" height="44" rx="12" fill="#0F172A"/>
+        <path d="M159,374 L159,360 L170,370 L181,360 L181,374" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M170,367 L170,354" fill="none" stroke="#10B981" stroke-width="2.8" stroke-linecap="round"/>
+
+        <g id="mHead" transform="rotate(0 170 250)">
+          <rect x="152" y="236" width="36" height="36" rx="14" fill="#EBB083"/>
+          <circle cx="94" cy="176" r="18" fill="url(#mSkin)"/>
+          <circle cx="246" cy="176" r="18" fill="url(#mSkin)"/>
+          <rect x="96" y="76" width="148" height="172" rx="70" fill="url(#mSkin)"/>
+          <path d="M90,152 C88,88 128,52 178,52 C228,52 256,88 250,152 C238,116 218,104 186,104 C150,104 116,118 90,152 Z" fill="url(#mHair)"/>
+          <path d="M148,58 C158,34 190,34 194,58" fill="#1E293B"/>
+          <ellipse cx="122" cy="196" rx="15" ry="9" fill="#FB7185" opacity="0.36"/>
+          <ellipse cx="218" cy="196" rx="15" ry="9" fill="#FB7185" opacity="0.36"/>
+          <path d="M124,142 Q142,134 158,142" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M182,142 Q198,134 216,142" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+          <g id="mEyes">
+            <ellipse cx="142" cy="168" rx="15" ry="18" fill="#FFFFFF"/>
+            <ellipse cx="198" cy="168" rx="15" ry="18" fill="#FFFFFF"/>
+            <circle id="mPupilL" cx="147" cy="168" r="9.5" fill="#0F172A"/>
+            <circle id="mPupilR" cx="203" cy="168" r="9.5" fill="#0F172A"/>
+            <circle cx="150" cy="163" r="3.5" fill="#FFFFFF"/>
+            <circle cx="206" cy="163" r="3.5" fill="#FFFFFF"/>
+          </g>
+          <path d="M168,184 Q173,190 168,194" fill="none" stroke="#D99B6B" stroke-width="3.5" stroke-linecap="round"/>
+          <path id="mMouth" d="M150,210 Q170,224 190,210" fill="none" stroke="#7F1D1D" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <g id="mRightArm" transform="rotate(-18 226 296)">
+          <path d="M226,296 C268,308 302,296 322,272" fill="none" stroke="#6366F1" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="326" cy="268" r="19" fill="url(#mSkin)"/>
+          <path d="M336,262 L354,250" stroke="#FFE0C2" stroke-width="11" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
   </div>
 </div>
 
@@ -590,12 +618,9 @@ const el = id => document.getElementById(id);
 const canvas = el('fxCanvas');
 const ctx = canvas.getContext('2d');
 const pts = Array.from({length: 75}, (_, i) => ({
-  x: (i * 179.3) % 1080,
-  y: (i * 289.1) % 1920,
-  r: 2.5 + (i % 5) * 1.4,
-  vy: 42 + (i % 5) * 28,
-  col: ['#818CF8', '#34D399', '#FDE68A', '#FB7185', '#FFFFFF'][i % 5],
-  ph: i * 0.6
+  x: (i * 179.3) % 1080, y: (i * 289.1) % 1920,
+  r: 2.5 + (i % 5) * 1.4, vy: 42 + (i % 5) * 28,
+  col: ['#818CF8', '#34D399', '#FDE68A', '#FB7185', '#FFFFFF'][i % 5], ph: i * 0.6
 }));
 
 function drawFx(tSec, boost) {
@@ -605,9 +630,7 @@ function drawFx(tSec, boost) {
     const x = (pt.x + Math.sin(tSec * 1.8 + pt.ph) * 26 + 1080) % 1080;
     ctx.globalAlpha = (boost ? 0.65 : 0.24) * (0.5 + 0.5 * Math.sin(tSec * 3.3 + pt.ph));
     ctx.fillStyle = pt.col;
-    ctx.beginPath();
-    ctx.arc(x, y, pt.r * (boost ? 1.4 : 0.9), 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, pt.r * (boost ? 1.4 : 0.9), 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1;
 }
@@ -622,14 +645,47 @@ const HEADERS = [
   ['FREE ON PLAY STORE', 'Download AiMS']
 ];
 const WINS = [
-  [0.00, 0.14], // 0: 2027 Cinema Intro
-  [0.14, 0.30], // 1: Auto SMS Popup
-  [0.30, 0.46], // 2: Home Screen + 1-Tap Cash
-  [0.46, 0.61], // 3: Borrow & Lend
-  [0.61, 0.76], // 4: Analytics (Line + Donut + Bars)
-  [0.76, 0.88], // 5: Widgets + Offline
-  [0.88, 1.01]  // 6: Play Store Finale
+  [0.00, 0.14], [0.14, 0.30], [0.30, 0.46],
+  [0.46, 0.61], [0.61, 0.76], [0.76, 0.88], [0.88, 1.01]
 ];
+
+function animateMascot(sIdx, tSec, amp, p) {
+  const wrap = el('mascotWrap');
+  const xPos = sIdx === 0 ? lerp(355, -16, clamp((p - 0.11) / 0.03)) : -16;
+  wrap.style.left = xPos.toFixed(1) + 'px';
+
+  const bob = Math.sin(tSec * 4.2) * 7 + (sIdx === 6 ? Math.abs(Math.sin(tSec * 8)) * -18 : 0);
+  const breath = 1 + 0.015 * Math.sin(tSec * 3.0);
+  el('mBody').setAttribute('transform', `translate(0, ${bob.toFixed(2)}) scale(1, ${breath.toFixed(4)})`);
+
+  const headTilt = Math.sin(tSec * 2.6) * 4.5 + (amp * 4.2) * Math.sin(tSec * 9.0);
+  el('mHead').setAttribute('transform', `rotate(${headTilt.toFixed(2)} 170 250)`);
+
+  const blink = tSec % 3.2;
+  const ey = (blink > 3.02 && blink < 3.16) ? 0.12 : 1.0;
+  el('mEyes').setAttribute('transform', `translate(0, ${(168 * (1 - ey)).toFixed(1)}) scale(1, ${ey.toFixed(2)})`);
+
+  const lookX = sIdx === 0 ? 0 : 4;
+  el('mPupilL').setAttribute('cx', String(144 + lookX));
+  el('mPupilR').setAttribute('cx', String(200 + lookX));
+
+  const open = clamp(amp * 22, 0, 22);
+  if (open < 2.5) {
+    el('mMouth').setAttribute('d', 'M150,210 Q170,224 190,210');
+    el('mMouth').setAttribute('fill', 'none');
+  } else {
+    el('mMouth').setAttribute('d', `M150,210 Q170,${(206 + open * 0.15).toFixed(1)} 190,210 Q170,${(212 + open).toFixed(1)} 150,210 Z`);
+    el('mMouth').setAttribute('fill', '#9F1239');
+  }
+
+  let rArm = -18 + Math.sin(tSec * 5.2) * 10;
+  let lArm = 14 + Math.sin(tSec * 3.5) * 6;
+  if (sIdx === 0) { rArm = -58 + Math.sin(tSec * 12) * 18; lArm = 22 + Math.sin(tSec * 4) * 8; }
+  else if (sIdx === 1 || sIdx === 2) { rArm = -30 + Math.sin(tSec * 6) * 8; }
+  else if (sIdx === 6) { rArm = -62 + Math.sin(tSec * 10) * 12; lArm = 52 + Math.sin(tSec * 10) * 10; }
+  el('mRightArm').setAttribute('transform', `rotate(${rArm.toFixed(2)} 226 296)`);
+  el('mLeftArm').setAttribute('transform', `rotate(${lArm.toFixed(2)} 116 296)`);
+}
 
 function setCursor(show, x, y, press) {
   const c = el('cur'), r = el('cRing');
@@ -642,21 +698,20 @@ function setCursor(show, x, y, press) {
   r.style.transform = `scale(${lerp(0.5, 2.3, press).toFixed(2)})`;
 }
 
-window.setFrame = function(p, tSec, nySrc) {
+window.setFrame = function(p, tSec, amp, nySrc) {
   let sIdx = WINS.findIndex(([a, b]) => p >= a && p < b);
   if (sIdx === -1) sIdx = WINS.length - 1;
   const [sa, sb] = WINS[sIdx];
   const lp = clamp((p - sa) / Math.max(0.01, sb - sa));
 
   drawFx(tSec, sIdx === 0 || sIdx === 6);
+  animateMascot(sIdx, tSec, amp, p);
 
   const bgNy = el('bgNy');
   if (sIdx === 0 && nySrc) {
     if (bgNy.src !== nySrc) bgNy.src = nySrc;
     bgNy.style.opacity = p > 0.12 ? lerp(0.52, 0, (p - 0.12) / 0.02) : 0.52;
-  } else {
-    bgNy.style.opacity = 0;
-  }
+  } else bgNy.style.opacity = 0;
 
   const intro = el('introLayer'), rig = el('camRig'), kh = el('kinHead');
   if (sIdx === 0) {
@@ -677,13 +732,11 @@ window.setFrame = function(p, tSec, nySrc) {
   kh.style.opacity = 1;
   el('kinKicker').textContent = HEADERS[sIdx][0];
   el('kinTitle').textContent = HEADERS[sIdx][1];
-  const hEnter = easeOut(lp / 0.16);
-  kh.style.transform = `translateY(${lerp(28, 0, hEnter).toFixed(1)}px)`;
+  kh.style.transform = `translateY(${lerp(28, 0, easeOut(lp / 0.16)).toFixed(1)}px)`;
 
-  // Cinema 3D Camera Motion (Dynamic orbit + subtle zoom per scene!)
-  const camScale = lerp(0.94, 1.01, easeOut(lp / 0.22)) + (sIdx === 1 && lp > 0.3 ? 0.03 : 0);
-  const rotY = Math.sin(tSec * 1.6 + sIdx) * 5.5;
-  const rotX = Math.cos(tSec * 1.3 + sIdx) * 2.2;
+  const camScale = lerp(0.95, 1.0, easeOut(lp / 0.20));
+  const rotY = -3.5 + Math.sin(tSec * 1.6 + sIdx) * 3.0;
+  const rotX = Math.cos(tSec * 1.3 + sIdx) * 1.6;
   el('phoneEl').style.transform = `scale(${camScale.toFixed(4)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
 
   for (let k = 1; k <= 6; k++) {
@@ -691,15 +744,12 @@ window.setFrame = function(p, tSec, nySrc) {
     if (k === sIdx) {
       const en = easeOut(lp / 0.14);
       ps.style.opacity = en;
-      ps.style.transform = `translateY(${lerp(36, 0, en).toFixed(1)}px)`;
-    } else {
-      ps.style.opacity = 0;
-    }
+      ps.style.transform = `translateY(${lerp(34, 0, en).toFixed(1)}px)`;
+    } else ps.style.opacity = 0;
   }
 
   setCursor(false, 50, 50, 0);
 
-  // SCENE 1: AUTO SMS POPUP
   if (sIdx === 1) {
     el('smsBan').style.transform = `translateY(${lerp(-180, 0, easeBack((lp - 0.05) / 0.16))}px)`;
     el('ovDim').style.opacity = easeOut((lp - 0.20) / 0.14);
@@ -715,7 +765,6 @@ window.setFrame = function(p, tSec, nySrc) {
     el('pSave').textContent = lp >= 0.78 ? '✓ Saved!' : 'Save Entry';
   }
 
-  // SCENE 2: HOME QUICK CASH ENTRY
   if (sIdx === 2) {
     if (lp > 0.20) {
       if (lp < 0.36) setCursor(true, lerp(76, 40, (lp - 0.20) / 0.16), lerp(82, 60, (lp - 0.20) / 0.16), 0);
@@ -731,7 +780,6 @@ window.setFrame = function(p, tSec, nySrc) {
     el('hCash').textContent = lp >= 0.66 ? '💵 Cash: ₹4,150.00' : '💵 Cash: ₹4,350.00';
   }
 
-  // SCENE 3: BORROW & LEND
   if (sIdx === 3) {
     if (lp > 0.26 && lp < 0.58) {
       if (lp < 0.42) setCursor(true, lerp(30, 74, (lp - 0.26) / 0.16), lerp(55, 19, (lp - 0.26) / 0.16), 0);
@@ -755,10 +803,9 @@ window.setFrame = function(p, tSec, nySrc) {
     el('pv2').textContent = isLent ? '₹600' : 'Settled';
   }
 
-  // SCENE 4: ANALYTICS
   if (sIdx === 4) {
     const lK = easeOut(lp / 0.48);
-    el('anLine').setAttribute('stroke-dashoffset', (720 * (1 - lK)).toFixed(2));
+    el('anLine').setAttribute('stroke-dashoffset', (700 * (1 - lK)).toFixed(2));
     el('anDot').setAttribute('opacity', lK > 0.9 ? '1' : '0');
     [42, 58, 36, 68, 76, 98, 62].forEach((h, idx) => {
       const bk = easeBack((lp - (0.14 + idx * 0.05)) / 0.22);
@@ -766,7 +813,6 @@ window.setFrame = function(p, tSec, nySrc) {
     });
   }
 
-  // SCENE 5: WIDGETS + OFFLINE
   if (sIdx === 5) {
     ['wg1','wg2','wg3'].forEach((id, idx) => {
       const k = easeBack((lp - idx * 0.16) / 0.24);
@@ -775,7 +821,6 @@ window.setFrame = function(p, tSec, nySrc) {
     });
   }
 
-  // SCENE 6: PLAY STORE FINALE
   if (sIdx === 6) {
     if (lp > 0.30) {
       if (lp < 0.50) setCursor(true, lerp(78, 50, (lp - 0.30) / 0.20), lerp(76, 43, (lp - 0.30) / 0.20), 0);
@@ -785,7 +830,7 @@ window.setFrame = function(p, tSec, nySrc) {
     el('psInstall').textContent = lp >= 0.52 ? '✓ Installed · Open' : 'Install';
   }
 };
-window.setFrame(0, 0, '');
+window.setFrame(0, 0, 0, '');
 </script>
 </body>
 </html>

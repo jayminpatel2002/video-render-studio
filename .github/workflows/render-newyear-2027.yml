@@ -53,7 +53,7 @@ jobs:
       - name: Mix Cinema SFX + Beat + Voiceover
         run: python3 scripts/mix_audio.py
 
-      - name: Render 60fps Cinema Product Launch Reel (Zero Subtitles)
+      - name: Render 60fps Ultimate Mascot + Exact AiMS Reel (Zero Subtitles)
         run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact
