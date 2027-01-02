@@ -1,21 +1,27 @@
-Speak like a warm, charismatic, studio-grade Indian tech storyteller. Clear Hindi-Hinglish diction, energetic yet easy to follow, with natural pauses at ellipses (...) so the total narration runs around 68 to 72 seconds.
+Speak like a warm, charismatic, studio-grade Indian tech storyteller. Clear Hindi-Hinglish diction, engaging rhythm, natural half-second pauses at ellipses (...), paced to run around 78 to 84 seconds.
 
-Aajkal hum har chhoti-badi payment online karte hain... kabhi Om Patel ko chai ke paise, kabhi Raj Patel ke saath dinner split, toh kabhi Dviti Patel ya Mistri Patel ko turant UPI!
-Payment toh ek second me ho jata hai... par mahine ke end me jab bank balance dekhte hain, tab sabse bada sawaal aata hai — aakhir itna paisa gaya kaha?
-Har baar payment ke baad app kholna, amount type karna, date yaad rakhna... kisi ke paas itna time nahi hota!
+Subah ki chai... dopahar ka lunch... shaam ki shopping... aur dosto ke saath bill split!
+Aajkal hum din bhar me das baar online payment karte hain — kabhi Om Patel ko chai ke paise, kabhi Raj Patel ke saath dinner, toh kabhi Dviti Patel ya Soham Patel ko turant UPI!
+Payment toh ek second me ho jata hai... par mahine ki pehli taarikh se tees taarikh aate-aate, balance kab khaali ho jata hai, pata hi nahi chalta!
+Aur har payment ke baad koi bhi app khol kar manual entry nahi karna chahta!
 
 Isi problem ka sabse smart aur effortless solution hai — AiMS ka Auto Transaction Popup!
-Ab dekhiye yeh kaise kaam karta hai.
-Aapne phone par normal UPI payment kiya... aur jaise hi bank ka SMS aaya, bina AiMS app khole, seedha aapki home screen ke upar AiMS ka original floating popup aa jata hai!
-Amount aur UPI mode apne aap detect ho chuka hota hai.
-Bas teen simple steps —
-Pehla, Name box par tap kijiye — aapke phone contacts aur purani history se Om Patel, Soham Patel, Jaivi Patel jaise smart suggestions turant dikh jate hain, ek tap me naam select!
+Ab dekhiye yeh real phone par kaise kaam karta hai.
+Aapne koi bhi UPI ya bank payment kiya... aur jaise hi bank ka SMS aaya, bina AiMS khole, seedha aapki home screen ke upar AiMS ka original floating popup khul jata hai!
+Money Debited, UPI mode, time aur amount — sab pehle se detect ho chuka hota hai.
+Aapko bas teen aasan steps karne hain —
+Pehla, Name box me tap kijiye — aapke phone contacts aur purani history se Om Patel, Soham Patel, Raj Patel jaise smart suggestions apne aap aa jate hain.
 Doosra, neeche se sahi Category chuniye — jaise Shop, To Lend, Food, Return ya Others.
-Aur teesra, seedha Save Entry par click kijiye... done! Do second me aapka poora record pakka!
+Aur teesra, seedha Save Entry par tap kijiye... bas! Do second me transaction save aur cloud me sync!
 
-Ab jab bhi aapko apna purana hisaab dekhna ho, seedha AiMS ki History screen kholiye!
-Yaha Jaymin Patel, Om Patel, Dviti Patel, Soham Patel, Mistri Patel aur Jaivi Patel ke saare transactions — exact date, time, category aur UPI ya Cash mode ke saath — crystal clear cards me milte hain.
-Upar Search bar me koi bhi naam likhiye ya Debit, Credit, UPI, Cash ka filter lagaiye — ek second me poora hisaab aapke saamne!
+Ab dekhiye login ke baad aapka AiMS Smart Financial Dashboard!
+Yaha Total Balance ke saath Cash aur UPI balance alag-alag live update ho jata hai... aur niche Recent Activity me wahi Om Patel ka entry turant dikhne lagta hai.
 
-Saath hi AiMS me milta hai live Cash aur UPI split balance, Borrow aur Lend udhaar ledger auto-reminders ke saath, aur yeh bina internet ke bhi 100 percent offline kaam karta hai!
-Play Store par bilkul free hai — aaj hi download kijiye AiMS, aur apne har rupee par poora control paiye!
+Aur agar kabhi bhi purana hisaab dekhna ho, toh seedha Transaction History kholiye!
+Yaha Total Entries, Credited aur Debited ka live summary, aur Om Patel, Dviti Patel, Soham Patel, Raj Patel aur Maitri Patel ke saare transactions — har card par running UPI ya Cash balance ke saath milte hain.
+Upar Search bar ya Debited, Credited, UPI, Cash filter se ek second me koi bhi record dhoondh lijiye!
+
+Itna hi nahi — Borrow aur Lend ledger me kisko kitna udhaar diya ya liya, risk badge aur auto-reminder ke saath sab track rehta hai... aur yeh poori app bina internet ke bhi 100 percent offline chalti hai!
+
+Toh ab manual hisaab ka tension chhodiye.
+Play Store par AiMS bilkul free hai — aaj hi download kijiye, aur apne har rupee par poora control paiye!

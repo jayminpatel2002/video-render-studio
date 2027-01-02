@@ -45,15 +45,15 @@ jobs:
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
-      - name: Master Broadcast Voice + Cinema Synth Bed + SFX
+      - name: Master Broadcast Voice + Cinema Pulse Bed + Synced SFX
         run: python3 scripts/mix_audio.py
 
-      - name: Render 60fps 3D HDR AiMS Guide Video
+      - name: Render 60fps 3D HDR Ultimate AiMS Video
         run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AiMS_3D_HDR_Guide
-          path: build/AiMS_3D_HDR_Guide.mp4
+          name: AiMS_3D_HDR_Ultimate
+          path: build/AiMS_3D_HDR_Ultimate.mp4
           if-no-files-found: error

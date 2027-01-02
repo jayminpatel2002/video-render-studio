@@ -6,19 +6,20 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1080px; height: 1920px; overflow: hidden;
-    background: #050816; color: #F8FAFC;
+    background: #040712; color: #F8FAFC;
     font-family: "Liberation Sans", "DejaVu Sans", Inter, Roboto, sans-serif;
   }
   .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; perspective: 1800px; }
 
   /* 5 DISTINCT HDR COSMIC-3D BACKGROUNDS */
   .bg { position: absolute; inset: 0; pointer-events: none; }
-  .bg-a { background: radial-gradient(circle at 20% 20%, #3B0764 0%, #0F172A 45%, #020617 100%); z-index: 1; }
-  .bg-b { background: radial-gradient(circle at 80% 18%, #0E7490 0%, #0F172A 48%, #020617 100%); z-index: 2; opacity: 0; }
-  .bg-c { background: radial-gradient(circle at 50% 22%, #312E81 0%, #0F172A 52%, #020617 100%); z-index: 3; opacity: 0; }
-  .bg-d { background: radial-gradient(circle at 50% 25%, #065F46 0%, #0F172A 54%, #020617 100%); z-index: 4; opacity: 0; }
+  .bg-0 { background: radial-gradient(circle at 22% 18%, #4C1D95 0%, #0F172A 46%, #020617 100%); z-index: 1; }
+  .bg-1 { background: radial-gradient(circle at 80% 18%, #0E7490 0%, #0F172A 48%, #020617 100%); z-index: 2; opacity: 0; }
+  .bg-2 { background: radial-gradient(circle at 50% 20%, #3730A3 0%, #0F172A 50%, #020617 100%); z-index: 3; opacity: 0; }
+  .bg-3 { background: radial-gradient(circle at 20% 25%, #1E3A8A 0%, #0F172A 52%, #020617 100%); z-index: 4; opacity: 0; }
+  .bg-4 { background: radial-gradient(circle at 50% 25%, #065F46 0%, #0F172A 54%, #020617 100%); z-index: 5; opacity: 0; }
   .grid-3d {
-    position: absolute; bottom: -160px; left: -240px; right: -240px; height: 820px; z-index: 5;
+    position: absolute; bottom: -160px; left: -240px; right: -240px; height: 820px; z-index: 6;
     background-image:
       linear-gradient(rgba(99,102,241,0.22) 2px, transparent 2px),
       linear-gradient(90deg, rgba(99,102,241,0.22) 2px, transparent 2px);
@@ -28,67 +29,65 @@
     -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 88%);
     pointer-events: none;
   }
-  #fxCanvas { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 6; }
-
-  /* HDR LIGHT-FLARE TRANSITION SWEEP */
+  #fxCanvas { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 7; }
   .flare {
     position: absolute; top: -200px; left: -600px; width: 520px; height: 2400px; z-index: 80;
-    background: linear-gradient(90deg, transparent, rgba(165,180,252,0.55), rgba(52,211,153,0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(165,180,252,0.58), rgba(52,211,153,0.48), transparent);
     transform: rotate(18deg); pointer-events: none; opacity: 0;
   }
 
-  /* ==============================================================
-     ACT 1 (0.00 - 0.29): 3D FLOATING UPI STORY (ZERO PHONE!)
-     ============================================================== */
-  .act1 { position: absolute; inset: 0; z-index: 20; pointer-events: none; transform-style: preserve-3d; }
-  .a1-head {
-    position: absolute; top: 96px; left: 48px; right: 48px; text-align: center;
-    font-size: 62px; font-weight: 900; color: #FFFFFF; line-height: 1.12;
-    text-shadow: 0 12px 34px rgba(0,0,0,0.7);
+  /* ACT 0 (0.00 - 0.24): RELATABLE 3D DAILY UPI STORY + BALANCE DRAIN METER */
+  .act0 { position: absolute; inset: 0; z-index: 20; pointer-events: none; transform-style: preserve-3d; }
+  .a0-head {
+    position: absolute; top: 88px; left: 48px; right: 48px; text-align: center;
+    font-size: 60px; font-weight: 900; color: #FFFFFF; line-height: 1.12;
+    text-shadow: 0 12px 34px rgba(0,0,0,0.72);
   }
-  .a1-head span { color: #34D399; }
-  .qr-3d {
-    position: absolute; top: 286px; left: 50%; transform: translateX(-50%);
-    width: 248px; height: 248px; border-radius: 46px;
-    background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
-    border: 3px solid rgba(52,211,153,0.75);
-    box-shadow: 0 28px 70px rgba(16,185,129,0.32), 0 0 40px rgba(99,102,241,0.35) inset;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  .a0-head span { color: #34D399; }
+  .meter-3d {
+    position: absolute; top: 266px; left: 50%; transform: translateX(-50%);
+    width: 900px; background: linear-gradient(145deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
+    border: 2.5px solid rgba(148,163,184,0.34); border-radius: 34px; padding: 26px 32px;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.58);
   }
+  .m-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .m-day { font-size: 26px; font-weight: 900; color: #C7D2FE; letter-spacing: 1px; }
+  .m-bal { font-size: 40px; font-weight: 900; color: #34D399; font-variant-numeric: tabular-nums; }
+  .m-track { width: 100%; height: 24px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
+  .m-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 99px; }
+
   .upi-3d {
     position: absolute; width: 454px;
-    background: linear-gradient(145deg, rgba(30,41,59,0.92), rgba(15,23,42,0.95));
+    background: linear-gradient(145deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
     border: 2.5px solid rgba(148,163,184,0.32); border-radius: 30px; padding: 20px 24px;
     box-shadow: 0 24px 55px rgba(0,0,0,0.55); display: flex; align-items: center; gap: 16px;
   }
-  .upi-3d .ic { width: 64px; height: 64px; border-radius: 18px; background: rgba(99,102,241,0.22); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; }
+  .upi-3d .ic { width: 64px; height: 64px; border-radius: 18px; background: rgba(99,102,241,0.24); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; }
   .upi-3d b { font-size: 27px; color: #FFFFFF; display: block; }
   .upi-3d span { font-size: 22px; font-weight: 800; color: #FB7185; }
-  .u1 { top: 582px; left: 56px; }
-  .u2 { top: 582px; right: 56px; }
-  .u3 { top: 754px; left: 56px; }
-  .u4 { top: 754px; right: 56px; }
+  .u1 { top: 486px; left: 56px; }
+  .u2 { top: 486px; right: 56px; }
+  .u3 { top: 658px; left: 56px; }
+  .u4 { top: 658px; right: 56px; }
 
   .prob-3d {
-    position: absolute; top: 948px; left: 50%; transform: translateX(-50%);
-    width: 900px; background: linear-gradient(135deg, rgba(159,18,57,0.92), rgba(136,19,55,0.94));
+    position: absolute; top: 856px; left: 50%; transform: translateX(-50%);
+    width: 900px; background: linear-gradient(135deg, rgba(159,18,57,0.92), rgba(136,19,55,0.95));
     border: 3px solid #FDA4AF; border-radius: 34px; padding: 26px 32px; text-align: center;
-    box-shadow: 0 26px 65px rgba(225,29,72,0.42); opacity: 0;
+    box-shadow: 0 26px 65px rgba(225,29,72,0.44); opacity: 0;
   }
   .prob-3d b { font-size: 40px; color: #FFFFFF; display: block; }
   .prob-3d span { font-size: 26px; font-weight: 700; color: #FFE4E6; display: block; margin-top: 8px; }
 
-  /* ==============================================================
-     ACT 2 & 3 (0.29 - 0.79): 3D FULL-WIDTH ORIGINAL ANDROID PHONE
-     ============================================================== */
+  /* 3D FULL-WIDTH ORIGINAL ANDROID PHONE (ACTS 1..4) */
   .step-pill {
-    position: absolute; top: 34px; left: 50%; transform: translateX(-50%); z-index: 40;
+    position: absolute; top: 32px; left: 50%; transform: translateX(-50%); z-index: 40;
     background: linear-gradient(135deg, #4F46E5, #10B981); color: #FFFFFF;
     font-size: 26px; font-weight: 900; padding: 13px 36px; border-radius: 999px;
-    box-shadow: 0 14px 36px rgba(79,70,229,0.5); opacity: 0; white-space: nowrap;
+    box-shadow: 0 14px 36px rgba(79,70,229,0.52); opacity: 0; white-space: nowrap;
   }
   .phone-stage {
-    position: absolute; top: 108px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 106px; left: 50%; transform: translateX(-50%);
     width: 850px; height: 1700px; z-index: 18; opacity: 0; perspective: 1800px;
   }
   .phone {
@@ -113,8 +112,9 @@
   .sbar.light { color: #FFFFFF; }
   .pscreen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; }
 
+  /* EXACT AppBottomNavigationBar.kt */
   .bnav {
-    margin: auto 18px 18px; height: 96px; border-radius: 34px;
+    margin: auto 18px 18px; height: 94px; border-radius: 34px;
     background: rgba(255,255,255,0.98); border: 2px solid #E2E8F0;
     box-shadow: 0 14px 34px rgba(79,70,229,0.16);
     display: flex; align-items: center; justify-content: space-around; padding: 7px; flex-shrink: 0;
@@ -122,10 +122,11 @@
   .bnav-it {
     flex: 1; height: 100%; border-radius: 26px; position: relative;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 17px; font-weight: 700; color: #64748B; gap: 4px;
+    font-size: 16px; font-weight: 700; color: #64748B; gap: 3px;
   }
   .bnav-it.on { background: rgba(79,70,229,0.12); color: #4F46E5; font-weight: 900; }
-  .bnav-ic { font-size: 28px; line-height: 1; }
+  .bnav-ic { font-size: 26px; line-height: 1; }
+  .bnav-dot { position: absolute; top: 12px; right: 34px; width: 11px; height: 11px; border-radius: 50%; background: #F43F5E; }
 
   .cursor {
     position: absolute; width: 62px; height: 62px; border-radius: 50%;
@@ -135,21 +136,21 @@
   }
   .c-ring { position: absolute; inset: -16px; border-radius: 50%; border: 4.5px solid #4F46E5; opacity: 0; transform: scale(0.5); }
 
-  /* REALISTIC FULL ANDROID HOME SCREEN (Camera, Gallery, Settings, Chrome, WhatsApp, Instagram, YouTube, GPay, PhonePe, Paytm, AiMS, Phone, Messages) */
+  /* PS1: REALISTIC ANDROID HOME SCREEN + EXACT TransactionOverlayService.kt POPUP */
   .wall {
     flex: 1; background: linear-gradient(160deg, #0F172A 0%, #1E1B4B 48%, #064E3B 100%);
     padding: 24px 30px 30px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
   }
-  .w-clock { text-align: center; margin-top: 28px; color: #FFF; }
-  .w-clock .t { font-size: 120px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
+  .w-clock { text-align: center; margin-top: 26px; color: #FFF; }
+  .w-clock .t { font-size: 118px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
   .w-clock .d { font-size: 26px; color: #CBD5E1; margin-top: 8px; }
   .g-bar {
-    margin: 26px auto 0; width: 100%; height: 74px; border-radius: 999px;
+    margin: 24px auto 0; width: 100%; height: 74px; border-radius: 999px;
     background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.22);
     display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
     font-size: 24px; font-weight: 700; color: #E2E8F0;
   }
-  .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 18px; margin-top: auto; margin-bottom: 36px; }
+  .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 18px; margin-top: auto; margin-bottom: 34px; }
   .a-ic { display: flex; flex-direction: column; align-items: center; gap: 9px; }
   .a-sq {
     width: 108px; height: 108px; border-radius: 28px; overflow: hidden;
@@ -161,91 +162,158 @@
     background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.18);
     border-radius: 36px; padding: 18px 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
   }
-
-  /* EXACT ORIGINAL POPUP OVERLAY */
   .sms-ban {
     position: absolute; top: 22px; left: 22px; right: 22px;
     background: rgba(15,23,42,0.97); border: 2px solid rgba(255,255,255,0.22);
-    border-radius: 32px; padding: 24px 28px; z-index: 25; color: #FFF;
+    border-radius: 32px; padding: 22px 26px; z-index: 25; color: #FFF;
   }
   .ov-dim {
-    position: absolute; inset: 0; background: rgba(2,6,23,0.74);
-    display: flex; align-items: center; justify-content: center; padding: 26px; z-index: 35;
+    position: absolute; inset: 0; background: rgba(2,6,23,0.72);
+    display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 35;
   }
-  .pop-card { width: 100%; background: #FFFFFF; color: #0F172A; border-radius: 40px; padding: 32px; box-shadow: 0 36px 86px rgba(0,0,0,0.75); }
-  .p-badge { display: inline-block; background: #FFF1F2; color: #E11D48; font-size: 25px; font-weight: 800; padding: 10px 20px; border-radius: 16px; }
-  .p-box { margin-top: 16px; background: #F8FAFC; border: 2.5px solid #E2E8F0; border-radius: 22px; padding: 18px 22px; font-weight: 800; }
+  .pop-card {
+    width: 94%; background: #FFFFFF; color: #111827; border-radius: 36px;
+    padding: 30px; box-shadow: 0 36px 86px rgba(0,0,0,0.75);
+  }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .p-title { font-size: 36px; font-weight: 900; color: #EF4444; line-height: 1.1; }
+  .p-meta { font-size: 20px; font-weight: 700; color: #6B7280; margin-top: 4px; }
+  .p-box { margin-top: 16px; background: #F3F4F6; border: 2px solid #E5E7EB; border-radius: 20px; padding: 16px 20px; font-weight: 800; color: #111827; }
   .p-box.hi { border-color: #4F46E5; background: #EEF2FF; }
-  .c-drop { margin-top: 8px; background: #FFFFFF; border: 2px solid #C7D2FE; border-radius: 20px; box-shadow: 0 18px 38px rgba(79,70,229,0.22); overflow: hidden; display: none; }
+  .p-det { margin-top: 8px; display: inline-block; background: #EEF2FF; color: #4F46E5; font-size: 18px; font-weight: 800; padding: 6px 14px; border-radius: 10px; }
+  .c-drop { margin-top: 8px; background: #FFFFFF; border: 2px solid #C7D2FE; border-radius: 18px; box-shadow: 0 18px 38px rgba(79,70,229,0.22); overflow: hidden; display: none; }
   .c-drop.show { display: block; }
-  .c-opt { padding: 14px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+  .c-opt { padding: 13px 18px; border-bottom: 1px solid #E5E7EB; display: flex; justify-content: space-between; align-items: center; }
   .c-opt.pick { background: #EEF2FF; }
-  .p-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
-  .p-cat { background: #F1F5F9; border: 2.5px solid #E2E8F0; border-radius: 20px; padding: 16px 4px; text-align: center; font-size: 20px; font-weight: 800; color: #334155; }
-  .p-cat.sel { background: #FFF1F2; border-color: #F43F5E; color: #E11D48; transform: scale(1.07); }
-  .p-acts { display: flex; gap: 16px; margin-top: 22px; }
-  .p-ign { flex: 1; background: #F1F5F9; color: #475569; text-align: center; font-size: 28px; font-weight: 800; padding: 22px; border-radius: 24px; }
-  .p-save { flex: 1.5; background: #F43F5E; color: #FFF; text-align: center; font-size: 30px; font-weight: 900; padding: 22px; border-radius: 24px; }
+  .p-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-top: 12px; }
+  .p-cat { background: #F9FAFB; border: 2px solid #E5E7EB; border-radius: 18px; padding: 14px 4px; text-align: center; font-size: 19px; font-weight: 800; color: #374151; }
+  .p-cat.sel { background: #FEF2F2; border-color: #EF4444; color: #DC2626; transform: scale(1.06); }
+  .p-note { margin-top: 14px; background: #F3F4F6; border: 2px solid #E5E7EB; border-radius: 18px; padding: 15px 20px; font-size: 21px; color: #6B7280; font-weight: 600; }
+  .p-acts { display: flex; gap: 14px; margin-top: 18px; }
+  .p-ign { flex: 1; background: #F3F4F6; color: #4B5563; text-align: center; font-size: 26px; font-weight: 800; padding: 20px; border-radius: 22px; }
+  .p-save { flex: 1.5; background: #EF4444; color: #FFF; text-align: center; font-size: 28px; font-weight: 900; padding: 20px; border-radius: 22px; }
   .p-save.saved { background: #10B981; }
+  .toast {
+    position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); z-index: 90;
+    background: rgba(15,23,42,0.94); color: #FFFFFF; font-size: 22px; font-weight: 800;
+    padding: 16px 32px; border-radius: 999px; opacity: 0; white-space: nowrap;
+  }
 
-  /* EXACT ORIGINAL HISTORY SCREEN WITH RICH MULTI-PERSON DATA */
-  .hi-body { flex: 1; padding: 12px 24px 0; display: flex; flex-direction: column; gap: 13px; }
+  /* PS2: EXACT LOGGED-IN HomeScreen.kt (Jaymin Patel) */
+  .h-body { flex: 1; padding: 12px 26px 0; display: flex; flex-direction: column; gap: 15px; }
+  .h-top { display: flex; justify-content: space-between; align-items: center; }
+  .h-led { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; font-size: 21px; font-weight: 800; padding: 9px 20px; border-radius: 999px; }
+  .hero-grad {
+    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
+    color: #FFF; border-radius: 34px; padding: 24px 28px; box-shadow: 0 20px 44px rgba(30,27,75,0.26);
+  }
+  .hero-row { display: flex; justify-content: space-between; align-items: center; }
+  .hero-grad .lbl { font-size: 19px; font-weight: 800; color: #C7D2FE; letter-spacing: 1.5px; }
+  .hero-grad .val { font-size: 54px; font-weight: 900; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .hp { background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 99px; font-size: 19px; font-weight: 800; }
+  .hero-grad .sp { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1.5px solid rgba(255,255,255,0.16); font-size: 22px; font-weight: 800; }
+  .seg-track { display: flex; background: #E2E8F0; border-radius: 22px; padding: 5px; gap: 5px; }
+  .seg-btn { flex: 1; text-align: center; font-size: 21px; font-weight: 800; padding: 14px 0; border-radius: 18px; color: #64748B; }
+  .seg-btn.exp { background: #F43F5E; color: #FFF; }
+  .qe-card { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 30px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .qe-in { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px; padding: 14px 18px; font-size: 23px; font-weight: 700; color: #0F172A; }
+  .qe-save { background: #F43F5E; color: #FFF; text-align: center; font-size: 25px; font-weight: 900; padding: 16px 0; border-radius: 20px; }
+  .rec-card { background: #F0FDF4; border: 2px solid #10B981; border-radius: 22px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+
+  /* PS3: EXACT HistoryScreen.kt */
+  .hi-body { flex: 1; padding: 10px 24px 0; display: flex; flex-direction: column; gap: 12px; }
+  .hi-sum-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hi-sum-card { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 20px; padding: 14px 16px; }
+  .hi-sum-card span { font-size: 17px; color: #64748B; font-weight: 700; display: block; }
+  .hi-sum-card b { font-size: 26px; font-weight: 900; display: block; margin-top: 4px; }
+  .hi-srow { display: flex; gap: 10px; align-items: center; }
   .hi-search {
-    background: #FFFFFF; border: 2.5px solid #E2E8F0; border-radius: 22px;
-    padding: 16px 20px; font-size: 23px; color: #64748B; font-weight: 700;
-    display: flex; align-items: center; gap: 14px;
+    flex: 1; background: #FFFFFF; border: 2.5px solid #E2E8F0; border-radius: 20px;
+    padding: 15px 18px; font-size: 21px; color: #64748B; font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
   }
   .hi-search.active { border-color: #4F46E5; color: #0F172A; }
-  .hi-chips { display: flex; gap: 9px; }
-  .hi-chip {
+  .hi-fbtn {
+    width: 64px; height: 60px; border-radius: 20px; background: #FFFFFF; border: 2.5px solid #E2E8F0;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+  }
+  .hi-fbtn.on { background: #4F46E5; border-color: #4F46E5; }
+  .hi-types { display: flex; gap: 10px; }
+  .hi-type {
     flex: 1; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 16px;
-    padding: 11px 0; text-align: center; font-size: 19px; font-weight: 800; color: #64748B;
+    padding: 11px 0; text-align: center; font-size: 20px; font-weight: 800; color: #64748B;
   }
-  .hi-chip.on { background: #4F46E5; border-color: #4F46E5; color: #FFFFFF; }
-  .hi-sum {
-    background: linear-gradient(135deg, #0F172A, #1E1B4B); color: #FFFFFF;
-    border-radius: 26px; padding: 18px 24px; display: flex; justify-content: space-between;
-  }
+  .hi-type.all { background: #4F46E5; border-color: #4F46E5; color: #FFFFFF; }
+  .hi-type.deb { background: #F43F5E; border-color: #F43F5E; color: #FFFFFF; }
   .hi-card {
-    background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 24px; padding: 16px 20px;
-    display: flex; align-items: center; gap: 16px;
+    background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 22px; padding: 13px 18px;
+    display: flex; align-items: center; gap: 14px;
   }
-  .hi-card.new { border-color: #10B981; background: #F0FDF4; box-shadow: 0 10px 24px rgba(16,185,129,0.16); }
-  .hi-ic { width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .hi-card.new { border-color: #10B981; background: #F0FDF4; box-shadow: 0 10px 22px rgba(16,185,129,0.16); }
+  .hi-ic { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; flex-shrink: 0; }
 
-  /* ACT 4: 3D GLASS BENEFITS */
-  .act4 { position: absolute; inset: 0; z-index: 22; opacity: 0; pointer-events: none; padding: 120px 64px 0; }
-  .b-head { text-align: center; font-size: 62px; font-weight: 900; color: #FFFFFF; margin-bottom: 40px; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-  .b-card {
-    background: linear-gradient(145deg, rgba(30,41,59,0.88), rgba(15,23,42,0.94));
-    border: 2.5px solid rgba(52,211,153,0.45); border-radius: 34px; padding: 28px 34px;
-    margin-bottom: 24px; display: flex; align-items: center; gap: 24px;
-    box-shadow: 0 24px 55px rgba(0,0,0,0.45);
-  }
-  .b-card .bic { font-size: 54px; flex-shrink: 0; }
-  .b-card b { font-size: 34px; color: #FFFFFF; display: block; }
-  .b-card span { font-size: 24px; font-weight: 700; color: #CBD5E1; display: block; margin-top: 6px; }
+  /* PS4: EXACT BorrowLendScreen.kt */
+  .bl-body { flex: 1; padding: 14px 26px 0; display: flex; flex-direction: column; gap: 16px; }
+  .bl-tabs { display: flex; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 32px; padding: 6px; gap: 6px; }
+  .bl-tab { flex: 1; text-align: center; font-size: 24px; font-weight: 800; padding: 15px 0; border-radius: 26px; color: #64748B; }
+  .bl-tab.len { background: #F43F5E; color: #FFF; }
+  .bl-ov { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 30px; padding: 22px; }
+  .p-row { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 24px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; }
+  .p-av { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; flex-shrink: 0; }
+  .badge { display: inline-block; font-size: 18px; font-weight: 800; padding: 5px 13px; border-radius: 11px; margin-top: 4px; }
+  .b-g { background: #ECFDF5; color: #047857; }
+  .b-a { background: #FFFBEB; color: #B45309; }
+  .rem-pill { background: #EEF2FF; border: 2px solid #C7D2FE; color: #4F46E5; border-radius: 20px; padding: 16px 20px; font-size: 22px; font-weight: 800; display: flex; justify-content: space-between; }
+  .off-pill { background: #ECFDF5; border: 2.5px solid #10B981; color: #065F46; border-radius: 20px; padding: 16px; text-align: center; font-size: 22px; font-weight: 900; }
 
-  /* ACT 5: 3D HDR BRAND FINALE */
+  /* ACT 5 (0.89 - 1.00): TRUE 3D EXTRUDED ROTATING ORIGINAL APP ICON FINALE */
   .act5 {
     position: absolute; inset: 0; z-index: 26; opacity: 0; pointer-events: none;
-    display: flex; flex-direction: column; align-items: center; padding-top: 240px;
+    display: flex; flex-direction: column; align-items: center; padding-top: 220px;
+    perspective: 1400px;
   }
-  .end-ic {
-    width: 268px; height: 268px; border-radius: 66px; overflow: hidden;
-    box-shadow: 0 36px 90px rgba(99,102,241,0.55), 0 0 0 5px rgba(255,255,255,0.2); margin-bottom: 34px;
+  .icon-3d-stage {
+    position: relative; width: 320px; height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    transform-style: preserve-3d; margin-bottom: 44px;
+  }
+  .halo-ring {
+    position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    border: 4px solid rgba(52,211,153,0.45);
+    box-shadow: 0 0 50px rgba(99,102,241,0.45);
+  }
+  .icon-slab {
+    position: relative; width: 260px; height: 260px; transform-style: preserve-3d;
+  }
+  .slab-face {
+    position: absolute; inset: 0; border-radius: 64px; overflow: hidden;
+    backface-visibility: visible;
+  }
+  .slab-front {
+    transform: translateZ(18px);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.28) inset;
+  }
+  .slab-mid1 { transform: translateZ(12px); background: #1E1B4B; border: 3px solid #6366F1; }
+  .slab-mid2 { transform: translateZ(6px); background: #1E1B4B; border: 3px solid #4F46E5; }
+  .slab-mid3 { transform: translateZ(0px); background: #0F172A; border: 3px solid #3730A3; }
+  .slab-mid4 { transform: translateZ(-6px); background: #0F172A; border: 3px solid #312E81; }
+  .slab-back { transform: translateZ(-12px); background: #020617; box-shadow: 0 35px 90px rgba(99,102,241,0.65); }
+  .gloss-sweep {
+    position: absolute; top: -40px; left: -120px; width: 90px; height: 360px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: rotate(22deg); pointer-events: none;
   }
   .end-name { font-size: 132px; font-weight: 900; color: #FFFFFF; letter-spacing: 3px; line-height: 1; }
   .end-tag { font-size: 40px; font-weight: 800; color: #34D399; margin-top: 14px; }
   .end-cta {
-    margin-top: 46px; background: linear-gradient(135deg, #10B981, #059669);
+    margin-top: 44px; background: linear-gradient(135deg, #10B981, #059669);
     color: #FFFFFF; font-size: 38px; font-weight: 900; padding: 26px 64px; border-radius: 999px;
-    box-shadow: 0 22px 50px rgba(16,185,129,0.5);
+    box-shadow: 0 22px 50px rgba(16,185,129,0.52);
   }
 
   /* ORIGINAL CUTE CARTOON MASCOT */
   .mascot-wrap {
-    position: absolute; bottom: 56px; left: 330px; z-index: 45;
+    position: absolute; bottom: 52px; left: 330px; z-index: 45;
     width: 420px; height: 610px; pointer-events: none; transform-origin: bottom center;
     filter: drop-shadow(0 28px 42px rgba(0,0,0,0.55));
   }
@@ -253,66 +321,60 @@
 </head>
 <body>
 <div class="stage">
-  <div class="bg bg-a" id="bgA"></div>
-  <div class="bg bg-b" id="bgB"></div>
-  <div class="bg bg-c" id="bgC"></div>
-  <div class="bg bg-d" id="bgD"></div>
+  <div class="bg bg-0" id="bg0"></div>
+  <div class="bg bg-1" id="bg1"></div>
+  <div class="bg bg-2" id="bg2"></div>
+  <div class="bg bg-3" id="bg3"></div>
+  <div class="bg bg-4" id="bg4"></div>
   <div class="grid-3d"></div>
   <canvas id="fxCanvas" width="1080" height="1920"></canvas>
   <div class="flare" id="flare"></div>
 
-  <!-- ACT 1: 3D FLOATING UPI STORY (ZERO PHONE!) -->
-  <div class="act1" id="act1">
-    <div class="a1-head">Din Bhar <span>UPI Scan</span>...<br/>Hisaab Kaun Rakhe?</div>
-    <div class="qr-3d" id="qr3d">
-      <div style="font-size:88px;line-height:1;">📲</div>
-      <div style="font-size:24px;font-weight:900;color:#A7F3D0;letter-spacing:2px;">INSTANT UPI</div>
+  <!-- ACT 0: RELATABLE 3D DAILY UPI STORY + LIVE MONTH BALANCE DRAIN METER (ZERO PHONE!) -->
+  <div class="act0" id="act0">
+    <div class="a0-head">Din Bhar <span>UPI Scan</span>...<br/>Month-End Balance Gayab!</div>
+    <div class="meter-3d" id="meter3d">
+      <div class="m-top">
+        <span class="m-day" id="mDay">📅 1 JAN · SALARY CREDITED</span>
+        <span class="m-bal" id="mBal">₹25,000</span>
+      </div>
+      <div class="m-track"><div class="m-fill" id="mFill"></div></div>
     </div>
     <div class="upi-3d u1" id="u1"><div class="ic">☕</div><div><b>Om Patel</b><span>-₹40 · Chai</span></div></div>
     <div class="upi-3d u2" id="u2"><div class="ic">🍽️</div><div><b>Raj Patel</b><span>-₹450 · Dinner</span></div></div>
     <div class="upi-3d u3" id="u3"><div class="ic">🛍️</div><div><b>Dviti Patel</b><span>-₹680 · Shop</span></div></div>
-    <div class="upi-3d u4" id="u4"><div class="ic">🤝</div><div><b>Mistri Patel</b><span>-₹500 · UPI</span></div></div>
+    <div class="upi-3d u4" id="u4"><div class="ic">🤝</div><div><b>Soham Patel</b><span>-₹500 · UPI</span></div></div>
     <div class="prob-3d" id="prob3d">
       <b>❌ Manual Entry Ka Time Kiske Paas Hai?</b>
-      <span>Mahine ke end me bas ek hi sawaal — paisa gaya kaha?</span>
+      <span>Bina app khole agar sab apne aap record ho jaye toh?</span>
     </div>
   </div>
 
-  <div class="step-pill" id="stepPill">⚡ Auto SMS Popup</div>
+  <div class="step-pill" id="stepPill">📩 Bank SMS → Auto Popup</div>
 
-  <!-- ACT 2 & 3: 3D FULL-WIDTH ORIGINAL ANDROID PHONE -->
+  <!-- 3D FULL-WIDTH ORIGINAL ANDROID PHONE (ACTS 1..4) -->
   <div class="phone-stage" id="phoneStage">
     <div class="phone" id="phoneEl">
       <div class="screen">
 
-        <!-- PS1: REALISTIC ANDROID HOME SCREEN + EXACT ORIGINAL POPUP -->
+        <!-- PS1: REALISTIC ANDROID HOME SCREEN + EXACT TransactionOverlayService.kt POPUP -->
         <div class="pscreen" id="ps1">
           <div class="wall">
             <div class="sbar light"><span>09:15</span><span>5G+ 94%</span></div>
             <div class="w-clock"><div class="t">09:15</div><div class="d">Sat, 2 Jan 2027 · Gujarat</div></div>
             <div class="g-bar"><span>🔍 Search Google...</span><span>🎙️ 📷</span></div>
 
-            <!-- REALISTIC GENERAL + PAYMENT APPS GRID -->
             <div class="app-grid">
-              <!-- Camera -->
               <div class="a-ic"><div class="a-sq" style="background:linear-gradient(135deg,#334155,#0F172A);"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="10" y="18" width="44" height="32" rx="8" fill="#E2E8F0"/><circle cx="32" cy="34" r="10" fill="#1E293B"/><circle cx="32" cy="34" r="5" fill="#38BDF8"/><rect x="22" y="12" width="20" height="7" rx="3" fill="#CBD5E1"/></svg></div><span>Camera</span></div>
-              <!-- Gallery -->
               <div class="a-ic"><div class="a-sq" style="background:linear-gradient(135deg,#F43F5E,#F59E0B);"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="24" cy="24" r="7" fill="#FEF08A"/><path d="M10,50 L26,30 L38,44 L46,34 L54,50 Z" fill="#FFFFFF"/></svg></div><span>Gallery</span></div>
-              <!-- YouTube -->
               <div class="a-ic"><div class="a-sq" style="background:#FFFFFF;"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="8" y="16" width="48" height="32" rx="10" fill="#EF4444"/><polygon points="27,24 42,32 27,40" fill="#FFFFFF"/></svg></div><span>YouTube</span></div>
-              <!-- Instagram -->
               <div class="a-ic"><div class="a-sq" style="background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045);"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="14" y="14" width="36" height="36" rx="11" fill="none" stroke="#FFF" stroke-width="4.5"/><circle cx="32" cy="32" r="9" fill="none" stroke="#FFF" stroke-width="4.5"/><circle cx="43" cy="21" r="2.8" fill="#FFF"/></svg></div><span>Instagram</span></div>
-              <!-- GPay -->
               <div class="a-ic"><div class="a-sq" style="background:#FFFFFF;"><svg viewBox="0 0 64 64" width="64" height="64"><text x="32" y="42" text-anchor="middle" font-size="30" font-weight="900" fill="#2563EB">G</text></svg></div><span>GPay</span></div>
-              <!-- PhonePe -->
               <div class="a-ic"><div class="a-sq" style="background:#5F259F;"><svg viewBox="0 0 64 64" width="64" height="64"><text x="32" y="43" text-anchor="middle" font-size="32" font-weight="900" fill="#FFFFFF">पे</text></svg></div><span>PhonePe</span></div>
-              <!-- Settings -->
               <div class="a-ic"><div class="a-sq" style="background:linear-gradient(135deg,#64748B,#334155);"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="14" fill="none" stroke="#FFF" stroke-width="6" stroke-dasharray="9 6"/><circle cx="32" cy="32" r="6" fill="#FFF"/></svg></div><span>Settings</span></div>
-              <!-- AiMS ORIGINAL XML ICON -->
               <div class="a-ic"><div class="a-sq"><svg viewBox="0 0 108 108" width="108" height="108"><defs><linearGradient id="hBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="60%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#172554"/></linearGradient></defs><rect width="108" height="108" fill="url(#hBg)"/><circle cx="54" cy="54" r="28" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1.5"/><path d="M34,67 L34,44 L54,61 L74,44 L74,67" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M54,54 L54,32" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/><path d="M46.5,39.5 L54,32 L61.5,39.5" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="24.5" r="2.5" fill="#6366F1"/></svg></div><span>AiMS</span></div>
             </div>
 
-            <!-- REALISTIC BOTTOM DOCK (Phone, Messages, WhatsApp, Chrome) -->
             <div class="dock-bar">
               <div class="a-ic"><div class="a-sq" style="background:#16A34A;width:96px;height:96px;"><span style="font-size:44px;">📞</span></div></div>
               <div class="a-ic"><div class="a-sq" style="background:#2563EB;width:96px;height:96px;"><span style="font-size:44px;">💬</span></div></div>
@@ -320,30 +382,30 @@
               <div class="a-ic"><div class="a-sq" style="background:#FFFFFF;width:96px;height:96px;"><svg viewBox="0 0 64 64" width="60" height="60"><circle cx="32" cy="32" r="22" fill="#EF4444"/><path d="M32,32 L54,32 A22,22 0 0,1 21,51 Z" fill="#FACC15"/><path d="M32,32 L21,51 A22,22 0 0,1 13,21 Z" fill="#22C55E"/><circle cx="32" cy="32" r="10" fill="#2563EB" stroke="#FFF" stroke-width="3"/></svg></div></div>
             </div>
 
-            <!-- BANK SMS BANNER -->
             <div class="sms-ban" id="smsBan">
               <div style="display:flex;justify-content:space-between;font-size:21px;color:#94A3B8;font-weight:800;"><span>💬 BANK SMS · now</span><span>UPI</span></div>
-              <div style="font-size:26px;margin-top:6px;line-height:1.3;">Rs.450.00 debited from A/c XX4210 via UPI to <b>Om Patel</b>.</div>
+              <div style="font-size:25px;margin-top:6px;line-height:1.3;">Rs.450.00 debited from A/c XX4210 via UPI to <b>Om Patel</b>.</div>
             </div>
 
-            <!-- EXACT ORIGINAL AiMS FLOATING POPUP -->
+            <!-- EXACT TransactionOverlayService.kt POPUP -->
             <div class="ov-dim" id="ovDim">
               <div class="pop-card" id="popCard">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="p-badge">↘ DEBITED · UPI</span>
-                  <span style="font-size:28px;color:#94A3B8;font-weight:900;">✕</span>
+                <div class="p-head">
+                  <div>
+                    <div class="p-title">Money Debited</div>
+                    <div class="p-meta">UPI • 09:15 AM</div>
+                  </div>
+                  <span style="font-size:28px;color:#9CA3AF;font-weight:900;">✕</span>
                 </div>
-                <div class="p-box" style="font-size:48px;"><span style="color:#F43F5E;">₹</span> 450.00</div>
-                <div class="p-box" id="pNameBox" style="font-size:28px;">
-                  <span style="font-size:18px;color:#64748B;display:block;margin-bottom:4px;">Merchant / Contact Name</span>
-                  <span id="pNameTxt">Om...</span>
-                </div>
+                <div class="p-box" style="font-size:46px;"><span style="color:#EF4444;">₹</span> 450.00</div>
+                <div class="p-box" id="pNameBox" style="font-size:27px;"><span id="pNameTxt">Om...</span></div>
+                <div class="p-det">Detected from SMS: Om Patel</div>
                 <div class="c-drop" id="cDrop">
-                  <div class="c-opt pick"><b style="font-size:24px;color:#0F172A;">👤 Om Patel</b><span style="font-size:19px;color:#4F46E5;font-weight:800;">+91 98250 ••••1</span></div>
-                  <div class="c-opt"><b style="font-size:22px;color:#475569;">👤 Soham Patel</b><span style="font-size:18px;color:#94A3B8;">Previous transaction</span></div>
-                  <div class="c-opt"><b style="font-size:22px;color:#475569;">👤 Jaivi Patel</b><span style="font-size:18px;color:#94A3B8;">Contact ✓</span></div>
+                  <div class="c-opt pick"><b style="font-size:23px;color:#111827;">Om Patel</b><span style="font-size:18px;color:#4F46E5;font-weight:800;">+91 98250 ••••1</span></div>
+                  <div class="c-opt"><b style="font-size:21px;color:#4B5563;">Soham Patel</b><span style="font-size:17px;color:#9CA3AF;">Previous transaction</span></div>
+                  <div class="c-opt"><b style="font-size:21px;color:#4B5563;">Raj Patel</b><span style="font-size:17px;color:#9CA3AF;">+91 98791 ••••4</span></div>
                 </div>
-                <div style="font-size:20px;font-weight:800;color:#64748B;margin-top:16px;">Select Category</div>
+                <div style="font-size:20px;font-weight:800;color:#6B7280;margin-top:16px;">Select Category</div>
                 <div class="p-cats">
                   <div class="p-cat">🛍<br>Shop</div>
                   <div class="p-cat">🤝<br>To Lend</div>
@@ -351,61 +413,121 @@
                   <div class="p-cat">↩<br>Return</div>
                   <div class="p-cat">•••<br>Others</div>
                 </div>
+                <div class="p-note">Add a note (optional)</div>
                 <div class="p-acts">
                   <div class="p-ign">Ignore</div>
                   <div class="p-save" id="pSave">Save Entry</div>
                 </div>
               </div>
+              <div class="toast" id="pToast">Saved! Syncing with cloud...</div>
             </div>
           </div>
         </div>
 
-        <!-- PS2: EXACT ORIGINAL HISTORY SCREEN WITH RICH MULTI-PERSON DATA -->
+        <!-- PS2: EXACT LOGGED-IN HomeScreen.kt (Jaymin Patel) -->
         <div class="pscreen" id="ps2">
           <div class="sbar"><span>09:16</span><span>5G+ 94%</span></div>
+          <div class="h-body">
+            <div class="h-top">
+              <div>
+                <b style="font-size:32px;color:#0F172A;display:block;">Hello, Jaymin Patel 👋</b>
+                <span style="font-size:19px;color:#64748B;font-weight:600;">Smart Financial Dashboard</span>
+              </div>
+              <span class="h-led">🤝 Ledgers</span>
+            </div>
+            <div class="hero-grad">
+              <div class="hero-row">
+                <div>
+                  <div class="lbl">TOTAL BALANCE</div>
+                  <div class="val" id="hBal">₹24,400.00</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;text-align:right;">
+                  <div class="hp" style="color:#34D399;">↗ +₹3,200</div>
+                  <div class="hp" style="color:#FB7185;">↘ -₹2,330</div>
+                </div>
+              </div>
+              <div class="sp"><span>💵 Cash: ₹4,350.00 ✎</span><span>📱 UPI/Bank: ₹20,050.00 ✎</span></div>
+            </div>
+            <div class="seg-track">
+              <div class="seg-btn exp">↘ Expense (Debited)</div>
+              <div class="seg-btn">↗ Income (Credited)</div>
+            </div>
+            <div class="qe-card">
+              <div style="font-size:24px;font-weight:900;color:#0F172A;">Record Expense</div>
+              <div class="qe-in" style="color:#94A3B8;">Start typing a name</div>
+              <div class="qe-in" style="font-size:32px;font-weight:900;"><span style="color:#F43F5E;">₹</span> 0.00</div>
+              <div style="display:flex;gap:10px;">
+                <div style="flex:1;background:#EEF2FF;border:2px solid #4F46E5;color:#4F46E5;text-align:center;font-size:21px;font-weight:800;padding:11px;border-radius:14px;">Cash</div>
+                <div style="flex:1;background:#F1F5F9;color:#64748B;text-align:center;font-size:21px;font-weight:800;padding:11px;border-radius:14px;">UPI</div>
+              </div>
+              <div class="qe-save">✓ Save Expense</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <b style="font-size:24px;color:#0F172A;">Recent Activity</b>
+              <span style="font-size:20px;font-weight:800;color:#4F46E5;">All History →</span>
+            </div>
+            <div class="rec-card">
+              <div class="hi-ic" style="background:#DCFCE7;color:#059669;">🍽</div>
+              <div style="flex:1;"><b style="font-size:24px;color:#0F172A;">Om Patel</b><div style="font-size:18px;color:#059669;font-weight:800;">Food · UPI · 09:15 AM</div></div>
+              <b style="font-size:27px;color:#F43F5E;">- ₹450</b>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bnav-it on"><span class="bnav-ic">🏠</span>Home</div>
+            <div class="bnav-it"><span class="bnav-ic">📥</span>Inbox</div>
+            <div class="bnav-it"><span class="bnav-ic">🕒</span>History</div>
+            <div class="bnav-it"><span class="bnav-ic">✨</span>AI Insights</div>
+            <div class="bnav-it"><span class="bnav-ic">📊</span>Analytics</div>
+          </div>
+        </div>
+
+        <!-- PS3: EXACT HistoryScreen.kt (Om, Dviti, Soham, Raj, Maitri ) -->
+        <div class="pscreen" id="ps3">
+          <div class="sbar"><span>09:16</span><span>5G+ 94%</span></div>
           <div class="hi-body">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b style="font-size:36px;color:#0F172A;">History</b>
-              <span style="background:#EEF2FF;color:#4F46E5;font-size:20px;font-weight:900;padding:8px 18px;border-radius:16px;">6 Records</span>
+            <div>
+              <b style="font-size:34px;color:#0F172A;display:block;">Transaction History</b>
+              <span style="font-size:19px;color:#64748B;font-weight:600;">Filter, search and review all your cash flows</span>
             </div>
-            <div class="hi-search" id="hiSearch">
-              <span>🔍</span><span id="hiSearchTxt">Search name, category, note...</span>
+            <div class="hi-sum-row">
+              <div class="hi-sum-card"><span>Total Entries</span><b style="color:#4F46E5;">5</b></div>
+              <div class="hi-sum-card"><span>Credited</span><b style="color:#10B981;">₹3,200</b></div>
+              <div class="hi-sum-card"><span>Debited</span><b style="color:#F43F5E;">₹2,330</b></div>
             </div>
-            <div class="hi-chips">
-              <div class="hi-chip on" id="hcAll">All</div>
-              <div class="hi-chip">Debited</div>
-              <div class="hi-chip">Credited</div>
-              <div class="hi-chip" id="hcUpi">UPI</div>
-              <div class="hi-chip">Cash</div>
+            <div class="hi-srow">
+              <div class="hi-search" id="hiSearch"><span>🔍</span><span id="hiSearchTxt">Search by name, category, or note...</span></div>
+              <div class="hi-fbtn" id="hiFbtn">🎛️</div>
             </div>
-            <div class="hi-sum">
-              <div><div style="font-size:18px;color:#C7D2FE;">Total Out</div><b style="font-size:32px;color:#FB7185;">-₹2,330</b></div>
-              <div style="text-align:right;"><div style="font-size:18px;color:#C7D2FE;">Total In</div><b style="font-size:32px;color:#34D399;">+₹3,200</b></div>
+            <div class="hi-types">
+              <div class="hi-type all" id="htAll">All</div>
+              <div class="hi-type" id="htDeb">💸 Debited</div>
+              <div class="hi-type">💰 Credited</div>
             </div>
+            <div style="font-size:18px;font-weight:700;color:#64748B;">5 transactions found</div>
             <div class="hi-card new">
-              <div class="hi-ic" style="background:#DCFCE7;">🍽</div>
-              <div style="flex:1;"><b style="font-size:25px;color:#0F172A;">Om Patel</b><div style="font-size:19px;color:#059669;font-weight:800;">Food • UPI • Just now</div></div>
-              <b style="font-size:28px;color:#E11D48;">-₹450</b>
+              <div class="hi-ic" style="background:#FEE2E2;color:#DC2626;">↘</div>
+              <div style="flex:1;"><b style="font-size:24px;color:#0F172A;">Om Patel</b><div style="font-size:18px;color:#059669;font-weight:800;">Debited · Food · UPI · Just now</div></div>
+              <div style="text-align:right;"><b style="font-size:26px;color:#F43F5E;display:block;">- ₹450</b><span style="font-size:16px;color:#64748B;font-weight:700;">UPI Bal: ₹20,050</span></div>
             </div>
             <div class="hi-card">
-              <div class="hi-ic" style="background:#EEF2FF;">🛍</div>
-              <div style="flex:1;"><b style="font-size:25px;color:#0F172A;">Dviti Patel</b><div style="font-size:19px;color:#64748B;font-weight:700;">Shop • UPI • Today</div></div>
-              <b style="font-size:28px;color:#E11D48;">-₹680</b>
+              <div class="hi-ic" style="background:#FEE2E2;color:#DC2626;">↘</div>
+              <div style="flex:1;"><b style="font-size:24px;color:#0F172A;">Dviti Patel</b><div style="font-size:18px;color:#64748B;font-weight:700;">Debited · Shop · UPI · Today</div></div>
+              <div style="text-align:right;"><b style="font-size:26px;color:#F43F5E;display:block;">- ₹680</b><span style="font-size:16px;color:#64748B;font-weight:700;">UPI Bal: ₹20,500</span></div>
             </div>
             <div class="hi-card">
-              <div class="hi-ic" style="background:#ECFDF5;">↩</div>
-              <div style="flex:1;"><b style="font-size:25px;color:#0F172A;">Soham Patel</b><div style="font-size:19px;color:#64748B;font-weight:700;">Return • UPI • Yesterday</div></div>
-              <b style="font-size:28px;color:#059669;">+₹1,200</b>
+              <div class="hi-ic" style="background:#D1FAE5;color:#059669;">↗</div>
+              <div style="flex:1;"><b style="font-size:24px;color:#0F172A;">Soham Patel</b><div style="font-size:18px;color:#64748B;font-weight:700;">Credited · Return · UPI</div></div>
+              <div style="text-align:right;"><b style="font-size:26px;color:#10B981;display:block;">+ ₹1,200</b><span style="font-size:16px;color:#64748B;font-weight:700;">UPI Bal: ₹21,180</span></div>
             </div>
             <div class="hi-card">
-              <div class="hi-ic" style="background:#FEF3C7;">🤝</div>
-              <div style="flex:1;"><b style="font-size:25px;color:#0F172A;">Mistri Patel</b><div style="font-size:19px;color:#64748B;font-weight:700;">To Lend • UPI • Yesterday</div></div>
-              <b style="font-size:28px;color:#E11D48;">-₹500</b>
+              <div class="hi-ic" style="background:#FEE2E2;color:#DC2626;">↘</div>
+              <div style="flex:1;"><b style="font-size:24px;color:#0F172A;">Raj Patel</b><div style="font-size:18px;color:#64748B;font-weight:700;">Debited · Food · UPI</div></div>
+              <div style="text-align:right;"><b style="font-size:26px;color:#F43F5E;display:block;">- ₹1,200</b><span style="font-size:16px;color:#64748B;font-weight:700;">UPI Bal: ₹19,980</span></div>
             </div>
             <div class="hi-card">
-              <div class="hi-ic" style="background:#F3E8FF;">🎁</div>
-              <div style="flex:1;"><b style="font-size:25px;color:#0F172A;">Jaivi Patel</b><div style="font-size:19px;color:#64748B;font-weight:700;">Gift • Cash • 30 Dec</div></div>
-              <b style="font-size:28px;color:#059669;">+₹2,000</b>
+              <div class="hi-ic" style="background:#D1FAE5;color:#059669;">↗</div>
+              <div style="flex:1;"><b style="font-size:24px;color:#0F172A;">Maitri Patel</b><div style="font-size:18px;color:#64748B;font-weight:700;">Credited · Gift · Cash</div></div>
+              <div style="text-align:right;"><b style="font-size:26px;color:#10B981;display:block;">+ ₹2,000</b><span style="font-size:16px;color:#64748B;font-weight:700;">Cash Bal: ₹4,350</span></div>
             </div>
           </div>
           <div class="bnav">
@@ -417,42 +539,88 @@
           </div>
         </div>
 
+        <!-- PS4: EXACT BorrowLendScreen.kt + 100% OFFLINE -->
+        <div class="pscreen" id="ps4">
+          <div class="sbar"><span>09:17</span><span>✈️ Offline Mode</span></div>
+          <div class="bl-body">
+            <div><b style="font-size:36px;color:#0F172A;">Borrow &amp; Lend</b><div style="font-size:21px;color:#64748B;">Track debts, borrowings &amp; settlements</div></div>
+            <div class="bl-tabs">
+              <div class="bl-tab">🤝 I Borrowed</div>
+              <div class="bl-tab len">💸 I Lent</div>
+            </div>
+            <div class="bl-ov">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:21px;color:#64748B;">Pending to Collect</div>
+                  <div style="font-size:48px;font-weight:900;color:#E11D48;margin-top:4px;">₹2,100.00</div>
+                </div>
+                <div style="background:#FFF1F2;color:#E11D48;padding:10px 18px;border-radius:16px;font-size:21px;font-weight:900;">2 Active</div>
+              </div>
+              <div style="height:10px;background:#E2E8F0;border-radius:99px;margin-top:16px;overflow:hidden;"><div style="height:100%;width:58%;background:#F43F5E;border-radius:99px;"></div></div>
+            </div>
+            <div class="p-row">
+              <div class="p-av" style="background:#ECFDF5;color:#047857;">D</div>
+              <div style="flex:1;"><b style="font-size:27px;color:#0F172A;">Dviti Patel</b><br/><span class="badge b-g">● Low Risk · 5d</span></div>
+              <b style="font-size:29px;color:#059669;">₹1,500</b>
+            </div>
+            <div class="p-row">
+              <div class="p-av" style="background:#FFFBEB;color:#B45309;">S</div>
+              <div style="flex:1;"><b style="font-size:27px;color:#0F172A;">Soham Patel</b><br/><span class="badge b-a">● Medium Risk · 14d</span></div>
+              <b style="font-size:29px;color:#D97706;">₹600</b>
+            </div>
+            <div class="rem-pill"><span>🔔 Remind every 7 days</span><span>Active ✓</span></div>
+            <div class="off-pill">⚡ 100% Works Offline + Cloud Sync</div>
+          </div>
+          <div class="bnav">
+            <div class="bnav-it on"><span class="bnav-ic">🏠</span>Home</div>
+            <div class="bnav-it"><span class="bnav-ic">📥</span>Inbox</div>
+            <div class="bnav-it"><span class="bnav-ic">🕒</span>History</div>
+            <div class="bnav-it"><span class="bnav-ic">✨</span>AI Insights</div>
+            <div class="bnav-it"><span class="bnav-ic">📊</span>Analytics</div>
+          </div>
+        </div>
+
         <div class="cursor" id="cur"><div class="c-ring" id="cRing"></div></div>
       </div>
     </div>
   </div>
 
-  <!-- ACT 4: 3D GLASS BENEFITS -->
-  <div class="act4" id="act4">
-    <div class="b-head">Ek App. Poora Control!</div>
-    <div class="b-card" id="bc1"><div class="bic">💵</div><div><b>Live Cash + UPI Balance</b><span>Dono ka alag-alag real-time hisaab</span></div></div>
-    <div class="b-card" id="bc2"><div class="bic">🤝</div><div><b>Borrow &amp; Lend Ledger</b><span>Auto-reminders ke saath udhaar clear</span></div></div>
-    <div class="b-card" id="bc3"><div class="bic">⚡</div><div><b>100% Offline + Cloud Sync</b><span>Bina internet bhi smoothly chalta hai</span></div></div>
-  </div>
-
-  <!-- ACT 5: 3D HDR BRAND FINALE -->
+  <!-- ACT 5: TRUE 3D ANIMATED ORIGINAL APP ICON FINALE -->
   <div class="act5" id="act5">
-    <div class="end-ic" id="endIc">
-      <svg viewBox="0 0 108 108" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="eBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="60%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#172554"/></linearGradient>
-          <linearGradient id="eGl" x1="50%" y1="30%" x2="50%" y2="70%"><stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0"/></linearGradient>
-        </defs>
-        <rect width="108" height="108" fill="url(#eBg)"/>
-        <circle cx="54" cy="54" r="42" fill="url(#eGl)"/>
-        <circle cx="54" cy="54" r="28" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1.5"/>
-        <path d="M34,67 L34,44 L54,61 L74,44 L74,67" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M54,54 L54,32" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
-        <path d="M46.5,39.5 L54,32 L61.5,39.5" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="54" cy="24.5" r="2.5" fill="#6366F1"/>
-      </svg>
+    <div class="icon-3d-stage">
+      <div class="halo-ring" id="halo1"></div>
+      <div class="halo-ring" id="halo2" style="width:450px;height:450px;border-color:rgba(99,102,241,0.4);"></div>
+      <div class="icon-slab" id="iconSlab">
+        <div class="slab-face slab-back"></div>
+        <div class="slab-face slab-mid4"></div>
+        <div class="slab-face slab-mid3"></div>
+        <div class="slab-face slab-mid2"></div>
+        <div class="slab-face slab-mid1"></div>
+        <!-- 100% EXACT ORIGINAL ic_launcher_background.xml + ic_launcher_foreground.xml -->
+        <div class="slab-face slab-front">
+          <svg viewBox="0 0 108 108" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="eBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="60%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#172554"/></linearGradient>
+              <linearGradient id="eGl" x1="50%" y1="30%" x2="50%" y2="70%"><stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="108" height="108" fill="url(#eBg)"/>
+            <circle cx="54" cy="54" r="42" fill="url(#eGl)"/>
+            <circle cx="54" cy="54" r="28" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1.5"/>
+            <path d="M34,67 L34,44 L54,61 L74,44 L74,67" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M54,54 L54,32" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+            <path d="M46.5,39.5 L54,32 L61.5,39.5" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="54" cy="24.5" r="2.5" fill="#6366F1"/>
+          </svg>
+          <div class="gloss-sweep" id="glossSweep"></div>
+        </div>
+      </div>
     </div>
     <div class="end-name" id="endName">AiMS</div>
     <div class="end-tag" id="endTag">Har Rupee Par Poora Control</div>
     <div class="end-cta" id="endCta">FREE on Play Store</div>
   </div>
 
-  <!-- EXACT ORIGINAL CUTE CARTOON MASCOT (DEEP EXPRESSIONS) -->
+  <!-- EXACT ORIGINAL CUTE CARTOON MASCOT -->
   <div class="mascot-wrap" id="mascotWrap">
     <svg viewBox="0 0 360 540" width="420" height="610" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -525,7 +693,7 @@ const el = id => document.getElementById(id);
 
 const canvas = el('fxCanvas');
 const ctx = canvas.getContext('2d');
-const pts = Array.from({length: 70}, (_, i) => ({
+const pts = Array.from({length: 75}, (_, i) => ({
   x: (i * 183.7) % 1080, y: (i * 277.3) % 1920,
   r: 3 + (i % 5) * 1.6, vy: 50 + (i % 5) * 26,
   col: ['#818CF8', '#34D399', '#38BDF8', '#F472B6', '#FDE68A'][i % 5], ph: i * 0.7
@@ -534,9 +702,9 @@ const pts = Array.from({length: 70}, (_, i) => ({
 function drawFx(tSec, boost) {
   ctx.clearRect(0, 0, 1080, 1920);
   for (const pt of pts) {
-    const y = (pt.y - tSec * pt.vy * (boost ? 1.8 : 0.7) + 19200) % 1920;
+    const y = (pt.y - tSec * pt.vy * (boost ? 1.9 : 0.7) + 19200) % 1920;
     const x = (pt.x + Math.sin(tSec * 1.7 + pt.ph) * 30 + 1080) % 1080;
-    ctx.globalAlpha = (boost ? 0.65 : 0.28) * (0.5 + 0.5 * Math.sin(tSec * 3.1 + pt.ph));
+    ctx.globalAlpha = (boost ? 0.68 : 0.28) * (0.5 + 0.5 * Math.sin(tSec * 3.1 + pt.ph));
     ctx.fillStyle = pt.col;
     ctx.beginPath(); ctx.arc(x, y, pt.r, 0, Math.PI * 2); ctx.fill();
   }
@@ -544,20 +712,21 @@ function drawFx(tSec, boost) {
 }
 
 const WINS = [
-  [0.00, 0.29], // Act 0: 3D UPI Problem Story (Zero Phone)
-  [0.29, 0.62], // Act 1: Realistic Android Home Screen -> Exact Original Auto Popup
-  [0.62, 0.79], // Act 2: Exact Original History Screen (Multi-person data)
-  [0.79, 0.89], // Act 3: 3D Glass Benefits
-  [0.89, 1.01]  // Act 4: 3D HDR Brand Finale
+  [0.00, 0.24], // Act 0: 3D Relatable UPI Story + Month Balance Drain Meter (Zero Phone)
+  [0.24, 0.50], // Act 1: Realistic Android Home -> Exact TransactionOverlayService.kt Popup
+  [0.50, 0.65], // Act 2: Exact Logged-in HomeScreen.kt (Jaymin Patel)
+  [0.65, 0.79], // Act 3: Exact HistoryScreen.kt (Om, Dviti, Soham, Raj, Maitri)
+  [0.79, 0.89], // Act 4: Exact BorrowLendScreen.kt + 100% Offline
+  [0.89, 1.01]  // Act 5: TRUE 3D Rotating Original App Icon Finale
 ];
 
 function updateFlare(p) {
   let op = 0, x = -600;
-  for (const cut of [0.29, 0.62, 0.79, 0.89]) {
+  for (const cut of [0.24, 0.50, 0.65, 0.79, 0.89]) {
     const d = p - cut;
-    if (d > -0.015 && d < 0.020) {
-      const k = (d + 0.015) / 0.035;
-      op = Math.sin(k * Math.PI) * 0.9;
+    if (d > -0.014 && d < 0.018) {
+      const k = (d + 0.014) / 0.032;
+      op = Math.sin(k * Math.PI) * 0.92;
       x = lerp(-500, 1500, k);
     }
   }
@@ -567,17 +736,15 @@ function updateFlare(p) {
 
 function animateMascot(act, lp, tSec, amp, p) {
   const wrap = el('mascotWrap');
-  let xPos = 330, sc = 0.94, bPos = 38;
+  let xPos = 330, sc = 0.94, bPos = 36;
   if (act === 0) {
-    const t = clamp((p - 0.26) / 0.03);
-    xPos = lerp(330, -92, t); sc = lerp(0.94, 0.54, t); bPos = lerp(38, -28, t);
-  } else if (act === 1 || act === 2) {
+    const t = clamp((p - 0.21) / 0.03);
+    xPos = lerp(330, -92, t); sc = lerp(0.94, 0.54, t); bPos = lerp(36, -28, t);
+  } else if (act >= 1 && act <= 4) {
     xPos = -92; sc = 0.54; bPos = -28;
-  } else if (act === 3) {
-    const t = clamp((p - 0.79) / 0.03);
-    xPos = lerp(-92, 330, t); sc = lerp(0.54, 0.86, t); bPos = lerp(-28, 30, t);
   } else {
-    xPos = 330; sc = 0.98; bPos = 54;
+    const t = clamp((p - 0.89) / 0.03);
+    xPos = lerp(-92, 330, t); sc = lerp(0.54, 0.96, t); bPos = lerp(-28, 48, t);
   }
   wrap.style.left = xPos.toFixed(1) + 'px';
   wrap.style.bottom = bPos.toFixed(1) + 'px';
@@ -593,7 +760,7 @@ function animateMascot(act, lp, tSec, amp, p) {
     el('mBrowR').setAttribute('d', 'M184,138 Q202,126 222,138');
   }
 
-  const bob = isStressed ? Math.sin(tSec * 9.0) * 4 : Math.sin(tSec * 4.5) * 7 + (act === 4 ? Math.abs(Math.sin(tSec * 7.5)) * -15 : 0);
+  const bob = isStressed ? Math.sin(tSec * 9.0) * 4 : Math.sin(tSec * 4.5) * 7 + (act === 5 ? Math.abs(Math.sin(tSec * 7.5)) * -15 : 0);
   el('mBody').setAttribute('transform', `translate(0, ${bob.toFixed(2)}) scale(1, ${(1 + 0.015 * Math.sin(tSec * 3)).toFixed(4)})`);
   const tilt = isStressed ? Math.sin(tSec * 6.5) * 6.5 : Math.sin(tSec * 2.5) * 4.5 + (amp * 4.0) * Math.sin(tSec * 9.0);
   el('mHead').setAttribute('transform', `rotate(${tilt.toFixed(2)} 172 254)`);
@@ -602,7 +769,7 @@ function animateMascot(act, lp, tSec, amp, p) {
   const ey = (blink > 2.94 && blink < 3.08) ? 0.12 : 1.0;
   el('mEyes').setAttribute('transform', `translate(0, ${(168 * (1 - ey)).toFixed(1)}) scale(1, ${ey.toFixed(2)})`);
 
-  const lookX = (act === 1 || act === 2) ? 6 : 0;
+  const lookX = (act >= 1 && act <= 4) ? 6 : 0;
   el('mPupilL').setAttribute('cx', String(144 + lookX));
   el('mPupilR').setAttribute('cx', String(204 + lookX));
 
@@ -619,7 +786,7 @@ function animateMascot(act, lp, tSec, amp, p) {
   let rArm = -18 + Math.sin(tSec * 5.2) * 10;
   let lArm = 14 + Math.sin(tSec * 3.5) * 6;
   if (isStressed) { rArm = -96 + Math.sin(tSec * 8) * 6; lArm = 96 + Math.sin(tSec * 8) * 6; }
-  else if (act === 4) { rArm = -62 + Math.sin(tSec * 10) * 12; lArm = 54 + Math.sin(tSec * 10) * 10; }
+  else if (act === 5) { rArm = -62 + Math.sin(tSec * 10) * 12; lArm = 54 + Math.sin(tSec * 10) * 10; }
   el('mRightArm').setAttribute('transform', `rotate(${rArm.toFixed(2)} 228 300)`);
   el('mLeftArm').setAttribute('transform', `rotate(${lArm.toFixed(2)} 116 300)`);
 }
@@ -641,54 +808,61 @@ window.setFrame = function(p, tSec, amp) {
   const [sa, sb] = WINS[act];
   const lp = clamp((p - sa) / Math.max(0.01, sb - sa));
 
-  el('bgA').style.opacity = act === 0 ? 1 : 0;
-  el('bgB').style.opacity = act === 1 ? 1 : 0;
-  el('bgC').style.opacity = act === 2 ? 1 : 0;
-  el('bgD').style.opacity = act >= 3 ? 1 : 0;
+  for (let i = 0; i <= 4; i++) el('bg' + i).style.opacity = (act === i || (act === 5 && i === 4)) ? 1 : 0;
 
   updateFlare(p);
-  drawFx(tSec, act >= 3);
+  drawFx(tSec, act === 5);
   animateMascot(act, lp, tSec, amp, p);
 
-  el('act1').style.opacity = act === 0 ? 1 : 0;
-  el('phoneStage').style.opacity = (act === 1 || act === 2) ? 1 : 0;
-  el('stepPill').style.opacity = (act === 1 || act === 2) ? 1 : 0;
-  el('act4').style.opacity = act === 3 ? 1 : 0;
-  el('act5').style.opacity = act === 4 ? 1 : 0;
+  el('act0').style.opacity = act === 0 ? 1 : 0;
+  el('phoneStage').style.opacity = (act >= 1 && act <= 4) ? 1 : 0;
+  el('stepPill').style.opacity = (act >= 1 && act <= 4) ? 1 : 0;
+  el('act5').style.opacity = act === 5 ? 1 : 0;
 
   setCursor(false, 50, 50, 0);
 
-  // ACT 0: 3D FLOATING UPI STORY
+  // ACT 0: 3D UPI STORY + LIVE MONTH BALANCE DRAIN METER
   if (act === 0) {
-    el('qr3d').style.transform = `translateX(-50%) scale(${(1 + 0.05 * Math.sin(tSec * 5)).toFixed(3)}) rotateY(${(Math.sin(tSec * 2) * 8).toFixed(1)}deg)`;
+    const drain = easeOut(clamp(lp / 0.72));
+    const dayNum = Math.min(30, Math.max(1, Math.round(lerp(1, 30, drain))));
+    const balVal = Math.round(lerp(25000, 1420, drain));
+    const pct = lerp(100, 8, drain);
+    el('mDay').textContent = dayNum < 20 ? `📅 ${dayNum} JAN · DAILY UPI SPENDS` : `📅 ${dayNum} JAN · MONTH-END ALERT!`;
+    el('mBal').textContent = '₹' + balVal.toLocaleString('en-IN');
+    el('mBal').style.color = pct > 40 ? '#34D399' : '#FB7185';
+    el('mFill').style.width = pct.toFixed(1) + '%';
+    el('mFill').style.background = pct > 40 ? 'linear-gradient(90deg, #10B981, #34D399)' : 'linear-gradient(90deg, #E11D48, #FB7185)';
+
     ['u1','u2','u3','u4'].forEach((id, idx) => {
       const st = 0.04 + idx * 0.10;
       const k = easeBack((lp - st) / 0.12);
       el(id).style.opacity = clamp((lp - st) / 0.06);
-      el(id).style.transform = `scale(${clamp(k, 0, 1.04)}) translateY(${Math.sin(tSec * 3 + idx) * 9}px)`;
+      el(id).style.transform = `scale(${clamp(k, 0, 1.04)}) translateY(${Math.sin(tSec * 3 + idx) * 8}px)`;
     });
-    const pk = easeBack((lp - 0.56) / 0.16);
-    el('prob3d').style.opacity = clamp((lp - 0.54) / 0.08);
+    const pk = easeBack((lp - 0.58) / 0.16);
+    el('prob3d').style.opacity = clamp((lp - 0.56) / 0.08);
     el('prob3d').style.transform = `translateX(-50%) scale(${clamp(pk, 0.6, 1.02)})`;
     return;
   }
 
-  // Subtle 3D phone camera float during Acts 1 & 2
-  const rotY = Math.sin(tSec * 1.4 + act) * 3.2;
-  const rotX = Math.cos(tSec * 1.1 + act) * 1.5;
-  el('phoneEl').style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+  // Subtle 3D phone float for Acts 1..4
+  if (act >= 1 && act <= 4) {
+    const rotY = Math.sin(tSec * 1.3 + act) * 3.0;
+    const rotX = Math.cos(tSec * 1.0 + act) * 1.4;
+    el('phoneEl').style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+    for (let k = 1; k <= 4; k++) el('ps' + k).style.opacity = (k === act) ? 1 : 0;
+  }
 
-  // ACT 1: REALISTIC ANDROID HOME SCREEN -> EXACT ORIGINAL AUTO POPUP
+  // ACT 1: REALISTIC ANDROID HOME -> EXACT TransactionOverlayService.kt POPUP
   if (act === 1) {
-    el('ps1').style.opacity = 1; el('ps2').style.opacity = 0;
-    el('smsBan').style.transform = `translateY(${lerp(-180, 0, easeBack((lp - 0.05) / 0.10))}px)`;
-    el('ovDim').style.opacity = easeOut((lp - 0.14) / 0.09);
-    el('popCard').style.transform = `scale(${lerp(0.86, 1, easeBack((lp - 0.14) / 0.12))})`;
+    el('smsBan').style.transform = `translateY(${lerp(-180, 0, easeBack((lp - 0.04) / 0.10))}px)`;
+    el('ovDim').style.opacity = easeOut((lp - 0.13) / 0.09);
+    el('popCard').style.transform = `scale(${lerp(0.86, 1, easeBack((lp - 0.13) / 0.12))})`;
 
     if (lp < 0.25) el('stepPill').textContent = '📩 Bank SMS → Auto Popup';
     else if (lp < 0.54) el('stepPill').textContent = '1️⃣ Contact Suggestions (Om Patel)';
-    else if (lp < 0.78) el('stepPill').textContent = '2️⃣ Category Chuno (1 Tap)';
-    else el('stepPill').textContent = '3️⃣ Save Entry → Saved! ✓';
+    else if (lp < 0.78) el('stepPill').textContent = '2️⃣ Select Category (Food)';
+    else el('stepPill').textContent = '3️⃣ Save Entry → Synced! ✓';
 
     const showDrop = (lp >= 0.26 && lp < 0.46);
     el('cDrop').classList.toggle('show', showDrop);
@@ -697,38 +871,49 @@ window.setFrame = function(p, tSec, amp) {
     el('pFood').classList.toggle('sel', lp >= 0.64);
     el('pSave').classList.toggle('saved', lp >= 0.85);
     el('pSave').textContent = lp >= 0.85 ? '✓ Saved!' : 'Save Entry';
+    el('pToast').style.opacity = lp >= 0.87 ? '1' : '0';
 
     if (lp >= 0.35 && lp < 0.48) setCursor(true, 48, 52, clamp((lp - 0.39) / 0.08));
     else if (lp >= 0.56 && lp < 0.70) setCursor(true, 50, 62, clamp((lp - 0.61) / 0.09));
-    else if (lp >= 0.77 && lp < 0.91) setCursor(true, 68, 73, clamp((lp - 0.82) / 0.09));
+    else if (lp >= 0.77 && lp < 0.91) setCursor(true, 68, 76, clamp((lp - 0.82) / 0.09));
     return;
   }
 
-  // ACT 2: EXACT ORIGINAL HISTORY SCREEN
+  // ACT 2: EXACT LOGGED-IN HomeScreen.kt (Jaymin Patel)
   if (act === 2) {
-    el('ps1').style.opacity = 0; el('ps2').style.opacity = 1;
-    el('stepPill').textContent = '🕒 Smart History & Instant Filters';
-    const filterUpi = lp >= 0.52;
-    el('hcAll').classList.toggle('on', !filterUpi);
-    el('hcUpi').classList.toggle('on', filterUpi);
-    el('hiSearch').classList.toggle('active', lp >= 0.22 && lp < 0.48);
-    el('hiSearchTxt').textContent = (lp >= 0.22 && lp < 0.48) ? 'Om Patel' : 'Search name, category, note...';
-    if (lp >= 0.42 && lp < 0.58) setCursor(true, 70, 22, clamp((lp - 0.47) / 0.10));
+    el('stepPill').textContent = '🏠 Live Dashboard (Jaymin Patel)';
     return;
   }
 
-  // ACT 3: 3D GLASS BENEFITS
+  // ACT 3: EXACT HistoryScreen.kt
   if (act === 3) {
-    ['bc1','bc2','bc3'].forEach((id, idx) => {
-      const k = easeBack((lp - idx * 0.18) / 0.24);
-      el(id).style.opacity = clamp((lp - idx * 0.16) / 0.10);
-      el(id).style.transform = `translateY(${lerp(42, 0, k)}px)`;
-    });
+    el('stepPill').textContent = '🕒 Transaction History & Filters';
+    const filterDeb = lp >= 0.52;
+    el('htAll').className = 'hi-type' + (!filterDeb ? ' all' : '');
+    el('htDeb').className = 'hi-type' + (filterDeb ? ' deb' : '');
+    el('hiFbtn').classList.toggle('on', filterDeb);
+    el('hiSearch').classList.toggle('active', lp >= 0.22 && lp < 0.48);
+    el('hiSearchTxt').textContent = (lp >= 0.22 && lp < 0.48) ? 'Om Patel' : 'Search by name, category, or note...';
+    if (lp >= 0.42 && lp < 0.58) setCursor(true, 50, 29, clamp((lp - 0.47) / 0.10));
     return;
   }
 
-  // ACT 4: 3D HDR BRAND FINALE
-  el('endIc').style.transform = `scale(${lerp(0.45, 1, easeBack(lp / 0.28))})`;
+  // ACT 4: EXACT BorrowLendScreen.kt + 100% OFFLINE
+  if (act === 4) {
+    el('stepPill').textContent = '🤝 Borrow & Lend + 100% Offline';
+    return;
+  }
+
+  // ACT 5: TRUE 3D EXTRUDED ROTATING ORIGINAL APP ICON FINALE
+  const spinY = (lp < 0.45) ? lerp(-360, 0, easeOut(lp / 0.45)) : Math.sin(tSec * 2.4) * 24;
+  const spinX = Math.cos(tSec * 1.8) * 12;
+  const sc3d = lerp(0.35, 1.0, easeBack(lp / 0.30));
+  el('iconSlab').style.transform = `scale(${sc3d.toFixed(3)}) rotateY(${spinY.toFixed(1)}deg) rotateX(${spinX.toFixed(1)}deg)`;
+  el('halo1').style.transform = `rotateX(65deg) rotateZ(${(tSec * 55).toFixed(1)}deg)`;
+  el('halo2').style.transform = `rotateX(72deg) rotateY(22deg) rotateZ(${(-tSec * 40).toFixed(1)}deg)`;
+  const gX = ((tSec * 220) % 480) - 140;
+  el('glossSweep').style.left = gX.toFixed(1) + 'px';
+
   el('endName').style.opacity = easeOut((lp - 0.14) / 0.22);
   el('endTag').style.opacity = easeOut((lp - 0.26) / 0.22);
   const pulse = 1 + 0.035 * Math.sin(tSec * 6.5);
