@@ -1,8 +1,24 @@
-Speak like a warm, expressive, studio-grade Indian TV commercial narrator on 1 January 2027. Clear diction, confident rhythm, slight smile in the voice, with crisp half-second pauses at ellipses (...).
+Speak like a warm, energetic, studio-grade Indian creator explaining a game-changing daily habit. Keep a natural, clear, confident pace with crisp pauses at ellipses (...) so the full narration lasts around 65 to 70 seconds.
 
-Pichle saal bhi yahi hua na?... Mahine ke aakhir me samajh hi nahi aaya, paisa gaya kaha!
-Par 2027 me... hisaab ka tension khatam.
-UPI ho ya bank payment — SMS aate hi seedha popup khulta hai, ek tap me save!
-Cash, UPI aur udhaar... sab kuch ek nazar me saaf.
-Ab sirf kharch nahi... bachat bhi badhegi!
-Naya saal, naya bharosa — AiMS! Play Store par bilkul free, aaj hi download karein.
+Subah ki chai... dopahar ka lunch... shaam ki grocery... aur raat ko dosto ke saath bill split!
+Din bhar me hum das baar UPI scan karte hain... aur payment toh do second me ho jata hai.
+Par asli problem tab shuru hoti hai... jab mahine ke aakhir me hum sochte hain — itna paisa aakhir gaya kaha?
+Koi bhi har payment ke baad app khol kar manual entry nahi karna chahta... aur wahi par saara hisaab bigad jata hai!
+
+Ab dekhiye AiMS ka sabse smart feature — Automatic Transaction Popup!
+Jaise hi aap koi bhi UPI ya bank payment karte hain... bank ka SMS aate hi, bina app khole, seedha aapki screen par AiMS ka original popup aa jata hai!
+Amount aur payment mode pehle se bhara hota hai.
+Aapko bas teen aasan kaam karne hain —
+Pehla, naam check ya edit kijiye — aapke phone contacts se smart suggestions apne aap aa jate hain.
+Doosra, neeche se sahi category chuniye — jaise Shop, To Lend, Food, Return ya Others.
+Aur teesra, seedha Save Entry par tap kijiye... bas! Do second me aapka transaction record ho gaya!
+
+Aur yeh saara data jata kaha hai?
+Seedha aapki AiMS History screen me!
+Yaha har ek transaction — date, time, amount, category aur UPI ya Cash mode ke saath — bilkul clean card me save rehta hai.
+Aap upar Search bar se kisi bhi naam ya note ko turant dhoondh sakte hain... ya filters laga kar sirf Debit, Credit, UPI ya Cash ka poora hisaab ek second me dekh sakte hain!
+
+Itna hi nahi — AiMS me aapko milta hai live Cash aur UPI split balance, Borrow aur Lend udhaar ledger auto-reminders ke saath, aur visual analytics charts... aur sabse badi baat, yeh bina internet ke bhi 100 percent offline kaam karta hai!
+
+Toh ab manual entry ka jhanjhat chhodiye.
+Play Store par AiMS bilkul free hai — aaj hi download kijiye, aur apne har rupee par poora control paiye!

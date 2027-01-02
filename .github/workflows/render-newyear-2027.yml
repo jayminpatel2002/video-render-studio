@@ -45,15 +45,15 @@ jobs:
           GEMINI_TTS_VOICE: ${{ github.event.inputs.voice || 'Fenrir' }}
         run: python3 scripts/generate_tts.py
 
-      - name: Master Studio Voice + TV-Ad Music + SFX (Exact Duration Lock)
+      - name: Master Broadcast Voice + BGM + Synced SFX
         run: python3 scripts/mix_audio.py
 
-      - name: Render 60fps Creative Story TV-Ad Reel
+      - name: Render 60fps 1-Min+ UPI Popup Guide Video
         run: python3 scripts/render_video.py
 
       - name: Upload Final MP4 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AiMS_NewYear_2027_Reel
-          path: build/AiMS_NewYear_2027_Reel.mp4
+          name: AiMS_UPI_Popup_Guide
+          path: build/AiMS_UPI_Popup_Guide.mp4
           if-no-files-found: error

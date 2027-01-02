@@ -11,9 +11,8 @@ def get_wav_duration(wav_path: Path) -> float:
     with wave.open(str(wav_path), "rb") as wf:
         return wf.getnframes() / float(wf.getframerate())
 
-voice_dur = get_wav_duration(VOICE_WAV) if VOICE_WAV.exists() else 22.0
-# Video matches exact voiceover duration + 0.65s clean outro chime tail (NEVER silent!)
-duration = round(voice_dur + 0.65, 2)
+voice_dur = get_wav_duration(VOICE_WAV) if VOICE_WAV.exists() else 66.0
+duration = round(voice_dur + 0.80, 2)
 fps = 60
 total_frames = int(duration * fps)
 
@@ -51,9 +50,9 @@ def compute_speech_envelope(wav_path: Path, n_frames: int, total_dur: float):
 amp_env = compute_speech_envelope(VOICE_WAV, total_frames, duration)
 
 html_url = Path("scenes/newyear_2027_reel.html").resolve().as_uri()
-out_mp4 = "build/AiMS_NewYear_2027_Reel.mp4"
+out_mp4 = "build/AiMS_UPI_Popup_Guide.mp4"
 
-print(f"[Render v9 Creative TV-Ad] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
+print(f"[Render v10 1-Min+ Guide] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
 
 ffmpeg = subprocess.Popen([
     "ffmpeg", "-y",
