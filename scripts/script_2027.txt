@@ -1,24 +1,21 @@
-Speak like a warm, energetic, studio-grade Indian creator explaining a game-changing daily habit. Keep a natural, clear, confident pace with crisp pauses at ellipses (...) so the full narration lasts around 65 to 70 seconds.
+Speak like a warm, charismatic, studio-grade Indian tech storyteller. Clear Hindi-Hinglish diction, energetic yet easy to follow, with natural pauses at ellipses (...) so the total narration runs around 68 to 72 seconds.
 
-Subah ki chai... dopahar ka lunch... shaam ki grocery... aur raat ko dosto ke saath bill split!
-Din bhar me hum das baar UPI scan karte hain... aur payment toh do second me ho jata hai.
-Par asli problem tab shuru hoti hai... jab mahine ke aakhir me hum sochte hain — itna paisa aakhir gaya kaha?
-Koi bhi har payment ke baad app khol kar manual entry nahi karna chahta... aur wahi par saara hisaab bigad jata hai!
+Aajkal hum har chhoti-badi payment online karte hain... kabhi Om Patel ko chai ke paise, kabhi Raj Patel ke saath dinner split, toh kabhi Dviti Patel ya Mistri Patel ko turant UPI!
+Payment toh ek second me ho jata hai... par mahine ke end me jab bank balance dekhte hain, tab sabse bada sawaal aata hai — aakhir itna paisa gaya kaha?
+Har baar payment ke baad app kholna, amount type karna, date yaad rakhna... kisi ke paas itna time nahi hota!
 
-Ab dekhiye AiMS ka sabse smart feature — Automatic Transaction Popup!
-Jaise hi aap koi bhi UPI ya bank payment karte hain... bank ka SMS aate hi, bina app khole, seedha aapki screen par AiMS ka original popup aa jata hai!
-Amount aur payment mode pehle se bhara hota hai.
-Aapko bas teen aasan kaam karne hain —
-Pehla, naam check ya edit kijiye — aapke phone contacts se smart suggestions apne aap aa jate hain.
-Doosra, neeche se sahi category chuniye — jaise Shop, To Lend, Food, Return ya Others.
-Aur teesra, seedha Save Entry par tap kijiye... bas! Do second me aapka transaction record ho gaya!
+Isi problem ka sabse smart aur effortless solution hai — AiMS ka Auto Transaction Popup!
+Ab dekhiye yeh kaise kaam karta hai.
+Aapne phone par normal UPI payment kiya... aur jaise hi bank ka SMS aaya, bina AiMS app khole, seedha aapki home screen ke upar AiMS ka original floating popup aa jata hai!
+Amount aur UPI mode apne aap detect ho chuka hota hai.
+Bas teen simple steps —
+Pehla, Name box par tap kijiye — aapke phone contacts aur purani history se Om Patel, Soham Patel, Jaivi Patel jaise smart suggestions turant dikh jate hain, ek tap me naam select!
+Doosra, neeche se sahi Category chuniye — jaise Shop, To Lend, Food, Return ya Others.
+Aur teesra, seedha Save Entry par click kijiye... done! Do second me aapka poora record pakka!
 
-Aur yeh saara data jata kaha hai?
-Seedha aapki AiMS History screen me!
-Yaha har ek transaction — date, time, amount, category aur UPI ya Cash mode ke saath — bilkul clean card me save rehta hai.
-Aap upar Search bar se kisi bhi naam ya note ko turant dhoondh sakte hain... ya filters laga kar sirf Debit, Credit, UPI ya Cash ka poora hisaab ek second me dekh sakte hain!
+Ab jab bhi aapko apna purana hisaab dekhna ho, seedha AiMS ki History screen kholiye!
+Yaha Jaymin Patel, Om Patel, Dviti Patel, Soham Patel, Mistri Patel aur Jaivi Patel ke saare transactions — exact date, time, category aur UPI ya Cash mode ke saath — crystal clear cards me milte hain.
+Upar Search bar me koi bhi naam likhiye ya Debit, Credit, UPI, Cash ka filter lagaiye — ek second me poora hisaab aapke saamne!
 
-Itna hi nahi — AiMS me aapko milta hai live Cash aur UPI split balance, Borrow aur Lend udhaar ledger auto-reminders ke saath, aur visual analytics charts... aur sabse badi baat, yeh bina internet ke bhi 100 percent offline kaam karta hai!
-
-Toh ab manual entry ka jhanjhat chhodiye.
-Play Store par AiMS bilkul free hai — aaj hi download kijiye, aur apne har rupee par poora control paiye!
+Saath hi AiMS me milta hai live Cash aur UPI split balance, Borrow aur Lend udhaar ledger auto-reminders ke saath, aur yeh bina internet ke bhi 100 percent offline kaam karta hai!
+Play Store par bilkul free hai — aaj hi download kijiye AiMS, aur apne har rupee par poora control paiye!

@@ -11,7 +11,7 @@ def get_wav_duration(wav_path: Path) -> float:
     with wave.open(str(wav_path), "rb") as wf:
         return wf.getnframes() / float(wf.getframerate())
 
-voice_dur = get_wav_duration(VOICE_WAV) if VOICE_WAV.exists() else 66.0
+voice_dur = get_wav_duration(VOICE_WAV) if VOICE_WAV.exists() else 70.0
 duration = round(voice_dur + 0.80, 2)
 fps = 60
 total_frames = int(duration * fps)
@@ -50,15 +50,18 @@ def compute_speech_envelope(wav_path: Path, n_frames: int, total_dur: float):
 amp_env = compute_speech_envelope(VOICE_WAV, total_frames, duration)
 
 html_url = Path("scenes/newyear_2027_reel.html").resolve().as_uri()
-out_mp4 = "build/AiMS_UPI_Popup_Guide.mp4"
+out_mp4 = "build/AiMS_3D_HDR_Guide.mp4"
 
-print(f"[Render v10 1-Min+ Guide] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
+print(f"[Render v11 3D HDR] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
 
+# High-bitrate crisp HDR-graded H.264 encode (CRF 16, bt709 color tags, vivid contrast)
 ffmpeg = subprocess.Popen([
     "ffmpeg", "-y",
     "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
     "-i", str(AUDIO_PATH),
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-crf", "17",
+    "-vf", "eq=contrast=1.04:saturation=1.10:brightness=0.01",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-crf", "16",
+    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
     "-c:a", "aac", "-b:a", "256k", "-shortest",
     out_mp4
 ], stdin=subprocess.PIPE)
@@ -72,7 +75,7 @@ with sync_playwright() as p:
         t_sec = i / fps
         amp = amp_env[i]
         page.evaluate("([p, t, amp]) => window.setFrame(p, t, amp)", [progress, t_sec, amp])
-        jpg_bytes = page.screenshot(type="jpeg", quality=93)
+        jpg_bytes = page.screenshot(type="jpeg", quality=94)
         ffmpeg.stdin.write(jpg_bytes)
     browser.close()
 
