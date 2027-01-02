@@ -4,10 +4,10 @@ set -e
 VOICE="${1:-Fenrir}"
 OUT_DIR="/sdcard/Download"
 
-echo "1/4 Pushing v12 (3D HDR Ultimate Guide) to GitHub..."
+echo "1/4 Pushing v13 (3D HDR Pro Viral Edition) to GitHub..."
 git add scripts/ scenes/ .github/workflows/render-newyear-2027.yml run_reel.sh
 if ! git diff --cached --quiet; then
-  git commit -m "v12: 6-act 3D HDR guide with exact Home/Popup/History/BorrowLend + 3D rotating original icon"
+  git commit -m "v13: 8-scene 3D HDR Pro with psychology BGM, fixed 3D icon, rim-lit mascot & all 6 original app screens"
   git push
 else
   echo "Triggering workflow directly..."
@@ -23,8 +23,8 @@ gh run watch "$RUN_ID" --exit-status
 
 echo "4/4 Downloading final MP4 directly to $OUT_DIR..."
 rm -rf /tmp/aims_dl && mkdir -p /tmp/aims_dl
-gh run download "$RUN_ID" -n AiMS_3D_HDR_Ultimate -D /tmp/aims_dl
-cp /tmp/aims_dl/AiMS_3D_HDR_Ultimate.mp4 "$OUT_DIR/AiMS_3D_HDR_Ultimate.mp4"
+gh run download "$RUN_ID" -n AiMS_3D_HDR_Pro -D /tmp/aims_dl
+cp /tmp/aims_dl/AiMS_3D_HDR_Pro.mp4 "$OUT_DIR/AiMS_3D_HDR_Pro.mp4"
 rm -rf /tmp/aims_dl
 
-echo "DONE! Video saved at: $OUT_DIR/AiMS_3D_HDR_Ultimate.mp4"
+echo "DONE! Video saved at: $OUT_DIR/AiMS_3D_HDR_Pro.mp4"

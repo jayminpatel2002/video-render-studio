@@ -50,15 +50,15 @@ def compute_speech_envelope(wav_path: Path, n_frames: int, total_dur: float):
 amp_env = compute_speech_envelope(VOICE_WAV, total_frames, duration)
 
 html_url = Path("scenes/newyear_2027_reel.html").resolve().as_uri()
-out_mp4 = "build/AiMS_3D_HDR_Ultimate.mp4"
+out_mp4 = "build/AiMS_3D_HDR_Pro.mp4"
 
-print(f"[Render v12 3D HDR Ultimate] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
+print(f"[Render v13 3D HDR Pro] Voice={voice_dur:.2f}s | Video={duration:.2f}s | {total_frames} frames @ {fps}fps")
 
 ffmpeg = subprocess.Popen([
     "ffmpeg", "-y",
     "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
     "-i", str(AUDIO_PATH),
-    "-vf", "eq=contrast=1.05:saturation=1.12:brightness=0.01",
+    "-vf", "eq=contrast=1.05:saturation=1.10:brightness=0.01",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-crf", "15",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
     "-c:a", "aac", "-b:a", "256k", "-shortest",

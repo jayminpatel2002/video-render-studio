@@ -1,27 +1,26 @@
-Speak like a warm, charismatic, studio-grade Indian tech storyteller. Clear Hindi-Hinglish diction, engaging rhythm, natural half-second pauses at ellipses (...), paced to run around 78 to 84 seconds.
+Speak like a sharp, charismatic, studio-grade Indian fintech creator. Energetic hook, warm trustworthy explanation, crisp natural pauses at ellipses (...), paced smoothly around 78 to 84 seconds.
 
 Subah ki chai... dopahar ka lunch... shaam ki shopping... aur dosto ke saath bill split!
-Aajkal hum din bhar me das baar online payment karte hain — kabhi Om Patel ko chai ke paise, kabhi Raj Patel ke saath dinner, toh kabhi Dviti Patel ya Soham Patel ko turant UPI!
-Payment toh ek second me ho jata hai... par mahine ki pehli taarikh se tees taarikh aate-aate, balance kab khaali ho jata hai, pata hi nahi chalta!
-Aur har payment ke baad koi bhi app khol kar manual entry nahi karna chahta!
+Din bhar me hum das baar UPI scan karte hain — payment do second me ho jata hai.
+Par mahine ki pehli taarikh se tees taarikh aate-aate... bank balance kaha gayab ho gaya, kisi ko pata nahi chalta!
+Kyuki sach yeh hai — har payment ke baad koi bhi app khol kar manual entry nahi kar sakta!
 
-Isi problem ka sabse smart aur effortless solution hai — AiMS ka Auto Transaction Popup!
-Ab dekhiye yeh real phone par kaise kaam karta hai.
-Aapne koi bhi UPI ya bank payment kiya... aur jaise hi bank ka SMS aaya, bina AiMS khole, seedha aapki home screen ke upar AiMS ka original floating popup khul jata hai!
-Money Debited, UPI mode, time aur amount — sab pehle se detect ho chuka hota hai.
-Aapko bas teen aasan steps karne hain —
-Pehla, Name box me tap kijiye — aapke phone contacts aur purani history se Om Patel, Soham Patel, Raj Patel jaise smart suggestions apne aap aa jate hain.
-Doosra, neeche se sahi Category chuniye — jaise Shop, To Lend, Food, Return ya Others.
-Aur teesra, seedha Save Entry par tap kijiye... bas! Do second me transaction save aur cloud me sync!
+Ab dekhiye AiMS ka sabse smart magic — Auto Transaction Popup!
+Jaise hi aap koi UPI ya bank payment karte hain... bank SMS aate hi, bina app khole, seedha aapki home screen par AiMS ka original floating popup aa jata hai!
+Amount, UPI mode aur time pehle se filled hota hai.
+Bas teen instant steps —
+Smart contact suggestion se naam confirm kijiye... ek tap me sahi category chuniye... aur Save Entry par tap kijiye!
+Do second me poora record save aur cloud me sync!
 
-Ab dekhiye login ke baad aapka AiMS Smart Financial Dashboard!
-Yaha Total Balance ke saath Cash aur UPI balance alag-alag live update ho jata hai... aur niche Recent Activity me wahi Om Patel ka entry turant dikhne lagta hai.
+Ab jaise hi aap AiMS kholte hain — aapke saamne hota hai aapka live Smart Financial Dashboard!
+Total Balance, Cash aur UPI ka alag-alag live hisaab, aur Recent Activity me aapka naya payment turant update ho jata hai.
 
-Aur agar kabhi bhi purana hisaab dekhna ho, toh seedha Transaction History kholiye!
-Yaha Total Entries, Credited aur Debited ka live summary, aur Om Patel, Dviti Patel, Soham Patel, Raj Patel aur Maitri Patel ke saare transactions — har card par running UPI ya Cash balance ke saath milte hain.
-Upar Search bar ya Debited, Credited, UPI, Cash filter se ek second me koi bhi record dhoondh lijiye!
+Purana koi bhi hisaab dhoondhna ho? Seedha Transaction History me jaiye!
+Har entry ke saath us waqt ka exact running UPI ya Cash balance dikhta hai — aur upar Search bar ya Debited, Credited filters se ek second me poora record mil jata hai!
 
-Itna hi nahi — Borrow aur Lend ledger me kisko kitna udhaar diya ya liya, risk badge aur auto-reminder ke saath sab track rehta hai... aur yeh poori app bina internet ke bhi 100 percent offline chalti hai!
+Udhaar ka jhanjhat bhi khatam! Borrow and Lend ledger me kisko kitna dena hai ya lena hai — automatic Risk badge aur 7-day auto-reminder sab sambhaal leta hai!
 
-Toh ab manual hisaab ka tension chhodiye.
-Play Store par AiMS bilkul free hai — aaj hi download kijiye, aur apne har rupee par poora control paiye!
+Aur sabse kamaal ki baat — AiMS ka AI Insights aapko deta hai aapka live Financial Health Score aur smart savings tips... jabki Analytics tab me Cashflow Trend aur Category charts dikhate hain paisa kaha ja raha hai — aur yeh sab bina internet ke bhi 100 percent offline kaam karta hai!
+
+Toh ab andaze se nahi, smart control ke saath paisa chalaiye.
+Play Store par AiMS bilkul free hai — aaj hi download kijiye!
